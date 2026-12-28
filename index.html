@@ -220,18 +220,36 @@
             border-color: #cbd5e1;
         }
 
-        .logo-badge {
+        .logo-box {
             width: 68px;
             height: 68px;
             border-radius: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 800;
-            font-size: 22px;
-            color: #ffffff;
-            box-shadow: 0 8px 16px rgba(15, 23, 42, 0.12);
             margin-bottom: 14px;
+            overflow: hidden;
+            background: #f1f5f9;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.07);
+        }
+
+        .logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .logo-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+            color: #ffffff;
             letter-spacing: -0.5px;
         }
 
@@ -326,6 +344,76 @@
 
         .btn-cek-harga:hover {
             background: #083b7e;
+        }
+
+        /* --- REQUEST APP SECTION --- */
+        .request-section {
+            margin-top: 44px;
+            background: var(--surface-white);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+        }
+
+        .request-badge {
+            display: inline-block;
+            background: #fef2f2;
+            color: var(--primary-red);
+            border: 1px solid #fecaca;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 14px;
+        }
+
+        .request-form {
+            max-width: 560px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .request-input {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-light);
+            color: var(--text-dark);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .request-input:focus {
+            border-color: var(--primary-blue);
+            background: var(--surface-white);
+            box-shadow: 0 0 0 3px rgba(11, 77, 162, 0.1);
+        }
+
+        .btn-kirim-wa {
+            width: 100%;
+            background: var(--wa-green);
+            color: #ffffff;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-kirim-wa:hover {
+            background: #1eb958;
         }
 
         /* --- FOOTER --- */
@@ -425,7 +513,7 @@
 </header>
 
 <section class="hero">
-    <h1>Solusi Kebutuhan Digital di <span class="blue">Gabut</span><span class="red">.i</span><span class="blue">d</span></h1>
+    <h1>Solusi Kebutuhan Digital di <span class="blue">Gabut</span><span class="red">.id</span></h1>
     <p>Menyediakan kebutuhan digital berkualitas bergaransi dengan harga terjangkau</p>
 </section>
 
@@ -434,7 +522,7 @@
     <button type="button" onclick="filterKategori('hiburan', this)">Hiburan</button>
     <button type="button" onclick="filterKategori('storage', this)">Cloud Storage</button>
     <button type="button" onclick="filterKategori('computer', this)">Computer Tools</button>
-    <button type="button" onclick="filterKategori('ai', this)">Articial Intelligence</button>
+    <button type="button" onclick="filterKategori('ai', this)">Artificial Intelligence</button>
     <button type="button" onclick="filterKategori('kelas', this)">Video Kelas Online</button>
     <button type="button" onclick="filterKategori('film', this)">Streaming Film</button>
     <button type="button" onclick="filterKategori('cell', this)">Gabut.id Cell</button>
@@ -443,6 +531,21 @@
 <div class="container">
     <div class="section-title">Katalog Produk</div>
     <div class="katalog-grid" id="katalogGrid"></div>
+
+    <section class="request-section" aria-label="Request Aplikasi">
+        <div class="request-badge">GAK ADA APLIKASI YANG KAMU MAU?</div>
+        <form class="request-form" onsubmit="kirimRequestWA(event)">
+            <input
+                type="text"
+                id="requestInput"
+                class="request-input"
+                value="Min, saya mencari "
+                placeholder="Min, saya mencari ..."
+                required
+            >
+            <button type="submit" class="btn-kirim-wa">KIRIM</button>
+        </form>
+    </section>
 </div>
 
 <footer>
@@ -456,6 +559,12 @@
 <script>
 const NOMOR_WA = "6287794081251";
 
+/*
+ * Cara ganti logo aplikasi:
+ * Isi `logoUrl` dengan link gambar langsung dari internet (misal PNG/SVG/JPG)
+ * atau path file lokal seperti "logos/netflix.png".
+ * Jika link gagal dimuat, otomatis tampil fallback inisial dengan warna `color`.
+ */
 const PRODUK = [
     // --- HIBURAN ---
     {
@@ -463,6 +572,7 @@ const PRODUK = [
         nama: "NETFLIX",
         icon: "N",
         color: "#e50914",
+        logoUrl: "https://cdn.simpleicons.org/netflix/E50914",
         paket: ["1 Minggu", "1 Bulan", "1 Bulan Semiprivate"],
         garansi: "Garansi sesuai durasi"
     },
@@ -471,6 +581,7 @@ const PRODUK = [
         nama: "DRAMA AI (All in One)",
         icon: "DA",
         color: "#7e22ce",
+        logoUrl: "",
         paket: ["3 Hari", "1 Minggu", "1 Bulan"],
         garansi: "Garansi sesuai durasi"
     },
@@ -479,6 +590,7 @@ const PRODUK = [
         nama: "DRAMA AI (DramaWave / DramaBox / ReelShort)",
         icon: "DB",
         color: "#db2777",
+        logoUrl: "",
         paket: ["1 Bulan"],
         garansi: "Garansi sesuai durasi"
     },
@@ -487,6 +599,7 @@ const PRODUK = [
         nama: "CAPCUT",
         icon: "CC",
         color: "#0f172a",
+        logoUrl: "https://cdn.simpleicons.org/capcut/0F172A",
         paket: ["1 Minggu", "1 Bulan"],
         garansi: "Garansi sesuai durasi"
     },
@@ -495,6 +608,7 @@ const PRODUK = [
         nama: "CANVA",
         icon: "C",
         color: "#0284c7",
+        logoUrl: "https://cdn.simpleicons.org/canva/00C4CC",
         paket: ["1 Bulan"],
         garansi: "Garansi sesuai durasi"
     },
@@ -503,6 +617,7 @@ const PRODUK = [
         nama: "GETCONTACT",
         icon: "GC",
         color: "#0369a1",
+        logoUrl: "",
         paket: ["1 Bulan"],
         garansi: "Garansi sesuai durasi"
     },
@@ -511,6 +626,7 @@ const PRODUK = [
         nama: "SPOTIFY PREMIUM",
         icon: "SP",
         color: "#16a34a",
+        logoUrl: "https://cdn.simpleicons.org/spotify/1DB954",
         paket: ["1 Bulan"],
         garansi: "Garansi sesuai durasi"
     },
@@ -519,6 +635,7 @@ const PRODUK = [
         nama: "YOUTUBE PREMIUM",
         icon: "YT",
         color: "#dc2626",
+        logoUrl: "https://cdn.simpleicons.org/youtube/FF0000",
         paket: ["1 Bulan"],
         garansi: "Garansi sesuai durasi"
     },
@@ -529,6 +646,7 @@ const PRODUK = [
         nama: "GOOGLE DRIVE",
         icon: "GD",
         color: "#1d4ed8",
+        logoUrl: "https://cdn.simpleicons.org/googledrive/4285F4",
         paket: ["Lifetime 100 GB"],
         garansi: "Garansi 2 minggu"
     },
@@ -539,6 +657,7 @@ const PRODUK = [
         nama: "MICROSOFT OFFICE",
         icon: "O",
         color: "#ea580c",
+        logoUrl: "",
         paket: ["2010", "2013", "2016", "2019", "2021", "2024"],
         garansi: "Garansi 7 hari setelah produk dikirim"
     },
@@ -547,6 +666,7 @@ const PRODUK = [
         nama: "MICROSOFT 365",
         icon: "365",
         color: "#1d4ed8",
+        logoUrl: "",
         paket: ["Per 1 Tahun"],
         garansi: "Garansi 7 hari setelah produk dikirim"
     },
@@ -555,6 +675,7 @@ const PRODUK = [
         nama: "WINDOWS 10",
         icon: "W10",
         color: "#0284c7",
+        logoUrl: "",
         paket: [
             "Home", "Pro", "Education", "Enterprise",
             "Pro Education", "Pro for Workstation",
@@ -568,6 +689,7 @@ const PRODUK = [
         nama: "WINDOWS 11",
         icon: "W11",
         color: "#0b4da2",
+        logoUrl: "",
         paket: [
             "Home", "Pro", "Education",
             "Pro Education", "Enterprise", "Pro for Workstation"
@@ -581,6 +703,7 @@ const PRODUK = [
         nama: "CHATGPT GO",
         icon: "GPT",
         color: "#059669",
+        logoUrl: "https://cdn.simpleicons.org/openai/10A37F",
         paket: ["1 Bulan"],
         garansi: "Garansi sesuai durasi"
     },
@@ -589,6 +712,7 @@ const PRODUK = [
         nama: "CHATGPT PLUS",
         icon: "GPT+",
         color: "#047857",
+        logoUrl: "https://cdn.simpleicons.org/openai/047857",
         paket: ["1 Bulan"],
         garansi: "Garansi sesuai durasi"
     },
@@ -597,6 +721,7 @@ const PRODUK = [
         nama: "GEMINI PRO",
         icon: "✦",
         color: "#2563eb",
+        logoUrl: "https://cdn.simpleicons.org/googlegemini/4285F4",
         paket: ["1 Bulan", "18 Bulan"],
         garansi: "Garansi 20 hari / 3 bulan"
     },
@@ -605,6 +730,7 @@ const PRODUK = [
         nama: "GEMINI PLUS",
         icon: "✦+",
         color: "#4f46e5",
+        logoUrl: "https://cdn.simpleicons.org/googlegemini/4F46E5",
         paket: ["1 Bulan"],
         garansi: "Garansi 20 hari"
     },
@@ -613,6 +739,7 @@ const PRODUK = [
         nama: "GEMINI PLUS (Head)",
         icon: "✦H",
         color: "#6d28d9",
+        logoUrl: "https://cdn.simpleicons.org/googlegemini/6D28D9",
         paket: ["1 Bulan"],
         garansi: "Tidak ada garansi (Head)"
     },
@@ -621,6 +748,7 @@ const PRODUK = [
         nama: "GROK",
         icon: "X",
         color: "#0f172a",
+        logoUrl: "",
         paket: ["2 Minggu", "1 Bulan"],
         garansi: "Bergaransi"
     },
@@ -629,6 +757,7 @@ const PRODUK = [
         nama: "CLAUDE",
         icon: "CL",
         color: "#c2410c",
+        logoUrl: "https://cdn.simpleicons.org/claude/D97757",
         paket: ["1 Minggu", "1 Bulan"],
         garansi: "Bergaransi"
     },
@@ -639,6 +768,7 @@ const PRODUK = [
         nama: "Belajar Menulis untuk Pemula (Tempo Institute)",
         icon: "01",
         color: "#a16207",
+        logoUrl: "",
         paket: ["Akses Video Kelas"],
         garansi: "Ada alur pembelajaran terstruktur"
     },
@@ -647,6 +777,7 @@ const PRODUK = [
         nama: "Belajar Excel dari Dasar (Sam)",
         icon: "02",
         color: "#15803d",
+        logoUrl: "",
         paket: ["Akses Video Kelas"],
         garansi: "Ada alur pembelajaran terstruktur"
     },
@@ -655,6 +786,7 @@ const PRODUK = [
         nama: "Kelas Menulis Cerpen (Raditya Dika)",
         icon: "03",
         color: "#0369a1",
+        logoUrl: "",
         paket: ["Akses Video Kelas"],
         garansi: "Ada alur pembelajaran terstruktur"
     },
@@ -663,6 +795,7 @@ const PRODUK = [
         nama: "Personal Branding (Pandji Pragiwaksono)",
         icon: "04",
         color: "#7e22ce",
+        logoUrl: "",
         paket: ["Akses Video Kelas"],
         garansi: "Ada alur pembelajaran terstruktur"
     },
@@ -671,6 +804,7 @@ const PRODUK = [
         nama: "Storytelling di Media Sosial (Raditya Dika)",
         icon: "05",
         color: "#be185d",
+        logoUrl: "",
         paket: ["Akses Video Kelas"],
         garansi: "Video sudah disusun rapi"
     },
@@ -681,6 +815,7 @@ const PRODUK = [
         nama: "Mens Rea (Pandji Pragiwaksono)",
         icon: "🎬",
         color: "#b91c1c",
+        logoUrl: "",
         paket: ["Streaming Film"],
         garansi: "Siap tonton"
     },
@@ -689,6 +824,7 @@ const PRODUK = [
         nama: "Ghost in The Cell (2026)",
         icon: "🎬",
         color: "#1e293b",
+        logoUrl: "",
         paket: ["Streaming Film"],
         garansi: "Siap tonton"
     },
@@ -699,13 +835,14 @@ const PRODUK = [
         nama: "Token Listrik PLN",
         icon: "⚡",
         color: "#d97706",
+        logoUrl: "",
         paket: ["5rb", "10rb", "15rb"],
         garansi: "Proses cepat"
     }
 ];
 
 function buatLinkWA(namaProduk, paket) {
-    const pesan = `Halo Gabut.id, -silakan tulis pesanmu ya-.`;
+    const pesan = `Halo Gabut.id, saya mau cek harga *${namaProduk}* paket *${paket}*.`;
     return `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
 }
 
@@ -731,11 +868,15 @@ function renderProduk() {
             </label>
         `).join("");
 
+        const logoHtml = item.logoUrl
+            ? `<img src="${item.logoUrl}" alt="Logo ${item.nama}" onerror="this.remove(); this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="background:${item.color}; display:none;">${item.icon}</div>`
+            : `<div class="logo-fallback" style="background:${item.color};">${item.icon}</div>`;
+
         const card = document.createElement("div");
         card.className = "card";
         card.setAttribute("data-category", item.kategori);
         card.innerHTML = `
-            <div class="logo-badge" style="background: ${item.color};">${item.icon}</div>
+            <div class="logo-box">${logoHtml}</div>
             <h3>${item.nama}</h3>
             <button class="btn-detail" type="button" onclick="toggleDetail('${panelId}', this)">Detail Paket</button>
             <div class="detail-panel" id="${panelId}">
@@ -753,6 +894,15 @@ function updateLinkCard(idx, namaProduk, paket) {
     if (linkEl) {
         linkEl.href = buatLinkWA(namaProduk, paket);
     }
+}
+
+function kirimRequestWA(event) {
+    event.preventDefault();
+    const inputEl = document.getElementById("requestInput");
+    const isi = inputEl.value.trim();
+    const pesan = isi ? isi : "Min, saya mencari aplikasi yang belum ada di katalog.";
+    const url = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
 }
 
 document.addEventListener("DOMContentLoaded", function() {
