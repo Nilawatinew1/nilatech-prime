@@ -224,7 +224,7 @@
             line-height: 1.4;
         }
 
-        /* --- WHY US SECTION (TANPA BUBBLE + CENTANG) --- */
+        /* --- WHY US SECTION --- */
         .why-section {
             max-width: 1180px;
             margin: 22px auto 0;
@@ -560,6 +560,54 @@
             font-size: 14px;
         }
 
+        /* --- FLOATING PROMO IMAGE BADGE --- */
+        .promo-badge-float {
+            display: none;
+            position: fixed;
+            bottom: 78px;
+            right: 20px;
+            width: 148px;
+            background: var(--surface-white);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 6px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+            z-index: 999;
+        }
+
+        .promo-badge-float.show {
+            display: block;
+        }
+
+        .promo-badge-float a {
+            display: block;
+            text-decoration: none;
+        }
+
+        .promo-badge-float img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .promo-close {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            color: var(--text-dark);
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+        }
+
         /* --- FLOATING WA BUTTON --- */
         .floating-wa {
             font-family: 'Space Grotesk', sans-serif;
@@ -589,7 +637,7 @@
         /* --- RESPONSIVE MOBILE --- */
         @media (max-width: 768px) {
             body {
-                padding-bottom: 84px;
+                padding-bottom: 92px;
             }
 
             header {
@@ -671,6 +719,12 @@
                 font-size: 0.9rem;
             }
 
+            .promo-badge-float {
+                width: 118px;
+                bottom: 66px;
+                right: 14px;
+            }
+
             .floating-wa {
                 bottom: 14px;
                 right: 14px;
@@ -722,6 +776,7 @@
 
 <div class="nav-categories">
     <button class="active" type="button" onclick="filterKategori('all', this)">Semua</button>
+    <button type="button" onclick="filterKategori('bundling', this)">Bundling</button>
     <button type="button" onclick="filterKategori('hiburan', this)">Hiburan</button>
     <button type="button" onclick="filterKategori('storage', this)">Cloud Storage</button>
     <button type="button" onclick="filterKategori('computer', this)">Computer Tools</button>
@@ -755,12 +810,31 @@
     <strong>Gabut.id</strong> &copy; 2026
 </footer>
 
+<aside id="promoBadge" class="promo-badge-float" aria-label="Promo">
+    <button type="button" class="promo-close" onclick="tutupPromo()" aria-label="Tutup promo">&times;</button>
+    <a id="promoLink" href="#" target="_blank" rel="noopener noreferrer">
+        <img id="promoImg" src="" alt="Promo Gabut.id">
+    </a>
+</aside>
+
 <a href="#" class="floating-wa" target="_blank" rel="noopener noreferrer">
     HUBUNGI ADMIN
 </a>
 
 <script>
 const NOMOR_WA = "6287794081251";
+
+/*
+ * Konfigurasi badge gambar promo (seperti pojok kanan bawah):
+ * - aktif: true untuk menampilkan, false untuk menyembunyikan
+ * - gambar: isi path/URL gambar promo saat ada promo (misal "promo/flash-sale.png")
+ * - pesanWA: teks otomatis saat gambar promo diklik
+ */
+const PROMO_CONFIG = {
+    aktif: false,
+    gambar: "",
+    pesanWA: "Halo Gabut.id, saya mau tanya info promo hari ini."
+};
 
 const TESTIMONI = [
     { aplikasi: "NETFLIX", gambar: "" },
@@ -770,6 +844,11 @@ const TESTIMONI = [
 ];
 
 const PRODUK = [
+    // --- BUNDLING (DUMMY CAMPURAN) ---
+    { kategori: "bundling", nama: "BUNDLING NONTON HEMAT (Netflix + Spotify)", icon: "BN", color: "#e11d48", logoUrl: "", paket: ["1 Bulan", "Paket Hemat"], garansi: "Garansi sesuai durasi" },
+    { kategori: "bundling", nama: "BUNDLING KREATOR (Canva + CapCut)", icon: "BK", color: "#0284c7", logoUrl: "", paket: ["1 Bulan"], garansi: "Garansi sesuai durasi" },
+    { kategori: "bundling", nama: "BUNDLING KERJA & AI (ChatGPT + Gemini)", icon: "BA", color: "#0f766e", logoUrl: "", paket: ["1 Bulan"], garansi: "Garansi sesuai durasi" },
+
     // --- HIBURAN ---
     { kategori: "hiburan", nama: "NETFLIX", icon: "N", color: "#e50914", logoUrl: "https://cdn.simpleicons.org/netflix/E50914", paket: ["1 Minggu", "1 Bulan", "1 Bulan Semiprivate"], garansi: "Garansi sesuai durasi" },
     { kategori: "hiburan", nama: "DRAMA AI (All in One)", icon: "DA", color: "#7e22ce", logoUrl: "", paket: ["3 Hari", "1 Minggu", "1 Bulan"], garansi: "Garansi sesuai durasi" },
@@ -812,6 +891,30 @@ const PRODUK = [
     // --- GABUT.ID CELL ---
     { kategori: "cell", nama: "Token Listrik PLN", icon: "⚡", color: "#d97706", logoUrl: "", paket: ["5rb", "10rb", "15rb"], garansi: "Proses cepat" }
 ];
+
+function setupPromoBadge() {
+    const badge = document.getElementById("promoBadge");
+    const img = document.getElementById("promoImg");
+    const link = document.getElementById("promoLink");
+    if (!badge || !img || !link) return;
+
+    if (!PROMO_CONFIG.aktif || !PROMO_CONFIG.gambar) {
+        badge.classList.remove("show");
+        return;
+    }
+
+    img.src = PROMO_CONFIG.gambar;
+    link.href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(PROMO_CONFIG.pesanWA)}`;
+    img.onerror = function() {
+        badge.classList.remove("show");
+    };
+    badge.classList.add("show");
+}
+
+function tutupPromo() {
+    const badge = document.getElementById("promoBadge");
+    if (badge) badge.classList.remove("show");
+}
 
 function renderTestimoni() {
     const grid = document.getElementById("testimoniGrid");
@@ -898,6 +1001,7 @@ function kirimRequestWA(event) {
 }
 
 document.addEventListener("DOMContentLoaded", function() {
+    setupPromoBadge();
     renderTestimoni();
     renderProduk();
     const floatingWa = document.querySelector(".floating-wa");
