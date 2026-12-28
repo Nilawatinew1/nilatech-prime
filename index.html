@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gabut.id untuk Solusi Kebutuhan Digital Berkualitas dan Bergaransi</title>
+    <title>Gabut.id - Kebutuhan Digital Berkualitas &amp; Bergaransi</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -99,7 +99,7 @@
 
         .btn-search {
             background: var(--primary-blue);
-            color: white;
+            color: #ffffff;
             border: none;
             padding: 8px 20px;
             border-radius: 50px;
@@ -126,7 +126,7 @@
             font-size: 2.5rem;
             font-weight: 800;
             margin: 0 auto 14px;
-            max-width: 700px;
+            max-width: 720px;
             color: var(--text-dark);
             letter-spacing: -1px;
             line-height: 1.2;
@@ -175,7 +175,7 @@
         .nav-categories button:hover,
         .nav-categories button.active {
             background: var(--primary-blue);
-            color: white;
+            color: #ffffff;
             border-color: var(--primary-blue);
         }
 
@@ -241,4 +241,290 @@
             color: var(--text-muted);
             font-size: 0.9rem;
             line-height: 1.5;
-            margin: 0 0 1
+            margin: 0 0 16px 0;
+            flex-grow: 1;
+        }
+
+        .harga {
+            color: var(--primary-red);
+            font-weight: 800;
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+        }
+
+        .btn-wa {
+            background: var(--primary-blue);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+            display: block;
+        }
+
+        .btn-wa:hover {
+            background: #083b7e;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--surface-white);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 32px 20px;
+            margin-top: 60px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* --- FLOATING WA BUTTON --- */
+        .floating-wa {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--wa-green);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            transition: 0.2s;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.05);
+            background: #1eb958;
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+                padding: 14px 5%;
+            }
+
+            .search-container {
+                width: 100%;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero h1 {
+                font-size: 1.85rem;
+            }
+
+            .nav-categories {
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding: 12px 16px;
+            }
+
+            .nav-categories::-webkit-scrollbar {
+                display: none;
+            }
+
+            .nav-categories button {
+                white-space: nowrap;
+            }
+
+            .katalog-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="#" class="brand">
+        <img src="logo.png" alt="Logo Gabut.id" onerror="this.style.display='none'">
+        <div class="brand-name">Gabut<span>.id</span></div>
+    </a>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Cari produk digital...">
+        <button class="btn-search" type="button" onclick="cariProduk()">Cari</button>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Solusi Kebutuhan Digital di <span class="blue">Gabut</span><span class="red">.i</span><span class="blue">d</span></h1>
+    <p>Menyediakan kebutuhan digital berkualitas bergaransi dengan harga terjangkau.</p>
+</section>
+
+<div class="nav-categories">
+    <button class="active" type="button" onclick="filterKategori('all', this)">Semua</button>
+    <button type="button" onclick="filterKategori('smartphone', this)">Smartphone</button>
+    <button type="button" onclick="filterKategori('tablet', this)">Tablet</button>
+    <button type="button" onclick="filterKategori('laptop', this)">Laptop</button>
+    <button type="button" onclick="filterKategori('kamera', this)">Kamera</button>
+</div>
+
+<div class="container">
+    <div class="section-title">Katalog Produk</div>
+    <div class="katalog-grid">
+
+        <div class="card" data-category="smartphone">
+            <img src="https://cdnpro.eraspace.com/media/mageplaza/blog/post/t/e/tecnopova7curve-primary.jpg" alt="Tecno Pova 7 Curve">
+            <div class="card-content">
+                <h3>Tecno Pova 7 Curve</h3>
+                <p>Chipset MediaTek Dimensity 7500 5G dengan Fitur Game Space</p>
+                <div class="harga">Rp 4.999.000</div>
+                <a href="#" class="btn-wa" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="card" data-category="smartphone">
+            <img src="https://www.nubia.com/content/dam/zte-devices/global/products/smartphones/nubia/nubia-neo-3-gt-5g/pc/03.png" alt="Nubia Neo 3 GT 5G">
+            <div class="card-content">
+                <h3>Nubia Neo 3 GT 5G</h3>
+                <p>Chipset Unisoc T9100 6nm 5G dengan Air Trigger</p>
+                <div class="harga">Rp 3.579.000</div>
+                <a href="#" class="btn-wa" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="card" data-category="smartphone">
+            <img src="https://static.promediateknologi.id/crop/0x0:0x0/1200x600/webp/photo/p1/1057/2024/04/04/Screenshot_20240404_145549_Chrome-01-2470869523.jpeg" alt="Asus ROG Phone 8">
+            <div class="card-content">
+                <h3>Asus ROG Phone 8</h3>
+                <p>Chipset Qualcomm Snapdragon 8 Gen 3 performa flagship</p>
+                <div class="harga">Rp 14.999.000</div>
+                <a href="#" class="btn-wa" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="card" data-category="tablet">
+            <img src="https://gadgetren.com/wp-content/uploads/2024/07/12_20240705_172257_0011.jpg" alt="iPad Pro (M4)">
+            <div class="card-content">
+                <h3>iPad Pro (M4)</h3>
+                <p>Prosesor Apple M4 3-nm dengan Layar Ultra Retina XDR</p>
+                <div class="harga">Rp 16.777.000</div>
+                <a href="#" class="btn-wa" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="card" data-category="laptop">
+            <img src="https://beritadewata.com/wp-content/uploads/2020/01/1.jpg" alt="TUF Gaming A15">
+            <div class="card-content">
+                <h3>TUF Gaming A15</h3>
+                <p>AMD Ryzen 5 7535HS dengan Grafis NVIDIA GeForce RTX 2050</p>
+                <div class="harga">Rp 27.899.000</div>
+                <a href="#" class="btn-wa" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="card" data-category="kamera">
+            <img src="https://thumb.viva.id/vivatechno/1265x711/2025/04/09/67f6a5dc46534-sony-zv-e10-mark-ii_techno.jpg" alt="Sony ZV-E10 II">
+            <div class="card-content">
+                <h3>Sony ZV-E10 II</h3>
+                <p>Sensor Exmor CMOS 26MP dengan Format APS-C untuk kualitas gambar halus</p>
+                <div class="harga">Rp 17.999.000</div>
+                <a href="#" class="btn-wa" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="card" data-category="smartphone">
+            <img src="https://cdn0-production-images-kly.akamaized.net/xccMRA_mDUFsmu2wJU9KGaJ7JV8=/1280x720/smart/filters:quality(75):strip_icc()/kly-media-production/medias/5506422/original/003762800_1771463842-Infinix_Note_60_Series_03.jpg" alt="Infinix Note 60 Pro">
+            <div class="card-content">
+                <h3>Infinix Note 60 Pro</h3>
+                <p>Ditenagai Snapdragon 7s Gen 4 dengan layar AMOLED 6,78 inci 1.5K</p>
+                <div class="harga">Rp 17.999.000</div>
+                <a href="#" class="btn-wa" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="card" data-category="laptop">
+            <img src="https://carisinyal.com/wp-content/uploads/2025/12/tecno-megabook_.webp" alt="Tecno Megabook">
+            <div class="card-content">
+                <h3>Tecno Megabook</h3>
+                <p>Laptop ringan dan tipis dengan performa tinggi untuk produktivitas harian</p>
+                <div class="harga">Rp 20.999.000</div>
+                <a href="#" class="btn-wa" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="card" data-category="smartphone">
+            <img src="https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/product/1764318534733/zip/img/wap/vivo-v60-with-all-inclusive-protection.png" alt="Vivo V60 5G">
+            <div class="card-content">
+                <h3>Vivo V60 5G</h3>
+                <p>Sudah menggunakan kamera Sony Telefoto untuk hasil foto tajam</p>
+                <div class="harga">Rp 7.999.000</div>
+                <a href="#" class="btn-wa" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <strong>Gabut.id</strong> &copy; 2026 — Menyediakan kebutuhan digital berkualitas bergaransi dengan harga terjangkau.
+</footer>
+
+<a href="https://wa.me/6281234567890?text=Halo%20Gabut.id,%20saya%20mau%20tanya%20produk" class="floating-wa" target="_blank" rel="noopener noreferrer">
+    Chat Admin
+</a>
+
+<script>
+const NOMOR_WA = "6281234567890";
+
+document.addEventListener("DOMContentLoaded", function() {
+    const cards = document.querySelectorAll(".card");
+    cards.forEach(card => {
+        const namaProduk = card.querySelector("h3").innerText;
+        const hargaProduk = card.querySelector(".harga").innerText;
+        const pesan = `Halo Gabut.id, saya tertarik dengan produk *${namaProduk}* (${hargaProduk}). Apakah masih tersedia?`;
+        const linkWA = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
+        card.querySelector(".btn-wa").setAttribute("href", linkWA);
+    });
+
+    const floatingWa = document.querySelector(".floating-wa");
+    if (floatingWa) {
+        floatingWa.href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent("Halo Gabut.id, saya mau tanya produk.")}`;
+    }
+});
+
+function cariProduk() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    const kartu = document.getElementsByClassName("card");
+    for (let i = 0; i < kartu.length; i++) {
+        const namaProduk = kartu[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
+        kartu[i].style.display = namaProduk.includes(input) ? "" : "none";
+    }
+}
+
+document.getElementById("searchInput").addEventListener("keyup", function(event) {
+    if (event.key === "Enter") {
+        cariProduk();
+    }
+});
+
+function filterKategori(kategori, tombol) {
+    const buttons = document.querySelectorAll(".nav-categories button");
+    buttons.forEach(btn => btn.classList.remove("active"));
+    if (tombol) {
+        tombol.classList.add("active");
+    }
+
+    const kartu = document.getElementsByClassName("card");
+    for (let i = 0; i < kartu.length; i++) {
+        const kategoriProduk = kartu[i].getAttribute("data-category");
+        kartu[i].style.display = (kategori === "all" || kategoriProduk === kategori) ? "" : "none";
+    }
+}
+</script>
+</body>
+</html>
