@@ -426,18 +426,18 @@
 
 <section class="hero">
     <h1>Solusi Kebutuhan Digital di <span class="blue">Gabut</span><span class="red">.i</span><span class="blue">d</span></h1>
-    <p>Menyediakan kebutuhan digital berkualitas bergaransi dengan harga terjangkau.</p>
+    <p>Menyediakan kebutuhan digital berkualitas bergaransi dengan harga terjangkau</p>
 </section>
 
 <div class="nav-categories">
     <button class="active" type="button" onclick="filterKategori('all', this)">Semua</button>
-    <button type="button" onclick="filterKategori('hiburan', this)">🍿 Hiburan</button>
-    <button type="button" onclick="filterKategori('storage', this)">📥 Cloud Storage</button>
-    <button type="button" onclick="filterKategori('computer', this)">💻 Computer Tools</button>
-    <button type="button" onclick="filterKategori('ai', this)">🤖 AI</button>
-    <button type="button" onclick="filterKategori('kelas', this)">🎓 Video Kelas Online</button>
-    <button type="button" onclick="filterKategori('film', this)">🎬 Streaming Film</button>
-    <button type="button" onclick="filterKategori('cell', this)">⚡ Gabut.id Cell</button>
+    <button type="button" onclick="filterKategori('hiburan', this)">Hiburan</button>
+    <button type="button" onclick="filterKategori('storage', this)">Cloud Storage</button>
+    <button type="button" onclick="filterKategori('computer', this)">Computer Tools</button>
+    <button type="button" onclick="filterKategori('ai', this)">Articial Intelligence</button>
+    <button type="button" onclick="filterKategori('kelas', this)">Video Kelas Online</button>
+    <button type="button" onclick="filterKategori('film', this)">Streaming Film</button>
+    <button type="button" onclick="filterKategori('cell', this)">Gabut.id Cell</button>
 </div>
 
 <div class="container">
@@ -450,7 +450,7 @@
 </footer>
 
 <a href="#" class="floating-wa" target="_blank" rel="noopener noreferrer">
-    Chat Admin
+    HUBUNGI ADMIN
 </a>
 
 <script>
@@ -479,7 +479,7 @@ const PRODUK = [
         nama: "DRAMA AI (DramaWave / DramaBox / ReelShort)",
         icon: "DB",
         color: "#db2777",
-        paket: ["1 Bulan (Satuan)"],
+        paket: ["1 Bulan"],
         garansi: "Garansi sesuai durasi"
     },
     {
@@ -640,7 +640,7 @@ const PRODUK = [
         icon: "01",
         color: "#a16207",
         paket: ["Akses Video Kelas"],
-        garansi: "Video sudah disusun rapi"
+        garansi: "Ada alur pembelajaran terstruktur"
     },
     {
         kategori: "kelas",
@@ -648,7 +648,7 @@ const PRODUK = [
         icon: "02",
         color: "#15803d",
         paket: ["Akses Video Kelas"],
-        garansi: "Video sudah disusun rapi"
+        garansi: "Ada alur pembelajaran terstruktur"
     },
     {
         kategori: "kelas",
@@ -656,7 +656,7 @@ const PRODUK = [
         icon: "03",
         color: "#0369a1",
         paket: ["Akses Video Kelas"],
-        garansi: "Video sudah disusun rapi"
+        garansi: "Ada alur pembelajaran terstruktur"
     },
     {
         kategori: "kelas",
@@ -664,7 +664,7 @@ const PRODUK = [
         icon: "04",
         color: "#7e22ce",
         paket: ["Akses Video Kelas"],
-        garansi: "Video sudah disusun rapi"
+        garansi: "Ada alur pembelajaran terstruktur"
     },
     {
         kategori: "kelas",
@@ -705,7 +705,7 @@ const PRODUK = [
 ];
 
 function buatLinkWA(namaProduk, paket) {
-    const pesan = `Halo Gabut.id, saya mau cek harga *${namaProduk}* paket *${paket}*.`;
+    const pesan = `Halo Gabut.id, -silakan tulis pesanmu ya-.`;
     return `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
 }
 
