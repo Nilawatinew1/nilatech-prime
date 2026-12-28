@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabut.id - Kebutuhan Digital Berkualitas & Bergaransi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0b4da2;
+            --primary-red: #e62e2d;
+            --bg-light: #f8fafc;
+            --surface-white: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --wa-green: #25d366;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 5%;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            letter-spacing: -0.5px;
+        }
+
+        .brand-name span {
+            color: var(--primary-red);
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 4px 6px 4px 16px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            width: 320px;
+            transition: 0.2s;
+        }
+
+        .search-container:focus-within {
+            border-color: var(--primary-blue);
+            background: var(--surface-white);
+            box-shadow: 0 0 0 3px rgba(11, 77, 162, 0.1);
+        }
+
+        .search-container input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-dark);
+            padding: 8px 0;
+            width: 100%;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .btn-search {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-search:hover {
+            background: #083b7e;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: var(--surface-white);
+            text-align: center;
+            padding: 60px 20px 50px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(11, 77, 162, 0.08);
+            color: var(--primary-blue);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0 auto 14px;
+            max-width: 700px;
+            color: var(--text-dark);
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--primary-blue);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 28px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-blue);
+            color: white;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 4px 14px rgba(11, 77, 162, 0.25);
+            transition: 0.2s;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            background: #083b7e;
+        }
+
+        /* --- CATEGORIES --- */
+        .nav-categories {
+            background: var(--surface-white);
+            padding: 14px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-categories button {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-categories button:hover,
+        .nav-categories button.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        /* --- CATALOG GRID --- */
+        .container {
+            max-width: 1140px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: var(--text-dark);
+        }
+
+        .katalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--surface-white);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(15, 23, 42, 0.02);
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+            border-color: #cbd5e1;
+        }
+
+        .card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background: #f1f5f9;
+        }
+
+        .card-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-content h3 {
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+
+        .card-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0 0 16px 0;
+            flex-grow: 1;
+        }
+
+        .harga {
+            color: var(--primary-red);
+            font-weight: 800;
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+        }
+
+        .btn-wa {
+            background: var(--primary-blue);
+            color: white;
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+            display: block;
+        }
+
+        .btn-wa:hover {
+            background: #083b7e;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--surface-white);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 32px 20px;
+            margin-top: 60px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* --- FLOATING WA BUTTON --- */
+        .floating-wa {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--wa-green);
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            transition: 0.2s;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.05);
+            background: #1eb958;
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+                padding: 14px 5%;
+            }
+
+            .search-container {
+                width: 100%;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero h1 {
+                font-size: 1.85rem;
+            }
+
+            .nav-categories {
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding: 12px 16px;
+            }
+
+            .nav-categories::-webkit-scrollbar {
+                display: none;
+            }
+
+            .nav-categories button {
+                white-space: nowrap;
+            }
+
+            .katalog-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="#" class="brand">
+        <!-- Simpan file logo kamu dengan nama logo.png di folder yang sama -->
+        <img src="logo.png" alt="Logo Gabut.id" onerror="this.style.display='none'">
+        <div class="brand-name">Gabut<span>.id</span></div>
+    </a>
+    
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Cari produk digital...">
+        <button class="btn-search" onclick="cariProduk()">Cari</button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-badge">Official Store • Bergaransi</div>
+    <h1>Solusi Kebutuhan Digital di <span>Gabut.id</span></h1>
+    <p>Menyediakan kebutuhan digital berkualitas bergaransi dengan harga terjangkau.</p>
+    <a href="https://wa.me/6281234567890?text=Halo%20Gabut.id,%20saya%20mau%20tanya%20produk%20yang%20tersedia" class="hero-cta" target="_blank">
+        Chat WhatsApp Sekarang
+    </a>
+</section>
+
+<div class="nav-categories">
+    <button class="active" onclick="filterKategori('all', this)">Semua</button>
+    <button onclick="filterKategori('smartphone', this)">Smartphone</button>
+    <button onclick="filterKategori('tablet', this)">Tablet</button>
+    <button onclick="filterKategori('laptop', this)">Laptop</button>
+    <button onclick="filterKategori('kamera', this)">Kamera</button>
+</div>
+
+<div class="container">
+    <div class="section-title">Katalog Produk</div>
+    <div class="katalog-grid">
+        
+        <div class="card" data-category="smartphone">
+            <img src="https://cdnpro.eraspace.com/media/mageplaza/blog/post/t/e/tecnopova7curve-primary.jpg" alt="Tecno Pova 7 Curve">
+            <div class="card-content">
+                <h3>Tecno Pova 7 Curve</h3>
+                <p>Chipset MediaTek Dimensity 7500 5G dengan Fitur Game Space</p>
+                <div class="harga">Rp 4.999.000</div>
+                <a href="#" class="btn-wa" target="_blank">Pesan via WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="card" data-category="smartphone">
+            <img src="https://www.nubia.com/content/dam/zte-devices/global/products/smartphones/nubia/nubia-neo-3-gt-5g/pc/03.png" alt="Nubia Neo 3 GT 5G">
+            <div class="card-content">
+                <h3>Nubia Neo 3 GT 5G</h3>
+                <p>Chipset Unisoc T9100 6nm 5G dengan Air Trigger</p>
+                <div class="harga">Rp 3.579.000</div>
+                <a href="#" class="btn-wa" target="_blank">Pesan via WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="card" data-category="smartphone">
+            <img src="https://static.promediateknologi.id/crop/0x0:0x0/1200x600/webp/photo/p1/1057/2024/04/04/Screenshot_20240404_145549_Chrome-01-2470869523.jpeg" alt="Asus ROG Phone 8">
+            <div class="card-content">
+                <h3>Asus ROG Phone 8</h3>
+                <p>Chipset Qualcomm Snapdragon 8 Gen 3 performa flagship</p>
+                <div class="harga">Rp 14.999.000</div>
+                <a href="#" class="btn-wa" target="_blank">Pesan via WhatsApp</a>
+            </div>
+        </div>
+        
+        <div class="card" data-category="tablet">
+            <img src="https://gadgetren.com/wp-content/uploads/2024/07/12_20240705_172257_0011.jpg" alt="iPad Pro (M4)">
+            <div class="card-content">
+                <h3>iPad Pro (M4)</h3>
+                <p>Prosesor Apple M4 3-nm dengan Layar Ultra Retina XDR</p>
+                <div class="harga">Rp 16.777.000</div>
+                <a href="#" class="btn-wa" target="_blank">Pesan via WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="card" data-category="laptop">
+            <img src="https://beritadewata.com/wp-content/uploads/2020/01/1.jpg" alt="TUF Gaming A15">
+            <div class="card-content">
+                <h3>TUF Gaming A15</h3>
+                <p>AMD Ryzen 5 7535HS dengan Grafis NVIDIA GeForce RTX 2050</p>
+                <div class="harga">Rp 27.899.000</div>
+                <a href="#" class="btn-wa" target="_blank">Pesan via WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="card" data-category="kamera">
+            <img src="https://thumb.viva.id/vivatechno/1265x711/2025/04/09/67f6a5dc46534-sony-zv-e10-mark-ii_techno.jpg" alt="Sony ZV-E10 II">
+            <div class="card-content">
+                <h3>Sony ZV-E10 II</h3>
+                <p>Sensor Exmor CMOS 26MP dengan Format APS-C untuk kualitas gambar halus</p>
+                <div class="harga">Rp 17.999.000</div>
+                <a href="#" class="btn-wa" target="_blank">Pesan via WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="card" data-category="smartphone">
+            <img src="https://cdn0-production-images-kly.akamaized.net/xccMRA_mDUFsmu2wJU9KGaJ7JV8=/1280x720/smart/filters:quality(75):strip_icc()/kly-media-production/medias/5506422/original/003762800_1771463842-Infinix_Note_60_Series_03.jpg" alt="Infinix Note 60 Pro">
+            <div class="card-content">
+                <h3>Infinix Note 60 Pro</h3>
+                <p>Ditenagai Snapdragon 7s Gen 4 dengan layar AMOLED 6,78 inci 1.5K</p>
+                <div class="harga">Rp 17.999.000</div>
+                <a href="#" class="btn-wa" target="_blank">Pesan via WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="card" data-category="laptop">
+            <img src="https://carisinyal.com/wp-content/uploads/2025/12/tecno-megabook_.webp" alt="Tecno Megabook">
+            <div class="card-content">
+                <h3>Tecno Megabook</h3>
+                <p>Laptop ringan dan tipis dengan performa tinggi untuk produktivitas harian</p>
+                <div class="harga">Rp 20.999.000</div>
+                <a href="#" class="btn-wa" target="_blank">Pesan via WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="card" data-category="smartphone">
+            <img src="https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/product/1764318534733/zip/img/wap/vivo-v60-with-all-inclusive-protection.png" alt="Vivo V60 5G">
+            <div class="card-content">
+                <h3>Vivo V60 5G</h3>
+                <p>Sudah menggunakan kamera Sony Telefoto untuk hasil foto tajam</p>
+                <div class="harga">Rp 7.999.000</div>
+                <a href="#" class="btn-wa" target="_blank">Pesan via WhatsApp</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <strong>Gabut.id</strong> &copy; 2026 — Menyediakan kebutuhan digital berkualitas bergaransi dengan harga terjangkau.
+</footer>
+
+<a href="https://wa.me/6281234567890?text=Halo%20Gabut.id,%20saya%20mau%20tanya%20produk" class="floating-wa" target="_blank">
+    Chat Admin
+</a>
+
+<script>
+// === GANTI NOMOR WHATSAPP DI SINI (gunakan kode negara 62 tanpa + atau 0 di depan) ===
+const NOMOR_WA = "6281234567890";
+
+// Otomatis mengisi link WhatsApp untuk setiap tombol produk & tombol utama
+document.addEventListener("DOMContentLoaded", function() {
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        const namaProduk = card.querySelector('h3').innerText;
+        const hargaProduk = card.querySelector('.harga').innerText;
+        const pesan = `Halo Gabut.id, saya tertarik dengan produk *${namaProduk}* (${hargaProduk}). Apakah masih tersedia?`;
+        const linkWA = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
+        card.querySelector('.btn-wa').setAttribute('href', linkWA);
+    });
+
+    const heroCta = document.querySelector('.hero-cta');
+    const floatingWa = document.querySelector('.floating-wa');
+    heroCta.href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent("Halo Gabut.id, saya mau tanya produk yang tersedia.")}`;
+    floatingWa.href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent("Halo Gabut.id, saya mau tanya produk.")}`;
+});
+
+function cariProduk() {
+    let input = document.getElementById('searchInput').value.toLowerCase();
+    let kartu = document.getElementsByClassName('card');
+    for (let i = 0; i < kartu.length; i++) {
+        let namaProduk = kartu[i].getElementsByTagName('h3')[0].innerText.toLowerCase();
+        kartu[i].style.display = namaProduk.includes(input) ? "" : "none";
+    }
+}
+
+document.getElementById("searchInput").addEventListener("keyup", function(event) {
+    if (event.key === "Enter") {
+        cariProduk();
+    }
+});
+
+function filterKategori(kategori, tombol) {
+    // Atur status tombol aktif
+    let buttons = document.querySelectorAll('.nav-categories button');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    tombol.classList.add('active');
+
+    // Filter kartu
+    let kartu = document.getElementsByClassName('card');
+    for (let i = 0; i < kartu.length; i++) {
+        let kategoriProduk = kartu[i].getAttribute('data-category');
+        if (kategori === 'all' || kategoriProduk === kategori) {
+            kartu[i].style.display = "";
+        } else {
+            kartu[i].style.display = "none";
+        }
+    }
+}
+</script>
+</body>
+</html>
