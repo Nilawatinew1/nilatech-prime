@@ -24,7 +24,7 @@
         body {
             font-family: 'DM Sans', 'Segoe UI', Roboto, sans-serif;
             margin: 0;
-            padding: 0;
+            padding: 0 0 88px 0;
             background-color: var(--bg-light);
             color: var(--text-dark);
             line-height: 1.6;
@@ -32,7 +32,7 @@
 
         /* --- HEADER --- */
         header {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(10px);
             display: flex;
             justify-content: space-between;
@@ -119,13 +119,13 @@
         .hero {
             background: var(--surface-white);
             text-align: center;
-            padding: 50px 20px 44px;
+            padding: 48px 20px 42px;
             border-bottom: 1px solid var(--border-color);
         }
 
         .hero h1 {
             font-family: 'Fraunces', Georgia, serif;
-            font-size: 2.55rem;
+            font-size: 2.5rem;
             font-weight: 800;
             margin: 0 auto 12px;
             max-width: 740px;
@@ -143,37 +143,16 @@
         }
 
         .hero p {
-            font-size: 1.08rem;
+            font-size: 1.06rem;
             color: var(--text-muted);
             max-width: 600px;
-            margin: 0 auto 22px;
-        }
-
-        .hero-badge-testimoni {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #eff6ff;
-            color: var(--primary-blue);
-            border: 1px solid #bfdbfe;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 12.5px;
-            font-weight: 700;
-            letter-spacing: 0.6px;
-            padding: 7px 16px;
-            border-radius: 999px;
-            text-decoration: none;
-            transition: 0.2s;
-        }
-
-        .hero-badge-testimoni:hover {
-            background: #dbeafe;
+            margin: 0 auto;
         }
 
         /* --- TESTIMONI SECTION --- */
         .testimoni-section {
             max-width: 1180px;
-            margin: 28px auto 0;
+            margin: 26px auto 0;
             padding: 0 20px;
         }
 
@@ -186,11 +165,6 @@
         }
 
         .testimoni-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
             margin-bottom: 16px;
         }
 
@@ -250,7 +224,7 @@
             line-height: 1.4;
         }
 
-        /* --- WHY US SECTION --- */
+        /* --- WHY US SECTION (TANPA BUBBLE + CENTANG) --- */
         .why-section {
             max-width: 1180px;
             margin: 22px auto 0;
@@ -261,7 +235,7 @@
             background: var(--surface-white);
             border: 1px solid var(--border-color);
             border-radius: 18px;
-            padding: 22px;
+            padding: 22px 24px;
         }
 
         .why-box h2 {
@@ -273,22 +247,30 @@
             text-align: center;
         }
 
-        .why-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 12px;
+        .why-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 28px;
         }
 
-        .why-item {
-            background: var(--bg-light);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 14px 12px;
-            text-align: center;
+        .why-list li {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 700;
             color: var(--text-dark);
+        }
+
+        .check-icon {
+            color: #16a34a;
+            font-weight: 800;
+            font-size: 15px;
         }
 
         /* --- CATEGORIES --- */
@@ -328,7 +310,7 @@
         /* --- CATALOG GRID --- */
         .container {
             max-width: 1180px;
-            margin: 36px auto;
+            margin: 34px auto 0;
             padding: 0 20px;
         }
 
@@ -336,7 +318,7 @@
             font-family: 'Fraunces', Georgia, serif;
             font-size: 1.45rem;
             font-weight: 700;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
             color: var(--text-dark);
         }
 
@@ -498,11 +480,11 @@
 
         /* --- REQUEST APP SECTION --- */
         .request-section {
-            margin-top: 44px;
+            margin-top: 40px;
             background: var(--surface-white);
             border: 1px solid var(--border-color);
             border-radius: 18px;
-            padding: 28px 24px;
+            padding: 26px 20px;
             text-align: center;
             box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
         }
@@ -572,8 +554,8 @@
             background: var(--surface-white);
             border-top: 1px solid var(--border-color);
             text-align: center;
-            padding: 32px 20px;
-            margin-top: 60px;
+            padding: 24px 20px;
+            margin-top: 48px;
             color: var(--text-muted);
             font-size: 14px;
         }
@@ -582,15 +564,15 @@
         .floating-wa {
             font-family: 'Space Grotesk', sans-serif;
             position: fixed;
-            bottom: 24px;
-            right: 24px;
+            bottom: 20px;
+            right: 20px;
             background: var(--wa-green);
             color: #ffffff;
             text-decoration: none;
-            padding: 12px 20px;
+            padding: 12px 18px;
             border-radius: 50px;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 13px;
             box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
             display: flex;
             align-items: center;
@@ -600,16 +582,20 @@
         }
 
         .floating-wa:hover {
-            transform: scale(1.05);
+            transform: scale(1.04);
             background: #1eb958;
         }
 
         /* --- RESPONSIVE MOBILE --- */
         @media (max-width: 768px) {
+            body {
+                padding-bottom: 84px;
+            }
+
             header {
                 flex-direction: column;
-                gap: 12px;
-                padding: 14px 5%;
+                gap: 10px;
+                padding: 12px 16px;
             }
 
             .search-container {
@@ -617,22 +603,51 @@
             }
 
             .hero {
-                padding: 40px 20px;
+                padding: 34px 16px 30px;
             }
 
             .hero h1 {
-                font-size: 1.85rem;
+                font-size: 1.75rem;
             }
 
-            .why-grid {
+            .hero p {
+                font-size: 0.96rem;
+            }
+
+            .testimoni-section,
+            .why-section,
+            .container {
+                padding: 0 14px;
+            }
+
+            .testimoni-box,
+            .why-box,
+            .request-section {
+                padding: 16px;
+                border-radius: 14px;
+            }
+
+            .testimoni-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .testimoni-img-wrap {
+                height: 135px;
+            }
+
+            .why-list {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
             }
 
             .nav-categories {
+                margin-top: 18px;
                 justify-content: flex-start;
                 flex-wrap: nowrap;
                 overflow-x: auto;
-                padding: 12px 16px;
+                padding: 12px 14px;
             }
 
             .nav-categories::-webkit-scrollbar {
@@ -650,6 +665,17 @@
 
             .card {
                 padding: 16px 12px;
+            }
+
+            .card h3 {
+                font-size: 0.9rem;
+            }
+
+            .floating-wa {
+                bottom: 14px;
+                right: 14px;
+                padding: 10px 15px;
+                font-size: 12px;
             }
         }
     </style>
@@ -671,7 +697,6 @@
 <section class="hero">
     <h1>Solusi Kebutuhan Digital di <span class="blue">Gabut</span><span class="red">.id</span></h1>
     <p>Menyediakan kebutuhan digital berkualitas bergaransi dengan harga terjangkau</p>
-    <a href="#testimoni" class="hero-badge-testimoni">TESTIMONI PELANGGAN</a>
 </section>
 
 <section id="testimoni" class="testimoni-section" aria-label="Testimoni Pelanggan">
@@ -686,12 +711,12 @@
 <section class="why-section" aria-label="Keunggulan Toko">
     <div class="why-box">
         <h2>KENAPA HARUS BELI DISINI?</h2>
-        <div class="why-grid">
-            <div class="why-item">LENGKAP</div>
-            <div class="why-item">PROSES CEPAT</div>
-            <div class="why-item">BERGARANSI</div>
-            <div class="why-item">HARGA TERJANGKAU</div>
-        </div>
+        <ul class="why-list">
+            <li><span class="check-icon">✓</span> PRODUK LENGKAP</li>
+            <li><span class="check-icon">✓</span> PROSES CEPAT</li>
+            <li><span class="check-icon">✓</span> BERGARANSI</li>
+            <li><span class="check-icon">✓</span> HARGA TERJANGKAU</li>
+        </ul>
     </div>
 </section>
 
@@ -727,7 +752,7 @@
 </div>
 
 <footer>
-    <strong>Gabut.id</strong> &copy; 2026 — Menyediakan kebutuhan digital berkualitas bergaransi dengan harga terjangkau.
+    <strong>Gabut.id</strong> &copy; 2026
 </footer>
 
 <a href="#" class="floating-wa" target="_blank" rel="noopener noreferrer">
@@ -737,10 +762,6 @@
 <script>
 const NOMOR_WA = "6287794081251";
 
-/*
- * Isi `gambar` dengan path file lokal (misal "testimoni/netflix-1.jpg")
- * atau URL gambar. Di atas gambar otomatis tampil nama aplikasi yang dibeli.
- */
 const TESTIMONI = [
     { aplikasi: "NETFLIX", gambar: "" },
     { aplikasi: "CAPCUT", gambar: "" },
