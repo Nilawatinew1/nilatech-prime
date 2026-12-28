@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gabut.id - Kebutuhan Digital Berkualitas &amp; Bergaransi</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-blue: #0b4da2;
@@ -22,7 +22,7 @@
         }
 
         body {
-            font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, sans-serif;
+            font-family: 'DM Sans', 'Segoe UI', Roboto, sans-serif;
             margin: 0;
             padding: 0;
             background-color: var(--bg-light);
@@ -59,8 +59,9 @@
         }
 
         .brand-name {
+            font-family: 'Space Grotesk', sans-serif;
             font-size: 22px;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--primary-blue);
             letter-spacing: -0.5px;
         }
@@ -98,13 +99,13 @@
         }
 
         .btn-search {
+            font-family: 'Space Grotesk', sans-serif;
             background: var(--primary-blue);
             color: #ffffff;
             border: none;
             padding: 8px 20px;
             border-radius: 50px;
-            font-family: inherit;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 13px;
             cursor: pointer;
             transition: 0.2s;
@@ -118,18 +119,19 @@
         .hero {
             background: var(--surface-white);
             text-align: center;
-            padding: 50px 20px 40px;
+            padding: 50px 20px 44px;
             border-bottom: 1px solid var(--border-color);
         }
 
         .hero h1 {
-            font-size: 2.5rem;
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 2.55rem;
             font-weight: 800;
-            margin: 0 auto 14px;
-            max-width: 720px;
+            margin: 0 auto 12px;
+            max-width: 740px;
             color: var(--text-dark);
-            letter-spacing: -1px;
-            line-height: 1.2;
+            letter-spacing: -0.8px;
+            line-height: 1.18;
         }
 
         .hero h1 .blue {
@@ -141,17 +143,161 @@
         }
 
         .hero p {
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             color: var(--text-muted);
             max-width: 600px;
-            margin: 0 auto;
+            margin: 0 auto 22px;
+        }
+
+        .hero-badge-testimoni {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #eff6ff;
+            color: var(--primary-blue);
+            border: 1px solid #bfdbfe;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .hero-badge-testimoni:hover {
+            background: #dbeafe;
+        }
+
+        /* --- TESTIMONI SECTION --- */
+        .testimoni-section {
+            max-width: 1180px;
+            margin: 28px auto 0;
+            padding: 0 20px;
+        }
+
+        .testimoni-box {
+            background: var(--surface-white);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02);
+        }
+
+        .testimoni-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .testimoni-head h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.25rem;
+            margin: 0;
+            color: var(--text-dark);
+        }
+
+        .testimoni-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .testimoni-card {
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            background: var(--bg-light);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .testimoni-app {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            background: #ffffff;
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .testimoni-img-wrap {
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .testimoni-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .testimoni-placeholder {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* --- WHY US SECTION --- */
+        .why-section {
+            max-width: 1180px;
+            margin: 22px auto 0;
+            padding: 0 20px;
+        }
+
+        .why-box {
+            background: var(--surface-white);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 22px;
+        }
+
+        .why-box h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 0.8px;
+            color: var(--primary-red);
+            margin: 0 0 14px 0;
+            text-align: center;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .why-item {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 12px;
+            text-align: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-dark);
         }
 
         /* --- CATEGORIES --- */
         .nav-categories {
             background: var(--surface-white);
+            margin-top: 26px;
             padding: 14px 20px;
             text-align: center;
+            border-top: 1px solid var(--border-color);
             border-bottom: 1px solid var(--border-color);
             display: flex;
             justify-content: center;
@@ -160,12 +306,12 @@
         }
 
         .nav-categories button {
+            font-family: 'Space Grotesk', sans-serif;
             background: transparent;
             border: 1px solid var(--border-color);
             color: var(--text-muted);
             padding: 8px 16px;
             border-radius: 50px;
-            font-family: inherit;
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
@@ -187,8 +333,9 @@
         }
 
         .section-title {
-            font-size: 1.4rem;
-            font-weight: 800;
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.45rem;
+            font-weight: 700;
             margin-bottom: 24px;
             color: var(--text-dark);
         }
@@ -247,27 +394,29 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 800;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
             font-size: 20px;
             color: #ffffff;
             letter-spacing: -0.5px;
         }
 
         .card h3 {
+            font-family: 'Space Grotesk', sans-serif;
             color: var(--text-dark);
-            font-size: 1rem;
-            font-weight: 800;
+            font-size: 0.98rem;
+            font-weight: 700;
             margin: 0 0 14px 0;
         }
 
         .btn-detail {
+            font-family: 'Space Grotesk', sans-serif;
             width: 100%;
             background: #eff6ff;
             color: var(--primary-blue);
             border: 1px solid #bfdbfe;
             padding: 10px 14px;
             border-radius: 10px;
-            font-family: inherit;
             font-weight: 700;
             font-size: 13px;
             cursor: pointer;
@@ -306,7 +455,7 @@
             border: 1px solid var(--border-color);
             border-radius: 10px;
             font-size: 12.5px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-dark);
             cursor: pointer;
             background: var(--bg-light);
@@ -329,6 +478,7 @@
         }
 
         .btn-cek-harga {
+            font-family: 'Space Grotesk', sans-serif;
             display: block;
             width: 100%;
             background: var(--primary-blue);
@@ -358,12 +508,13 @@
         }
 
         .request-badge {
+            font-family: 'Space Grotesk', sans-serif;
             display: inline-block;
             background: #fef2f2;
             color: var(--primary-red);
             border: 1px solid #fecaca;
             font-size: 12px;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: 0.4px;
             padding: 6px 14px;
             border-radius: 50px;
@@ -398,15 +549,15 @@
         }
 
         .btn-kirim-wa {
+            font-family: 'Space Grotesk', sans-serif;
             width: 100%;
             background: var(--wa-green);
             color: #ffffff;
             border: none;
             padding: 13px 20px;
             border-radius: 12px;
-            font-family: inherit;
             font-size: 14px;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: 0.4px;
             cursor: pointer;
             transition: 0.2s;
@@ -429,6 +580,7 @@
 
         /* --- FLOATING WA BUTTON --- */
         .floating-wa {
+            font-family: 'Space Grotesk', sans-serif;
             position: fixed;
             bottom: 24px;
             right: 24px;
@@ -470,6 +622,10 @@
 
             .hero h1 {
                 font-size: 1.85rem;
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .nav-categories {
@@ -515,6 +671,28 @@
 <section class="hero">
     <h1>Solusi Kebutuhan Digital di <span class="blue">Gabut</span><span class="red">.id</span></h1>
     <p>Menyediakan kebutuhan digital berkualitas bergaransi dengan harga terjangkau</p>
+    <a href="#testimoni" class="hero-badge-testimoni">TESTIMONI PELANGGAN</a>
+</section>
+
+<section id="testimoni" class="testimoni-section" aria-label="Testimoni Pelanggan">
+    <div class="testimoni-box">
+        <div class="testimoni-head">
+            <h2>Testimoni Pelanggan</h2>
+        </div>
+        <div class="testimoni-grid" id="testimoniGrid"></div>
+    </div>
+</section>
+
+<section class="why-section" aria-label="Keunggulan Toko">
+    <div class="why-box">
+        <h2>KENAPA HARUS BELI DISINI?</h2>
+        <div class="why-grid">
+            <div class="why-item">LENGKAP</div>
+            <div class="why-item">PROSES CEPAT</div>
+            <div class="why-item">BERGARANSI</div>
+            <div class="why-item">HARGA TERJANGKAU</div>
+        </div>
+    </div>
 </section>
 
 <div class="nav-categories">
@@ -549,7 +727,7 @@
 </div>
 
 <footer>
-    <strong>Gabut.id</strong> &copy; 2026
+    <strong>Gabut.id</strong> &copy; 2026 — Menyediakan kebutuhan digital berkualitas bergaransi dengan harga terjangkau.
 </footer>
 
 <a href="#" class="floating-wa" target="_blank" rel="noopener noreferrer">
@@ -560,286 +738,79 @@
 const NOMOR_WA = "6287794081251";
 
 /*
- * Cara ganti logo aplikasi:
- * Isi `logoUrl` dengan link gambar langsung dari internet (misal PNG/SVG/JPG)
- * atau path file lokal seperti "logos/netflix.png".
- * Jika link gagal dimuat, otomatis tampil fallback inisial dengan warna `color`.
+ * Isi `gambar` dengan path file lokal (misal "testimoni/netflix-1.jpg")
+ * atau URL gambar. Di atas gambar otomatis tampil nama aplikasi yang dibeli.
  */
+const TESTIMONI = [
+    { aplikasi: "NETFLIX", gambar: "" },
+    { aplikasi: "CAPCUT", gambar: "" },
+    { aplikasi: "CANVA", gambar: "" },
+    { aplikasi: "CHATGPT PLUS", gambar: "" }
+];
+
 const PRODUK = [
     // --- HIBURAN ---
-    {
-        kategori: "hiburan",
-        nama: "NETFLIX",
-        icon: "N",
-        color: "#e50914",
-        logoUrl: "https://yt3.googleusercontent.com/3b73AYEMMfa3SX5KJMeygio9smTPvrPrpicuQZbfQ_2DN7dV_ApiRM4CdYjSprEy1YYvt_9b=s900-c-k-c0x00ffffff-no-rj",
-        paket: ["1 Minggu", "1 Bulan", "1 Bulan Semiprivate"],
-        garansi: "Garansi sesuai durasi"
-    },
-    {
-        kategori: "hiburan",
-        nama: "DRAMA AI (All in One)",
-        icon: "DA",
-        color: "#7e22ce",
-        logoUrl: "",
-        paket: ["3 Hari", "1 Minggu", "1 Bulan"],
-        garansi: "Garansi sesuai durasi"
-    },
-    {
-        kategori: "hiburan",
-        nama: "DRAMA AI (DramaWave / DramaBox / ReelShort)",
-        icon: "DB",
-        color: "#db2777",
-        logoUrl: "",
-        paket: ["1 Bulan"],
-        garansi: "Garansi sesuai durasi"
-    },
-    {
-        kategori: "hiburan",
-        nama: "CAPCUT",
-        icon: "CC",
-        color: "#0f172a",
-        logoUrl: "https://cdn.simpleicons.org/capcut/0F172A",
-        paket: ["1 Minggu", "1 Bulan"],
-        garansi: "Garansi sesuai durasi"
-    },
-    {
-        kategori: "hiburan",
-        nama: "CANVA",
-        icon: "C",
-        color: "#0284c7",
-        logoUrl: "https://cdn.simpleicons.org/canva/00C4CC",
-        paket: ["1 Bulan"],
-        garansi: "Garansi sesuai durasi"
-    },
-    {
-        kategori: "hiburan",
-        nama: "GETCONTACT",
-        icon: "GC",
-        color: "#0369a1",
-        logoUrl: "",
-        paket: ["1 Bulan"],
-        garansi: "Garansi sesuai durasi"
-    },
-    {
-        kategori: "hiburan",
-        nama: "SPOTIFY PREMIUM",
-        icon: "SP",
-        color: "#16a34a",
-        logoUrl: "https://cdn.simpleicons.org/spotify/1DB954",
-        paket: ["1 Bulan"],
-        garansi: "Garansi sesuai durasi"
-    },
-    {
-        kategori: "hiburan",
-        nama: "YOUTUBE PREMIUM",
-        icon: "YT",
-        color: "#dc2626",
-        logoUrl: "https://cdn.simpleicons.org/youtube/FF0000",
-        paket: ["1 Bulan"],
-        garansi: "Garansi sesuai durasi"
-    },
+    { kategori: "hiburan", nama: "NETFLIX", icon: "N", color: "#e50914", logoUrl: "https://cdn.simpleicons.org/netflix/E50914", paket: ["1 Minggu", "1 Bulan", "1 Bulan Semiprivate"], garansi: "Garansi sesuai durasi" },
+    { kategori: "hiburan", nama: "DRAMA AI (All in One)", icon: "DA", color: "#7e22ce", logoUrl: "", paket: ["3 Hari", "1 Minggu", "1 Bulan"], garansi: "Garansi sesuai durasi" },
+    { kategori: "hiburan", nama: "DRAMA AI (DramaWave / DramaBox / ReelShort)", icon: "DB", color: "#db2777", logoUrl: "", paket: ["1 Bulan"], garansi: "Garansi sesuai durasi" },
+    { kategori: "hiburan", nama: "CAPCUT", icon: "CC", color: "#0f172a", logoUrl: "https://cdn.simpleicons.org/capcut/0F172A", paket: ["1 Minggu", "1 Bulan"], garansi: "Garansi sesuai durasi" },
+    { kategori: "hiburan", nama: "CANVA", icon: "C", color: "#0284c7", logoUrl: "https://cdn.simpleicons.org/canva/00C4CC", paket: ["1 Bulan"], garansi: "Garansi sesuai durasi" },
+    { kategori: "hiburan", nama: "GETCONTACT", icon: "GC", color: "#0369a1", logoUrl: "", paket: ["1 Bulan"], garansi: "Garansi sesuai durasi" },
+    { kategori: "hiburan", nama: "SPOTIFY PREMIUM", icon: "SP", color: "#16a34a", logoUrl: "https://cdn.simpleicons.org/spotify/1DB954", paket: ["1 Bulan"], garansi: "Garansi sesuai durasi" },
+    { kategori: "hiburan", nama: "YOUTUBE PREMIUM", icon: "YT", color: "#dc2626", logoUrl: "https://cdn.simpleicons.org/youtube/FF0000", paket: ["1 Bulan"], garansi: "Garansi sesuai durasi" },
 
     // --- CLOUD STORAGE ---
-    {
-        kategori: "storage",
-        nama: "GOOGLE DRIVE",
-        icon: "GD",
-        color: "#1d4ed8",
-        logoUrl: "https://cdn.simpleicons.org/googledrive/4285F4",
-        paket: ["Lifetime 100 GB"],
-        garansi: "Garansi 2 minggu"
-    },
+    { kategori: "storage", nama: "GOOGLE DRIVE", icon: "GD", color: "#1d4ed8", logoUrl: "https://cdn.simpleicons.org/googledrive/4285F4", paket: ["Lifetime 100 GB"], garansi: "Garansi 2 minggu" },
 
     // --- COMPUTER TOOLS ---
-    {
-        kategori: "computer",
-        nama: "MICROSOFT OFFICE",
-        icon: "O",
-        color: "#ea580c",
-        logoUrl: "",
-        paket: ["2010", "2013", "2016", "2019", "2021", "2024"],
-        garansi: "Garansi 7 hari setelah produk dikirim"
-    },
-    {
-        kategori: "computer",
-        nama: "MICROSOFT 365",
-        icon: "365",
-        color: "#1d4ed8",
-        logoUrl: "",
-        paket: ["Per 1 Tahun"],
-        garansi: "Garansi 7 hari setelah produk dikirim"
-    },
-    {
-        kategori: "computer",
-        nama: "WINDOWS 10",
-        icon: "W10",
-        color: "#0284c7",
-        logoUrl: "",
-        paket: [
-            "Home", "Pro", "Education", "Enterprise",
-            "Pro Education", "Pro for Workstation",
-            "Enterprise LTSB 2015", "Enterprise LTSB 2016",
-            "Enterprise LTSC 2019", "Enterprise LTSC 2021"
-        ],
-        garansi: "Garansi 7 hari setelah produk dikirim"
-    },
-    {
-        kategori: "computer",
-        nama: "WINDOWS 11",
-        icon: "W11",
-        color: "#0b4da2",
-        logoUrl: "",
-        paket: [
-            "Home", "Pro", "Education",
-            "Pro Education", "Enterprise", "Pro for Workstation"
-        ],
-        garansi: "Garansi 7 hari setelah produk dikirim"
-    },
+    { kategori: "computer", nama: "MICROSOFT OFFICE", icon: "O", color: "#ea580c", logoUrl: "", paket: ["2010", "2013", "2016", "2019", "2021", "2024"], garansi: "Garansi 7 hari setelah produk dikirim" },
+    { kategori: "computer", nama: "MICROSOFT 365", icon: "365", color: "#1d4ed8", logoUrl: "", paket: ["Per 1 Tahun"], garansi: "Garansi 7 hari setelah produk dikirim" },
+    { kategori: "computer", nama: "WINDOWS 10", icon: "W10", color: "#0284c7", logoUrl: "", paket: ["Home", "Pro", "Education", "Enterprise", "Pro Education", "Pro for Workstation", "Enterprise LTSB 2015", "Enterprise LTSB 2016", "Enterprise LTSC 2019", "Enterprise LTSC 2021"], garansi: "Garansi 7 hari setelah produk dikirim" },
+    { kategori: "computer", nama: "WINDOWS 11", icon: "W11", color: "#0b4da2", logoUrl: "", paket: ["Home", "Pro", "Education", "Pro Education", "Enterprise", "Pro for Workstation"], garansi: "Garansi 7 hari setelah produk dikirim" },
 
     // --- AI ---
-    {
-        kategori: "ai",
-        nama: "CHATGPT GO",
-        icon: "GPT",
-        color: "#059669",
-        logoUrl: "https://cdn.simpleicons.org/openai/10A37F",
-        paket: ["1 Bulan"],
-        garansi: "Garansi sesuai durasi"
-    },
-    {
-        kategori: "ai",
-        nama: "CHATGPT PLUS",
-        icon: "GPT+",
-        color: "#047857",
-        logoUrl: "https://cdn.simpleicons.org/openai/047857",
-        paket: ["1 Bulan"],
-        garansi: "Garansi sesuai durasi"
-    },
-    {
-        kategori: "ai",
-        nama: "GEMINI PRO",
-        icon: "✦",
-        color: "#2563eb",
-        logoUrl: "https://cdn.simpleicons.org/googlegemini/4285F4",
-        paket: ["1 Bulan", "18 Bulan"],
-        garansi: "Garansi 20 hari / 3 bulan"
-    },
-    {
-        kategori: "ai",
-        nama: "GEMINI PLUS",
-        icon: "✦+",
-        color: "#4f46e5",
-        logoUrl: "https://cdn.simpleicons.org/googlegemini/4F46E5",
-        paket: ["1 Bulan"],
-        garansi: "Garansi 20 hari"
-    },
-    {
-        kategori: "ai",
-        nama: "GEMINI PLUS (Head)",
-        icon: "✦H",
-        color: "#6d28d9",
-        logoUrl: "https://cdn.simpleicons.org/googlegemini/6D28D9",
-        paket: ["1 Bulan"],
-        garansi: "Tidak ada garansi (Head)"
-    },
-    {
-        kategori: "ai",
-        nama: "GROK",
-        icon: "X",
-        color: "#0f172a",
-        logoUrl: "",
-        paket: ["2 Minggu", "1 Bulan"],
-        garansi: "Bergaransi"
-    },
-    {
-        kategori: "ai",
-        nama: "CLAUDE",
-        icon: "CL",
-        color: "#c2410c",
-        logoUrl: "https://cdn.simpleicons.org/claude/D97757",
-        paket: ["1 Minggu", "1 Bulan"],
-        garansi: "Bergaransi"
-    },
+    { kategori: "ai", nama: "CHATGPT GO", icon: "GPT", color: "#059669", logoUrl: "https://cdn.simpleicons.org/openai/10A37F", paket: ["1 Bulan"], garansi: "Garansi sesuai durasi" },
+    { kategori: "ai", nama: "CHATGPT PLUS", icon: "GPT+", color: "#047857", logoUrl: "https://cdn.simpleicons.org/openai/047857", paket: ["1 Bulan"], garansi: "Garansi sesuai durasi" },
+    { kategori: "ai", nama: "GEMINI PRO", icon: "✦", color: "#2563eb", logoUrl: "https://cdn.simpleicons.org/googlegemini/4285F4", paket: ["1 Bulan", "18 Bulan"], garansi: "Garansi 20 hari / 3 bulan" },
+    { kategori: "ai", nama: "GEMINI PLUS", icon: "✦+", color: "#4f46e5", logoUrl: "https://cdn.simpleicons.org/googlegemini/4F46E5", paket: ["1 Bulan"], garansi: "Garansi 20 hari" },
+    { kategori: "ai", nama: "GEMINI PLUS (Head)", icon: "✦H", color: "#6d28d9", logoUrl: "https://cdn.simpleicons.org/googlegemini/6D28D9", paket: ["1 Bulan"], garansi: "Tidak ada garansi (Head)" },
+    { kategori: "ai", nama: "GROK", icon: "X", color: "#0f172a", logoUrl: "", paket: ["2 Minggu", "1 Bulan"], garansi: "Bergaransi" },
+    { kategori: "ai", nama: "CLAUDE", icon: "CL", color: "#c2410c", logoUrl: "https://cdn.simpleicons.org/claude/D97757", paket: ["1 Minggu", "1 Bulan"], garansi: "Bergaransi" },
 
     // --- VIDEO KELAS ONLINE ---
-    {
-        kategori: "kelas",
-        nama: "Belajar Menulis untuk Pemula (Tempo Institute)",
-        icon: "01",
-        color: "#a16207",
-        logoUrl: "",
-        paket: ["Akses Video Kelas"],
-        garansi: "Ada alur pembelajaran terstruktur"
-    },
-    {
-        kategori: "kelas",
-        nama: "Belajar Excel dari Dasar (Sam)",
-        icon: "02",
-        color: "#15803d",
-        logoUrl: "",
-        paket: ["Akses Video Kelas"],
-        garansi: "Ada alur pembelajaran terstruktur"
-    },
-    {
-        kategori: "kelas",
-        nama: "Kelas Menulis Cerpen (Raditya Dika)",
-        icon: "03",
-        color: "#0369a1",
-        logoUrl: "",
-        paket: ["Akses Video Kelas"],
-        garansi: "Ada alur pembelajaran terstruktur"
-    },
-    {
-        kategori: "kelas",
-        nama: "Personal Branding (Pandji Pragiwaksono)",
-        icon: "04",
-        color: "#7e22ce",
-        logoUrl: "",
-        paket: ["Akses Video Kelas"],
-        garansi: "Ada alur pembelajaran terstruktur"
-    },
-    {
-        kategori: "kelas",
-        nama: "Storytelling di Media Sosial (Raditya Dika)",
-        icon: "05",
-        color: "#be185d",
-        logoUrl: "",
-        paket: ["Akses Video Kelas"],
-        garansi: "Video sudah disusun rapi"
-    },
+    { kategori: "kelas", nama: "Belajar Menulis untuk Pemula (Tempo Institute)", icon: "01", color: "#a16207", logoUrl: "", paket: ["Akses Video Kelas"], garansi: "Ada alur pembelajaran terstruktur" },
+    { kategori: "kelas", nama: "Belajar Excel dari Dasar (Sam)", icon: "02", color: "#15803d", logoUrl: "", paket: ["Akses Video Kelas"], garansi: "Ada alur pembelajaran terstruktur" },
+    { kategori: "kelas", nama: "Kelas Menulis Cerpen (Raditya Dika)", icon: "03", color: "#0369a1", logoUrl: "", paket: ["Akses Video Kelas"], garansi: "Ada alur pembelajaran terstruktur" },
+    { kategori: "kelas", nama: "Personal Branding (Pandji Pragiwaksono)", icon: "04", color: "#7e22ce", logoUrl: "", paket: ["Akses Video Kelas"], garansi: "Ada alur pembelajaran terstruktur" },
+    { kategori: "kelas", nama: "Storytelling di Media Sosial (Raditya Dika)", icon: "05", color: "#be185d", logoUrl: "", paket: ["Akses Video Kelas"], garansi: "Video sudah disusun rapi" },
 
     // --- STREAMING FILM ---
-    {
-        kategori: "film",
-        nama: "Mens Rea (Pandji Pragiwaksono)",
-        icon: "🎬",
-        color: "#b91c1c",
-        logoUrl: "",
-        paket: ["Streaming Film"],
-        garansi: "Siap tonton"
-    },
-    {
-        kategori: "film",
-        nama: "Ghost in The Cell (2026)",
-        icon: "🎬",
-        color: "#1e293b",
-        logoUrl: "",
-        paket: ["Streaming Film"],
-        garansi: "Siap tonton"
-    },
+    { kategori: "film", nama: "Mens Rea (Pandji Pragiwaksono)", icon: "🎬", color: "#b91c1c", logoUrl: "", paket: ["Streaming Film"], garansi: "Siap tonton" },
+    { kategori: "film", nama: "Ghost in The Cell (2026)", icon: "🎬", color: "#1e293b", logoUrl: "", paket: ["Streaming Film"], garansi: "Siap tonton" },
 
     // --- GABUT.ID CELL ---
-    {
-        kategori: "cell",
-        nama: "Token Listrik PLN",
-        icon: "⚡",
-        color: "#d97706",
-        logoUrl: "",
-        paket: ["5rb", "10rb", "15rb"],
-        garansi: "Proses cepat"
-    }
+    { kategori: "cell", nama: "Token Listrik PLN", icon: "⚡", color: "#d97706", logoUrl: "", paket: ["5rb", "10rb", "15rb"], garansi: "Proses cepat" }
 ];
+
+function renderTestimoni() {
+    const grid = document.getElementById("testimoniGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+
+    TESTIMONI.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "testimoni-card";
+        const kontenGambar = item.gambar
+            ? `<img src="${item.gambar}" alt="Testimoni ${item.aplikasi}" onerror="this.outerHTML='<div class=\\'testimoni-placeholder\\'>Gambar belum termuat</div>';">`
+            : `<div class="testimoni-placeholder">Slot screenshot<br>(isi path di TESTIMONI)</div>`;
+
+        card.innerHTML = `
+            <div class="testimoni-app">${item.aplikasi}</div>
+            <div class="testimoni-img-wrap">${kontenGambar}</div>
+        `;
+        grid.appendChild(card);
+    });
+}
 
 function buatLinkWA(namaProduk, paket) {
     const pesan = `Halo Gabut.id, saya mau cek harga *${namaProduk}* paket *${paket}*.`;
@@ -906,6 +877,7 @@ function kirimRequestWA(event) {
 }
 
 document.addEventListener("DOMContentLoaded", function() {
+    renderTestimoni();
     renderProduk();
     const floatingWa = document.querySelector(".floating-wa");
     if (floatingWa) {
