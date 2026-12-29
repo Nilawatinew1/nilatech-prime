@@ -21,10 +21,14 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'DM Sans', 'Segoe UI', Roboto, sans-serif;
             margin: 0;
-            padding: 0 0 88px 0;
+            padding: 0 0 104px 0;
             background-color: var(--bg-light);
             color: var(--text-dark);
             line-height: 1.6;
@@ -115,19 +119,81 @@
             background: #083b7e;
         }
 
+        /* --- TOP PROMO BANNER (RINGKAS & FULL BINGKAI) --- */
+        .top-promo-wrap {
+            display: none;
+            max-width: 680px;
+            margin: 14px auto 0;
+            padding: 0 20px;
+        }
+
+        .top-promo-wrap.show {
+            display: block;
+        }
+
+        .top-promo-card {
+            position: relative;
+            background: var(--primary-blue);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 0;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
+            overflow: hidden;
+        }
+
+        .top-promo-card a {
+            display: block;
+            width: 100%;
+            text-decoration: none;
+        }
+
+        .top-promo-card img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: contain;
+            background: var(--primary-blue);
+            display: block;
+        }
+
+        .top-promo-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(15, 23, 42, 0.75);
+            color: #ffffff;
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            z-index: 2;
+        }
+
+        .top-promo-close:hover {
+            background: rgba(15, 23, 42, 0.95);
+        }
+
         /* --- HERO SECTION --- */
         .hero {
             background: var(--surface-white);
             text-align: center;
-            padding: 48px 20px 42px;
+            padding: 40px 20px 36px;
+            margin-top: 18px;
+            border-top: 1px solid var(--border-color);
             border-bottom: 1px solid var(--border-color);
         }
 
         .hero h1 {
             font-family: 'Fraunces', Georgia, serif;
-            font-size: 2.5rem;
+            font-size: 2.35rem;
             font-weight: 800;
-            margin: 0 auto 12px;
+            margin: 0 auto 10px;
             max-width: 740px;
             color: var(--text-dark);
             letter-spacing: -0.8px;
@@ -143,16 +209,16 @@
         }
 
         .hero p {
-            font-size: 1.06rem;
+            font-size: 1.02rem;
             color: var(--text-muted);
             max-width: 600px;
             margin: 0 auto;
         }
 
-        /* --- TESTIMONI SECTION --- */
+        /* --- TESTIMONI SECTION (3 KARTU PER LAYAR, GESER, FOKUS TENGAH) --- */
         .testimoni-section {
             max-width: 1180px;
-            margin: 26px auto 0;
+            margin: 24px auto 0;
             padding: 0 20px;
         }
 
@@ -160,68 +226,61 @@
             background: var(--surface-white);
             border: 1px solid var(--border-color);
             border-radius: 18px;
-            padding: 22px;
+            padding: 16px;
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02);
         }
 
-        .testimoni-head {
-            margin-bottom: 16px;
-        }
-
-        .testimoni-head h2 {
-            font-family: 'Fraunces', Georgia, serif;
-            font-size: 1.25rem;
-            margin: 0;
-            color: var(--text-dark);
-        }
-
         .testimoni-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            display: flex;
+            flex-wrap: nowrap;
             gap: 14px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 6px;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent;
+        }
+
+        .testimoni-grid::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .testimoni-grid::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
         }
 
         .testimoni-card {
+            flex: 0 0 calc((100% - 28px) / 3);
+            min-width: 280px;
+            height: 270px;
+            scroll-snap-align: start;
             border: 1px solid var(--border-color);
             border-radius: 14px;
             overflow: hidden;
-            background: var(--bg-light);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .testimoni-app {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--primary-blue);
             background: #ffffff;
-            padding: 9px 12px;
-            border-bottom: 1px solid var(--border-color);
-            text-align: center;
+            position: relative;
         }
 
-        .testimoni-img-wrap {
-            height: 170px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #f1f5f9;
-            padding: 8px;
-            text-align: center;
-        }
-
-        .testimoni-img-wrap img {
+        .testimoni-card img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            border-radius: 8px;
+            object-position: center 62%;
+            transform: scale(1.42);
+            transform-origin: center 62%;
+            display: block;
         }
 
         .testimoni-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 12px;
             color: var(--text-muted);
-            line-height: 1.4;
+            text-align: center;
         }
 
         /* --- WHY US SECTION --- */
@@ -478,29 +537,66 @@
             background: #083b7e;
         }
 
-        /* --- REQUEST APP SECTION --- */
+        /* --- REQUEST APP SECTION (KUNING + LAKBAN WARNING) --- */
         .request-section {
-            margin-top: 40px;
-            background: var(--surface-white);
-            border: 1px solid var(--border-color);
+            position: relative;
+            margin-top: 46px;
+            background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+            border: 2px solid #0f172a;
             border-radius: 18px;
-            padding: 26px 20px;
+            padding: 36px 22px 32px;
             text-align: center;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
+            overflow: visible;
+        }
+
+        .request-section::before,
+        .request-section::after {
+            content: "⚠ WARNING • REQUEST APP • WARNING ⚠";
+            position: absolute;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            color: #facc15;
+            background: repeating-linear-gradient(
+                -45deg,
+                #0f172a,
+                #0f172a 10px,
+                #1e293b 10px,
+                #1e293b 20px
+            );
+            border: 1.5px solid #0f172a;
+            padding: 5px 16px;
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.25);
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .request-section::before {
+            top: -13px;
+            left: 18px;
+            transform: rotate(-3.5deg);
+        }
+
+        .request-section::after {
+            bottom: -13px;
+            right: 18px;
+            transform: rotate(3deg);
         }
 
         .request-badge {
             font-family: 'Space Grotesk', sans-serif;
             display: inline-block;
-            background: #fef2f2;
-            color: var(--primary-red);
-            border: 1px solid #fecaca;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            padding: 6px 14px;
+            background: #0f172a;
+            color: #fde047;
+            border: 2px solid #0f172a;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            padding: 7px 18px;
             border-radius: 50px;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
         .request-form {
@@ -515,8 +611,8 @@
             width: 100%;
             padding: 13px 16px;
             border-radius: 12px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-light);
+            border: 2px solid #0f172a;
+            background: #ffffff;
             color: var(--text-dark);
             font-family: inherit;
             font-size: 14px;
@@ -525,9 +621,7 @@
         }
 
         .request-input:focus {
-            border-color: var(--primary-blue);
-            background: var(--surface-white);
-            box-shadow: 0 0 0 3px rgba(11, 77, 162, 0.1);
+            box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.22);
         }
 
         .btn-kirim-wa {
@@ -535,12 +629,12 @@
             width: 100%;
             background: var(--wa-green);
             color: #ffffff;
-            border: none;
+            border: 2px solid #0f172a;
             padding: 13px 20px;
             border-radius: 12px;
             font-size: 14px;
             font-weight: 700;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.5px;
             cursor: pointer;
             transition: 0.2s;
         }
@@ -560,84 +654,37 @@
             font-size: 14px;
         }
 
-        /* --- FLOATING PROMO IMAGE BADGE --- */
-        .promo-badge-float {
-            display: none;
-            position: fixed;
-            bottom: 78px;
-            right: 20px;
-            width: 148px;
-            background: var(--surface-white);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 6px;
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
-            z-index: 999;
-        }
-
-        .promo-badge-float.show {
-            display: block;
-        }
-
-        .promo-badge-float a {
-            display: block;
-            text-decoration: none;
-        }
-
-        .promo-badge-float img {
-            width: 100%;
-            height: auto;
-            border-radius: 10px;
-            display: block;
-        }
-
-        .promo-close {
-            position: absolute;
-            top: -8px;
-            left: -8px;
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            border: 1px solid var(--border-color);
-            background: #ffffff;
-            color: var(--text-dark);
-            font-size: 13px;
-            font-weight: 700;
-            line-height: 1;
-            cursor: pointer;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
-        }
-
         /* --- FLOATING WA BUTTON --- */
         .floating-wa {
             font-family: 'Space Grotesk', sans-serif;
             position: fixed;
-            bottom: 20px;
-            right: 20px;
+            bottom: 24px;
+            right: 24px;
             background: var(--wa-green);
             color: #ffffff;
             text-decoration: none;
-            padding: 12px 18px;
-            border-radius: 50px;
+            padding: 16px 28px;
+            border-radius: 999px;
             font-weight: 700;
-            font-size: 13px;
-            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
-            display: flex;
+            font-size: 16px;
+            letter-spacing: 0.3px;
+            box-shadow: 0 10px 26px rgba(37, 211, 102, 0.42);
+            display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             z-index: 1000;
             transition: 0.2s;
         }
 
         .floating-wa:hover {
-            transform: scale(1.04);
+            transform: translateY(-2px) scale(1.03);
             background: #1eb958;
         }
 
         /* --- RESPONSIVE MOBILE --- */
         @media (max-width: 768px) {
             body {
-                padding-bottom: 92px;
+                padding-bottom: 98px;
             }
 
             header {
@@ -650,8 +697,22 @@
                 width: 100%;
             }
 
+            .top-promo-wrap {
+                margin: 12px auto 0;
+                padding: 0 14px;
+            }
+
+            .top-promo-card {
+                border-radius: 14px;
+            }
+
+            .top-promo-card img {
+                max-height: 155px;
+            }
+
             .hero {
-                padding: 34px 16px 30px;
+                margin-top: 14px;
+                padding: 32px 16px 28px;
             }
 
             .hero h1 {
@@ -669,19 +730,27 @@
             }
 
             .testimoni-box,
-            .why-box,
-            .request-section {
-                padding: 16px;
+            .why-box {
+                padding: 14px;
                 border-radius: 14px;
             }
 
-            .testimoni-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 10px;
+            .testimoni-card {
+                flex: 0 0 82%;
+                min-width: 240px;
+                height: 240px;
             }
 
-            .testimoni-img-wrap {
-                height: 135px;
+            .request-section {
+                padding: 30px 16px 28px;
+            }
+
+            .request-section::before,
+            .request-section::after {
+                font-size: 9.5px;
+                padding: 4px 10px;
+                left: 10px;
+                right: 10px;
             }
 
             .why-list {
@@ -719,17 +788,13 @@
                 font-size: 0.9rem;
             }
 
-            .promo-badge-float {
-                width: 118px;
-                bottom: 66px;
-                right: 14px;
-            }
-
             .floating-wa {
-                bottom: 14px;
-                right: 14px;
-                padding: 10px 15px;
-                font-size: 12px;
+                bottom: 16px;
+                right: 16px;
+                left: 16px;
+                justify-content: center;
+                padding: 15px 20px;
+                font-size: 15px;
             }
         }
     </style>
@@ -748,6 +813,15 @@
     </div>
 </header>
 
+<section id="topPromo" class="top-promo-wrap" aria-label="Banner Promo">
+    <div class="top-promo-card">
+        <button type="button" class="top-promo-close" onclick="tutupPromo()" aria-label="Tutup banner promo">&times;</button>
+        <a id="promoLink" href="#" target="_blank" rel="noopener noreferrer">
+            <img id="promoImg" src="" alt="Promo 1.1 New Year 2027 Gabut.id">
+        </a>
+    </div>
+</section>
+
 <section class="hero">
     <h1>Solusi Kebutuhan Digital di <span class="blue">Gabut</span><span class="red">.id</span></h1>
     <p>Menyediakan kebutuhan digital berkualitas bergaransi dengan harga terjangkau</p>
@@ -755,9 +829,6 @@
 
 <section id="testimoni" class="testimoni-section" aria-label="Testimoni Pelanggan">
     <div class="testimoni-box">
-        <div class="testimoni-head">
-            <h2>Testimoni Pelanggan</h2>
-        </div>
         <div class="testimoni-grid" id="testimoniGrid"></div>
     </div>
 </section>
@@ -790,7 +861,7 @@
     <div class="section-title">Katalog Produk</div>
     <div class="katalog-grid" id="katalogGrid"></div>
 
-    <section class="request-section" aria-label="Request Aplikasi">
+    <section id="request-section" class="request-section" aria-label="Request Aplikasi">
         <div class="request-badge">GAK ADA APLIKASI YANG KAMU MAU?</div>
         <form class="request-form" onsubmit="kirimRequestWA(event)">
             <input
@@ -810,37 +881,33 @@
     <strong>Gabut.id</strong> &copy; 2026
 </footer>
 
-<aside id="promoBadge" class="promo-badge-float" aria-label="Promo">
-    <button type="button" class="promo-close" onclick="tutupPromo()" aria-label="Tutup promo">&times;</button>
-    <a id="promoLink" href="#" target="_blank" rel="noopener noreferrer">
-        <img id="promoImg" src="" alt="Promo Gabut.id">
-    </a>
-</aside>
-
 <a href="#" class="floating-wa" target="_blank" rel="noopener noreferrer">
-    HUBUNGI ADMIN
+    <span aria-hidden="true">💬</span>
+    <span>HUBUNGI ADMIN</span>
 </a>
 
 <script>
 const NOMOR_WA = "6287794081251";
 
-/*
- * Konfigurasi badge gambar promo (seperti pojok kanan bawah):
- * - aktif: true untuk menampilkan, false untuk menyembunyikan
- * - gambar: isi path/URL gambar promo saat ada promo (misal "promo/flash-sale.png")
- * - pesanWA: teks otomatis saat gambar promo diklik
- */
 const PROMO_CONFIG = {
-    aktif: false,
-    gambar: "",
-    pesanWA: "Halo Gabut.id, saya mau tanya info promo hari ini."
+    aktif: true,
+    gambar: "promo/banner.jpeg",
+    pesanWA: "Halo Gabut.id, saya mau tanya info New Year 2027 Promo 1.1 harga khusus."
 };
 
 const TESTIMONI = [
-    { aplikasi: "NETFLIX", gambar: "" },
-    { aplikasi: "CAPCUT", gambar: "" },
-    { aplikasi: "CANVA", gambar: "" },
-    { aplikasi: "CHATGPT PLUS", gambar: "" }
+    { gambar: "testimoni/1.jpg" },
+    { gambar: "testimoni/2.jpg" },
+    { gambar: "testimoni/3.jpg" },
+    { gambar: "testimoni/4.jpg" },
+    { gambar: "testimoni/5.jpg" },
+    { gambar: "testimoni/6.jpg" },
+    { gambar: "testimoni/7.jpg" },
+    { gambar: "testimoni/8.jpg" },
+    { gambar: "testimoni/9.jpg" },
+    { gambar: "testimoni/10.jpg" },
+    { gambar: "testimoni/11.jpg" },
+    { gambar: "testimoni/12.jpg" }
 ];
 
 const PRODUK = [
@@ -892,28 +959,28 @@ const PRODUK = [
     { kategori: "cell", nama: "Token Listrik PLN", icon: "⚡", color: "#d97706", logoUrl: "", paket: ["5rb", "10rb", "15rb"], garansi: "Proses cepat" }
 ];
 
-function setupPromoBadge() {
-    const badge = document.getElementById("promoBadge");
+function setupPromoBanner() {
+    const wrap = document.getElementById("topPromo");
     const img = document.getElementById("promoImg");
     const link = document.getElementById("promoLink");
-    if (!badge || !img || !link) return;
+    if (!wrap || !img || !link) return;
 
     if (!PROMO_CONFIG.aktif || !PROMO_CONFIG.gambar) {
-        badge.classList.remove("show");
+        wrap.classList.remove("show");
         return;
     }
 
     img.src = PROMO_CONFIG.gambar;
     link.href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(PROMO_CONFIG.pesanWA)}`;
     img.onerror = function() {
-        badge.classList.remove("show");
+        wrap.classList.remove("show");
     };
-    badge.classList.add("show");
+    wrap.classList.add("show");
 }
 
 function tutupPromo() {
-    const badge = document.getElementById("promoBadge");
-    if (badge) badge.classList.remove("show");
+    const wrap = document.getElementById("topPromo");
+    if (wrap) wrap.classList.remove("show");
 }
 
 function renderTestimoni() {
@@ -921,17 +988,12 @@ function renderTestimoni() {
     if (!grid) return;
     grid.innerHTML = "";
 
-    TESTIMONI.forEach(item => {
+    TESTIMONI.forEach((item, idx) => {
         const card = document.createElement("div");
         card.className = "testimoni-card";
-        const kontenGambar = item.gambar
-            ? `<img src="${item.gambar}" alt="Testimoni ${item.aplikasi}" onerror="this.outerHTML='<div class=\\'testimoni-placeholder\\'>Gambar belum termuat</div>';">`
-            : `<div class="testimoni-placeholder">Slot screenshot<br>(isi path di TESTIMONI)</div>`;
-
-        card.innerHTML = `
-            <div class="testimoni-app">${item.aplikasi}</div>
-            <div class="testimoni-img-wrap">${kontenGambar}</div>
-        `;
+        card.innerHTML = item.gambar
+            ? `<img src="${item.gambar}" alt="Testimoni ${idx + 1}" onerror="this.outerHTML='<div class=\\'testimoni-placeholder\\'>Gambar belum termuat</div>';">`
+            : `<div class="testimoni-placeholder">Slot gambar</div>`;
         grid.appendChild(card);
     });
 }
@@ -1001,7 +1063,7 @@ function kirimRequestWA(event) {
 }
 
 document.addEventListener("DOMContentLoaded", function() {
-    setupPromoBadge();
+    setupPromoBanner();
     renderTestimoni();
     renderProduk();
     const floatingWa = document.querySelector(".floating-wa");
