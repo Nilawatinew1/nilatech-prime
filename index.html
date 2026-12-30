@@ -468,6 +468,12 @@
             background: #dbeafe;
         }
 
+        .btn-detail-link {
+            display: block;
+            text-decoration: none;
+            text-align: center;
+        }
+
         .detail-panel {
             display: none;
             width: 100%;
@@ -910,7 +916,7 @@ const TESTIMONI = [
 
 const PRODUK = [
     // --- HIBURAN ---
-    { kategori: "hiburan", nama: "NETFLIX", icon: "N", color: "#e50914", logoUrl: "https://images.ctfassets.net/4cd45et68cgf/Rx83JoRDMkYNlMC9MKzcB/2b14d5a59fc3937afd3f03191e19502d/Netflix-Symbol.png?w=700&h=456", paket: ["1 Hari", "1 Minggu", "1 Bulan", "1 Bulan Semiprivate"], garansi: "Garansi sesuai durasi" },
+    { kategori: "hiburan", nama: "NETFLIX", icon: "N", color: "#e50914", logoUrl: "https://images.ctfassets.net/4cd45et68cgf/Rx83JoRDMkYNlMC9MKzcB/2b14d5a59fc3937afd3f03191e19502d/Netflix-Symbol.png?w=700&h=456", detailUrl: "netflix.html", paket: ["1 Hari", "1 Minggu", "1 Bulan", "1 Bulan Semiprivate"], garansi: "Garansi sesuai durasi" },
     { kategori: "hiburan", nama: "DRAMA AI (All in One)", icon: "DA", color: "#7e22ce", logoUrl: "https://aiodrama.vip/image/aiodrama.png", paket: ["3 Hari", "1 Minggu", "1 Bulan"], garansi: "Garansi sesuai durasi" },
     { kategori: "hiburan", nama: "DRAMA AI (DramaWave / DramaBox / ReelShort)", icon: "DB", color: "#db2777", logoUrl: "https://play-lh.googleusercontent.com/A-EH4C0EODGt8xwR8yInbg11ZJiGKsB93ffUMBnLnocGXvqc3EEyXsw8JS0WlV_piQBusFGGGbUrBZ5MAxxkJg", paket: ["1 Bulan"], garansi: "Garansi sesuai durasi" },
     { kategori: "hiburan", nama: "CAPCUT", icon: "CC", color: "#0f172a", logoUrl: "https://itbox.id/wp-content/uploads/2023/11/capcut.jpeg", paket: ["1 Minggu", "1 Bulan"], garansi: "Garansi sesuai durasi" },
@@ -1025,16 +1031,25 @@ function renderProduk() {
         const card = document.createElement("div");
         card.className = "card";
         card.setAttribute("data-category", item.kategori);
-        card.innerHTML = `
-            <div class="logo-box">${logoHtml}</div>
-            <h3>${item.nama}</h3>
-            <button class="btn-detail" type="button" onclick="toggleDetail('${panelId}', this)">Detail Paket</button>
-            <div class="detail-panel" id="${panelId}">
-                <div class="paket-list">${opsiPaket}</div>
-                <div class="garansi-note">${item.garansi}</div>
-                <a id="wa-${idx}" href="${buatLinkWA(item.nama, paketDefault)}" class="btn-cek-harga" target="_blank" rel="noopener noreferrer">Cek Harga</a>
-            </div>
-        `;
+
+        if (item.detailUrl) {
+            card.innerHTML = `
+                <div class="logo-box">${logoHtml}</div>
+                <h3>${item.nama}</h3>
+                <a href="${item.detailUrl}" class="btn-detail btn-detail-link">Detail Produk</a>
+            `;
+        } else {
+            card.innerHTML = `
+                <div class="logo-box">${logoHtml}</div>
+                <h3>${item.nama}</h3>
+                <button class="btn-detail" type="button" onclick="toggleDetail('${panelId}', this)">Detail Paket</button>
+                <div class="detail-panel" id="${panelId}">
+                    <div class="paket-list">${opsiPaket}</div>
+                    <div class="garansi-note">${item.garansi}</div>
+                    <a id="wa-${idx}" href="${buatLinkWA(item.nama, paketDefault)}" class="btn-cek-harga" target="_blank" rel="noopener noreferrer">Cek Harga</a>
+                </div>
+            `;
+        }
         grid.appendChild(card);
     });
 }
@@ -1094,3 +1109,6 @@ function filterKategori(kategori, tombol) {
 </script>
 </body>
 </html>
+```[cite: 4]
+
+Pastikan `netflix.html` berada di folder yang sama persis dengan `index.html`, lalu lakukan `git add .`, `git commit`, dan `git push` jika kamu mengujinya lewat GitHub Pages.

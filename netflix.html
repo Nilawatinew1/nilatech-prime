@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Paket Netflix - Gabut.id</title>
+    <title>Detail Produk - Netflix | Gabut.id</title>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -30,7 +30,6 @@
             line-height: 1.6;
         }
 
-        /* --- HEADER --- */
         header {
             background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(10px);
@@ -42,7 +41,6 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
         }
 
         .brand {
@@ -80,17 +78,11 @@
             border-radius: 50px;
             background: #eff6ff;
             border: 1px solid #bfdbfe;
-            transition: 0.2s;
         }
 
-        .btn-back:hover {
-            background: #dbeafe;
-        }
-
-        /* --- CONTENT --- */
         .container {
-            max-width: 680px;
-            margin: 24px auto 0;
+            max-width: 620px;
+            margin: 28px auto 0;
             padding: 0 16px;
         }
 
@@ -111,17 +103,13 @@
         }
 
         .logo-box {
-            width: 68px;
-            height: 68px;
+            width: 64px;
+            height: 64px;
             flex-shrink: 0;
             border-radius: 16px;
             overflow: hidden;
             background: #ffffff;
             border: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
         }
 
         .logo-box img {
@@ -131,115 +119,30 @@
             display: block;
         }
 
-        .product-title h1 {
+        .product-header h1 {
             font-family: 'Fraunces', Georgia, serif;
-            font-size: 1.65rem;
-            margin: 0 0 4px 0;
+            font-size: 1.6rem;
+            margin: 0;
             line-height: 1.2;
         }
 
-        .garansi-text {
-            font-size: 13px;
-            color: #16a34a;
-            font-weight: 700;
-        }
-
-        .section-block {
-            margin-top: 22px;
-        }
-
-        .section-block h2 {
-            font-family: 'Space Grotesk', sans-serif;
+        .detail-content {
+            margin: 22px 0 26px;
             font-size: 15px;
-            margin: 0 0 10px 0;
             color: var(--text-dark);
+            line-height: 1.75;
         }
 
-        .desc-text {
-            margin: 0;
-            font-size: 14.5px;
-            color: var(--text-muted);
-        }
-
-        .feature-list {
-            margin: 10px 0 0 0;
-            padding-left: 18px;
-            font-size: 14px;
-            color: var(--text-dark);
-        }
-
-        .feature-list li {
-            margin-bottom: 4px;
-        }
-
-        /* --- VARIAN DURASI --- */
-        .variant-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-        }
-
-        .variant-btn {
-            font-family: 'Space Grotesk', sans-serif;
-            border: 1.5px solid var(--border-color);
-            background: var(--bg-light);
-            color: var(--text-dark);
-            padding: 12px 14px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            text-align: center;
-            transition: 0.2s;
-        }
-
-        .variant-btn:hover {
-            border-color: var(--primary-blue);
-        }
-
-        .variant-btn.active {
-            border-color: var(--primary-blue);
-            background: #eff6ff;
-            color: var(--primary-blue);
-            box-shadow: 0 0 0 3px rgba(11, 77, 162, 0.1);
-        }
-
-        /* --- CARA PEMESANAN --- */
-        .steps-list {
-            margin: 0;
-            padding-left: 18px;
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        .steps-list li {
-            margin-bottom: 6px;
-        }
-
-        .steps-list strong {
-            color: var(--text-dark);
-        }
-
-        /* --- SUMMARY & WA BUTTON --- */
-        .checkout-box {
-            margin-top: 24px;
-            padding: 16px;
-            border-radius: 14px;
-            background: var(--bg-light);
-            border: 1px solid var(--border-color);
-        }
-
-        .selected-info {
-            font-size: 14px;
+        .detail-content p {
             margin: 0 0 12px 0;
-            color: var(--text-muted);
         }
 
-        .selected-info strong {
-            color: var(--text-dark);
+        .detail-content ul {
+            margin: 0 0 12px 0;
+            padding-left: 20px;
         }
 
-        .btn-wa {
+        .btn-pembayaran {
             font-family: 'Space Grotesk', sans-serif;
             display: block;
             width: 100%;
@@ -247,27 +150,18 @@
             color: #ffffff;
             text-decoration: none;
             text-align: center;
-            padding: 14px 18px;
+            padding: 15px 18px;
             border-radius: 12px;
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 700;
             letter-spacing: 0.3px;
-            transition: 0.2s;
             box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+            transition: 0.2s;
         }
 
-        .btn-wa:hover {
+        .btn-pembayaran:hover {
             background: #1eb958;
             transform: translateY(-1px);
-        }
-
-        @media (max-width: 520px) {
-            .variant-grid {
-                grid-template-columns: 1fr;
-            }
-            .detail-card {
-                padding: 20px 16px;
-            }
         }
     </style>
 </head>
@@ -278,7 +172,7 @@
         <img src="logo.png" alt="Logo Gabut.id" onerror="this.style.display='none'">
         <div class="brand-name">Gabut<span>.id</span></div>
     </a>
-    <a href="index.html" class="btn-back">← Katalog</a>
+    <a href="index.html" class="btn-back">← Kembali</a>
 </header>
 
 <div class="container">
@@ -287,89 +181,30 @@
             <div class="logo-box">
                 <img src="https://images.ctfassets.net/4cd45et68cgf/Rx83JoRDMkYNlMC9MKzcB/2b14d5a59fc3937afd3f03191e19502d/Netflix-Symbol.png?w=700&h=456" alt="Logo Netflix">
             </div>
-            <div class="product-title">
-                <h1>NETFLIX</h1>
-                <div class="garansi-text">✓ Garansi sesuai durasi</div>
-            </div>
+            <h1>NETFLIX</h1>
         </div>
 
-        <section class="section-block">
-            <h2>Deskripsi Produk</h2>
-            <p class="desc-text">
-                Nikmati ribuan film, series, anime, dan dokumenter Netflix tanpa iklan dengan kualitas jernih. Proses cepat dan dipandu sampai login berhasil.
-            </p>
-            <ul class="feature-list">
-                <li>Kualitas streaming HD / Ultra HD 4K (tergantung perangkat)</li>
-                <li>Bebas iklan &amp; bisa download tontonan offline</li>
-                <li>Garansi penuh sesuai durasi yang dipilih</li>
+        <!-- TULIS DETAIL PRODUK DI SINI -->
+        <div class="detail-content">
+            <p>Tulis detail atau keterangan produk Netflix kamu di sini...</p>
+            <ul>
+                <li>Varian tersedia: 1 Hari, 1 Minggu, 1 Bulan, 1 Bulan Semiprivate</li>
+                <li>Garansi sesuai durasi</li>
             </ul>
-        </section>
-
-        <section class="section-block">
-            <h2>Pilih Varian Durasi</h2>
-            <div id="variantGrid" class="variant-grid"></div>
-        </section>
-
-        <section class="section-block">
-            <h2>Cara Pemesanan</h2>
-            <ol class="steps-list">
-                <li>Pilih varian durasi paket Netflix yang diinginkan.</li>
-                <li>Klik tombol <strong>Pembayaran via WhatsApp</strong> di bawah.</li>
-                <li>Admin akan kirim info harga &amp; QRIS pembayaran, lalu akun langsung diproses setelah konfirmasi.</li>
-            </ol>
-        </section>
-
-        <div class="checkout-box">
-            <p class="selected-info">
-                Paket dipilih: <strong id="paketTerpilih">1 Hari</strong>
-            </p>
-            <a id="btnWa" href="#" class="btn-wa" target="_blank" rel="noopener noreferrer">
-                Pembayaran via WhatsApp
-            </a>
         </div>
+        <!-- BATAS EDIT DETAIL PRODUK -->
+
+        <a
+            href="https://wa.me/6287794081251?text=Halo%20Gabut.id%2C%20saya%20mau%20melakukan%20pembayaran%20untuk%20NETFLIX."
+            class="btn-pembayaran"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Pembayaran
+        </a>
     </main>
 </div>
 
-<script>
-const NOMOR_WA = "6287794081251";
-const NAMA_PRODUK = "NETFLIX";
-const VARIAN_DURASI = [
-    "1 Hari",
-    "1 Minggu",
-    "1 Bulan",
-    "1 Bulan Semiprivate"
-];
-
-let pilihanAktif = VARIAN_DURASI[0];
-
-function updateLinkWA() {
-    const pesan = `Halo Gabut.id, saya mau pesan & bayar *${NAMA_PRODUK}* varian *${pilihanAktif}*. Mohon info harga & QRIS pembayaran ya.`;
-    document.getElementById("paketTerpilih").textContent = pilihanAktif;
-    document.getElementById("btnWa").href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
-}
-
-function renderVarian() {
-    const grid = document.getElementById("variantGrid");
-    grid.innerHTML = "";
-
-    VARIAN_DURASI.forEach((varian, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "variant-btn" + (idx === 0 ? " active" : "");
-        btn.textContent = varian;
-        btn.onclick = () => {
-            pilihanAktif = varian;
-            document.querySelectorAll(".variant-btn").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            updateLinkWA();
-        };
-        grid.appendChild(btn);
-    });
-
-    updateLinkWA();
-}
-
-renderVarian();
-</script>
 </body>
 </html>
+```[cite: 4]
