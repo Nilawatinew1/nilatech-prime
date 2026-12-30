@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk - Netflix | Gabut.id</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0b4da2;
+            --primary-red: #e62e2d;
+            --bg-light: #f8fafc;
+            --surface-white: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --wa-green: #25d366;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0 0 48px 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 5%;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            letter-spacing: -0.5px;
+        }
+
+        .brand-name span {
+            color: var(--primary-red);
+        }
+
+        .btn-back {
+            font-family: 'Space Grotesk', sans-serif;
+            text-decoration: none;
+            color: var(--primary-blue);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 50px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+        }
+
+        .container {
+            max-width: 620px;
+            margin: 28px auto 0;
+            padding: 0 16px;
+        }
+
+        .detail-card {
+            background: var(--surface-white);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 26px 22px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+        }
+
+        .product-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 18px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .logo-box {
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+        }
+
+        .logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-header h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.6rem;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .detail-content {
+            margin: 22px 0 26px;
+            font-size: 15px;
+            color: var(--text-dark);
+            line-height: 1.75;
+        }
+
+        .detail-content p {
+            margin: 0 0 10px 0;
+        }
+
+        .detail-content ol,
+        .detail-content ul {
+            margin: 0 0 14px 0;
+            padding-left: 22px;
+        }
+
+        .detail-content li {
+            margin-bottom: 6px;
+        }
+
+        .btn-pembayaran {
+            font-family: 'Space Grotesk', sans-serif;
+            display: block;
+            width: 100%;
+            background: var(--wa-green);
+            color: #ffffff;
+            text-decoration: none;
+            text-align: center;
+            padding: 15px 18px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+            transition: 0.2s;
+        }
+
+        .btn-pembayaran:hover {
+            background: #1eb958;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="brand">
+        <img src="logo.png" alt="Logo Gabut.id" onerror="this.style.display='none'">
+        <div class="brand-name">Gabut<span>.id</span></div>
+    </a>
+    <a href="index.html" class="btn-back">← Kembali</a>
+</header>
+
+<div class="container">
+    <main class="detail-card">
+        <div class="product-header">
+            <div class="logo-box">
+                <img src="https://images.ctfassets.net/4cd45et68cgf/Rx83JoRDMkYNlMC9MKzcB/2b14d5a59fc3937afd3f03191e19502d/Netflix-Symbol.png?w=700&h=456" alt="Logo Netflix">
+            </div>
+            <h1>NETFLIX</h1>
+        </div>
+
+        <!-- TULIS DETAIL PRODUK DI SINI -->
+        <div class="detail-content">
+            <p><strong>DESKRIPSI</strong></p>
+            <ol>
+                <li>Semua paket hanya untuk 1 device.</li>
+                <li>Akun bersifat sharing (digunakan bersama dengan 5–8 pengguna lain sehingga jika tontonanmu terkena batasan/limitscreen silakan menunggu beberapa menit/jam). Kami merekomendasikan paket semiprivat agar jarang sekali terkena limit.</li>
+            </ol>
+
+            <p><strong>Durasi Masa Aktif Produk dan Garansi</strong></p>
+            <ul>
+                <li>1 hari: 20–24 jam</li>
+                <li>1 minggu: 6–7 hari</li>
+                <li>1 bulan: 25–30 hari</li>
+            </ul>
+        </div>
+        <!-- BATAS EDIT DETAIL PRODUK -->
+
+        <a
+            href="https://wa.me/6287794081251?text=Halo%20Gabut.id%2C%20saya%20mau%20melakukan%20pembayaran%20untuk%20NETFLIX."
+            class="btn-pembayaran"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Konfirmasi Pembayaran
+        </a>
+    </main>
+</div>
+
+</body>
+</html>
