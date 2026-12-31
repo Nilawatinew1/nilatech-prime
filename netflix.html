@@ -153,7 +153,6 @@
             margin-bottom: 6px;
         }
 
-        /* --- PILIHAN DURASI & HARGA (MELEBAR KIRI-KANAN) --- */
         .paket-section {
             margin: 0 0 24px;
         }
@@ -243,6 +242,7 @@
             width: 100%;
             background: var(--wa-green);
             color: #ffffff;
+            border: none;
             text-decoration: none;
             text-align: center;
             padding: 15px 18px;
@@ -250,6 +250,7 @@
             font-size: 15.5px;
             font-weight: 700;
             letter-spacing: 0.3px;
+            cursor: pointer;
             box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
             transition: 0.2s;
         }
@@ -257,6 +258,161 @@
         .btn-pembayaran:hover {
             background: #1eb958;
             transform: translateY(-1px);
+        }
+
+        /* --- MODAL POP-UP PESANAN & QRIS --- */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            padding: 16px;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 440px;
+            max-height: 92vh;
+            overflow-y: auto;
+            background: var(--surface-white);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 20px 18px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+        }
+
+        .modal-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .modal-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-light);
+            color: var(--text-dark);
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .order-summary {
+            margin: 14px 0;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            font-size: 13.5px;
+        }
+
+        .order-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .order-row:last-child {
+            margin-bottom: 0;
+            padding-top: 6px;
+            border-top: 1px dashed var(--border-color);
+            font-weight: 700;
+        }
+
+        .qris-box {
+            text-align: center;
+            padding: 14px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            background: #ffffff;
+            margin-bottom: 14px;
+        }
+
+        .qris-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .qris-img {
+            width: 100%;
+            max-width: 260px;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: #f8fafc;
+            display: block;
+            margin: 0 auto 8px;
+        }
+
+        .qris-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-download-qris {
+            font-family: 'Space Grotesk', sans-serif;
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #bfdbfe;
+            background: #eff6ff;
+            color: var(--primary-blue);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-download-qris:hover {
+            background: #dbeafe;
+        }
+
+        .btn-wa-modal {
+            font-family: 'Space Grotesk', sans-serif;
+            display: block;
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 12px;
+            background: var(--wa-green);
+            color: #ffffff;
+            text-decoration: none;
+            text-align: center;
+            font-size: 14.5px;
+            font-weight: 700;
         }
 
         @media (max-width: 600px) {
@@ -348,21 +504,25 @@
             <p><strong>DESKRIPSI</strong></p>
             <ol>
                 <li>Semua paket hanya untuk 1 device.</li>
-            <P><strong>Reguler</strong></p>
-                <li>Akun bersifat sharing/digunakan bersama dengan 5–8 pengguna lain
-                <li>Batasan/limitscreen lebih sering, silakan menunggu beberapa menit/jam atau download film terlebih dahulu agar streaming tidak terkena limit</li>
-                <li>Kompatibel untuk HP, Tab, Laptop dan PC</li>
-                <br>
-            <p><strong>Privat</strong></p>
-                <li>Akun bersifat sharing/digunakan bersama dengan 3-4 pengguna lain</li>
-                <li>Batasan/limitscreen lebih besar sehingga jarang limit</li>
-                <li>Kompatibel untuk HP, Tab, Laptop dan PC</li>
-                <br>
-            <p><strong>VIP</strong></p>
-                <li>Akun bersifat pribadi/digunakan oleh buyer sendiri</li>
-                <li>Tidak ada batasan/limitscreen</li>
-                <li>Kompatibel untuk HP, Tab, Laptop, PC dan TV</li> 
             </ol>
+            <p><strong>Reguler</strong></p>
+            <ul>
+                <li>Akun bersifat sharing/digunakan bersama dengan 5–8 pengguna lain.</li>
+                <li>Batasan/limitscreen lebih sering, silakan menunggu beberapa menit/jam atau download film terlebih dahulu agar streaming tidak terkena limit.</li>
+                <li>Kompatibel untuk HP, Tab, Laptop dan PC.</li>
+            </ul>
+            <p><strong>Privat</strong></p>
+            <ul>
+                <li>Akun bersifat sharing/digunakan bersama dengan 3–4 pengguna lain.</li>
+                <li>Batasan/limitscreen lebih besar sehingga jarang limit.</li>
+                <li>Kompatibel untuk HP, Tab, Laptop dan PC.</li>
+            </ul>
+            <p><strong>VIP</strong></p>
+            <ul>
+                <li>Akun bersifat pribadi/digunakan oleh buyer sendiri.</li>
+                <li>Tidak ada batasan/limitscreen.</li>
+                <li>Kompatibel untuk HP, Tab, Laptop, PC dan TV.</li>
+            </ul>
 
             <p><strong>Durasi Masa Aktif Produk dan Garansi</strong></p>
             <ul>
@@ -389,7 +549,7 @@
                         <span class="paket-harga">Rp 23.000</span>
                     </label>
                     <label class="paket-item">
-                        <input type="radio" name="paketNetflix" value="REGULER - 1 BULAN" data-harga="30.000">
+                        <input type="radio" name="paketNetflix" value="REGULER - 1 BULAN" data-harga="35.000">
                         <span class="paket-durasi">1 BULAN</span>
                         <span class="paket-harga">Rp 35.000</span>
                     </label>
@@ -419,37 +579,129 @@
             </div>
         </section>
 
-        <a
-            id="btnPembayaran"
-            href="https://wa.me/6287794081251?text=Halo%20Gabut.id%2C%20saya%20mau%20melakukan%20pembayaran%20untuk%20NETFLIX%20paket%20REGULER%20-%201%20HARI%20%28Rp%208.500%29."
-            class="btn-pembayaran"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
+        <button type="button" id="btnPembayaran" class="btn-pembayaran">
             Konfirmasi Pembayaran
-        </a>
+        </button>
     </main>
+</div>
+
+<!-- POP-UP DETAIL PESANAN & QRIS -->
+<div id="orderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+        <div class="modal-top">
+            <h2 id="modalTitle" class="modal-title">Detail Pesanan &amp; QRIS</h2>
+            <button type="button" id="closeModal" class="modal-close" aria-label="Tutup pop-up">&times;</button>
+        </div>
+
+        <div class="order-summary">
+            <div class="order-row">
+                <span>Produk</span>
+                <strong>NETFLIX</strong>
+            </div>
+            <div class="order-row">
+                <span>Paket</span>
+                <strong id="modalPaket">-</strong>
+            </div>
+            <div class="order-row">
+                <span>Total Bayar</span>
+                <strong id="modalHarga">Rp 0</strong>
+            </div>
+        </div>
+
+        <div class="qris-box">
+            <div class="qris-label">SCAN QRIS GABUT.ID</div>
+            <img id="qrisImg" class="qris-img" src="qris.png" alt="QRIS Gabut.id">
+            <p class="qris-hint">Download QRIS lalu bayar sesuai nominal, kemudian kirim bukti ke WhatsApp.</p>
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" id="btnDownloadQris" class="btn-download-qris">Download QRIS</button>
+            <a id="btnWaModal" href="#" class="btn-wa-modal" target="_blank" rel="noopener noreferrer">
+                Kirim Bukti Pembayaran (WA)
+            </a>
+        </div>
+    </div>
 </div>
 
 <script>
 const NOMOR_WA = "6287794081251";
-const btnPembayaran = document.getElementById("btnPembayaran");
-const radios = document.querySelectorAll('input[name="paketNetflix"]');
+const QRIS_URL = "promo/qris.jpeg"; // Ganti sesuai nama file QRIS kamu di folder proyek
 
-function updateLinkWA() {
+const btnPembayaran = document.getElementById("btnPembayaran");
+const orderModal = document.getElementById("orderModal");
+const closeModal = document.getElementById("closeModal");
+const modalPaket = document.getElementById("modalPaket");
+const modalHarga = document.getElementById("modalHarga");
+const btnWaModal = document.getElementById("btnWaModal");
+const btnDownloadQris = document.getElementById("btnDownloadQris");
+const qrisImg = document.getElementById("qrisImg");
+
+qrisImg.src = QRIS_URL;
+
+function getSelectedOrder() {
     const dipilih = document.querySelector('input[name="paketNetflix"]:checked');
-    if (!dipilih || !btnPembayaran) return;
-    const paket = dipilih.value;
-    const harga = dipilih.dataset.harga;
-    const pesan = `Halo Gabut.id, saya mau melakukan pembayaran untuk NETFLIX paket ${paket} (Rp ${harga}).`;
-    btnPembayaran.href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
+    return {
+        paket: dipilih ? dipilih.value : "REGULER - 1 HARI",
+        harga: dipilih ? dipilih.dataset.harga : "8.500"
+    };
 }
 
-radios.forEach((radio) => {
-    radio.addEventListener("change", updateLinkWA);
+function openOrderModal() {
+    const { paket, harga } = getSelectedOrder();
+    modalPaket.textContent = paket;
+    modalHarga.textContent = `Rp ${harga}`;
+
+    const pesan = `Halo Gabut.id, saya sudah bayar QRIS untuk NETFLIX paket ${paket} (Rp ${harga}). Berikut bukti pembayarannya.`;
+    btnWaModal.href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
+
+    orderModal.classList.add("open");
+    document.body.style.overflow = "hidden";
+}
+
+function closeOrderModal() {
+    orderModal.classList.remove("open");
+    document.body.style.overflow = "";
+}
+
+async function downloadQris() {
+    const namaFile = "QRIS-Gabut-id-Netflix.png";
+    try {
+        const res = await fetch(QRIS_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("Gagal ambil gambar");
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = namaFile;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+        const a = document.createElement("a");
+        a.href = QRIS_URL;
+        a.download = namaFile;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+    }
+}
+
+btnPembayaran.addEventListener("click", openOrderModal);
+closeModal.addEventListener("click", closeOrderModal);
+btnDownloadQris.addEventListener("click", downloadQris);
+
+orderModal.addEventListener("click", (e) => {
+    if (e.target === orderModal) closeOrderModal();
 });
 
-updateLinkWA();
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && orderModal.classList.contains("open")) {
+        closeOrderModal();
+    }
+});
 </script>
 </body>
 </html>
