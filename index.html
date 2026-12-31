@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Produk | Gabut.id</title>
+    <title>Gabut.id - Kebutuhan Digital Berkualitas &amp; Bergaransi</title>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -17,17 +17,16 @@
             --wa-green: #25d366;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: 'DM Sans', 'Segoe UI', Roboto, sans-serif;
             margin: 0;
-            padding: 0 0 104px 0;
+            padding: 0 0 96px 0;
             background-color: var(--bg-light);
             color: var(--text-dark);
-            line-height: 1.6;
+            line-height: 1.55;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -45,740 +44,388 @@
             z-index: 1000;
         }
 
-        .brand {
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+        .brand img { width: 34px; height: 34px; object-fit: contain; }
+        .brand-name { font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; color: var(--primary-blue); letter-spacing: -0.5px; }
+        .brand-name span { color: var(--primary-red); }
+
+        .search-container {
             display: flex;
             align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            min-width: 0;
-        }
-
-        .brand img {
-            width: 34px;
-            height: 34px;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
-
-        .brand-name {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--primary-blue);
-            letter-spacing: -0.5px;
-            white-space: nowrap;
-        }
-
-        .brand-name span {
-            color: var(--primary-red);
-        }
-
-        .btn-back {
-            font-family: 'Space Grotesk', sans-serif;
-            text-decoration: none;
-            color: var(--primary-blue);
-            font-size: 13px;
-            font-weight: 700;
-            padding: 8px 14px;
+            background: #f1f5f9;
+            padding: 4px 6px 4px 14px;
             border-radius: 50px;
-            background: #eff6ff;
-            border: 1px solid #bfdbfe;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .container {
-            max-width: 640px;
-            margin: 24px auto 0;
-            padding: 0 16px;
-        }
-
-        .detail-card {
-            background: var(--surface-white);
             border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 24px 20px;
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-        }
-
-        .product-header {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding-bottom: 18px;
-            border-bottom: 1px dashed var(--border-color);
-        }
-
-        .logo-box {
-            width: 62px;
-            height: 62px;
-            flex-shrink: 0;
-            border-radius: 16px;
-            overflow: hidden;
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .logo-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .logo-fallback {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            font-size: 19px;
-            color: #ffffff;
-        }
-
-        .product-header h1 {
-            font-family: 'Fraunces', Georgia, serif;
-            font-size: 1.5rem;
-            margin: 0 0 4px 0;
-            line-height: 1.2;
-        }
-
-        .garansi-badge {
-            font-size: 12.5px;
-            font-weight: 700;
-            color: #16a34a;
-        }
-
-        .detail-content {
-            margin: 20px 0 22px;
-            font-size: 14.5px;
-            color: var(--text-dark);
-            line-height: 1.7;
-        }
-
-        .detail-content p {
-            margin: 0 0 8px 0;
-        }
-
-        .detail-content ul {
-            margin: 0 0 12px 0;
-            padding-left: 20px;
-        }
-
-        .detail-content li {
-            margin-bottom: 6px;
-        }
-
-        /* --- PILIHAN PAKET MELEBAR KIRI-KANAN --- */
-        .paket-section {
-            margin: 0 0 24px;
-        }
-
-        .paket-heading {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-            margin: 0 0 12px 0;
-            color: var(--text-dark);
-        }
-
-        .paket-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .paket-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            width: 100%;
-            min-height: 48px;
-            padding: 13px 16px;
-            border: 1.5px solid var(--border-color);
-            border-radius: 12px;
-            background: var(--bg-light);
-            cursor: pointer;
-            transition: 0.18s ease;
-            user-select: none;
-        }
-
-        .paket-item:hover {
-            border-color: #93c5fd;
-            background: #f8fbff;
-        }
-
-        .paket-item input[type="radio"] {
-            position: absolute;
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .paket-item:has(input:checked) {
-            background: #eff6ff;
-            border-color: var(--primary-blue);
-            box-shadow: 0 0 0 2px rgba(11, 77, 162, 0.12);
-        }
-
-        .paket-durasi {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 13.8px;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-
-        .paket-harga {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 13.8px;
-            font-weight: 700;
-            color: var(--primary-blue);
-            white-space: nowrap;
-        }
-
-        .btn-pembayaran {
-            font-family: 'Space Grotesk', sans-serif;
-            display: block;
-            width: 100%;
-            background: var(--wa-green);
-            color: #ffffff;
-            border: none;
-            text-decoration: none;
-            text-align: center;
-            padding: 15px 18px;
-            border-radius: 12px;
-            font-size: 15.5px;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+            width: 320px;
             transition: 0.2s;
         }
 
-        .btn-pembayaran:hover {
-            background: #1eb958;
-            transform: translateY(-1px);
-        }
-
-        /* --- MODAL POP-UP PESANAN & QRIS --- */
-        .modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.62);
-            backdrop-filter: blur(4px);
-            z-index: 2000;
-            padding: 16px;
-            align-items: center;
-            justify-content: center;
-            overflow-y: auto;
-        }
-
-        .modal-backdrop.open {
-            display: flex;
-        }
-
-        .modal-card {
-            width: 100%;
-            max-width: 440px;
-            max-height: 92vh;
-            overflow-y: auto;
+        .search-container:focus-within {
+            border-color: var(--primary-blue);
             background: var(--surface-white);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 20px 18px;
-            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+            box-shadow: 0 0 0 3px rgba(11, 77, 162, 0.1);
         }
 
-        .modal-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding-bottom: 12px;
-            border-bottom: 1px dashed var(--border-color);
-        }
-
-        .modal-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 16px;
-            font-weight: 700;
-            margin: 0;
-        }
-
-        .modal-close {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: 1px solid var(--border-color);
-            background: var(--bg-light);
+        .search-container input {
+            background: transparent;
+            border: none;
+            outline: none;
             color: var(--text-dark);
-            font-size: 20px;
-            line-height: 1;
+            padding: 8px 0;
+            width: 100%;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .btn-search {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--primary-blue);
+            color: #ffffff;
+            border: none;
+            min-height: 36px;
+            padding: 0 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 13px;
             cursor: pointer;
             flex-shrink: 0;
         }
 
-        .order-summary {
-            margin: 14px 0;
-            padding: 12px 14px;
-            border-radius: 12px;
-            background: var(--bg-light);
-            border: 1px solid var(--border-color);
-            font-size: 13.5px;
-        }
+        .hero { background: var(--surface-white); text-align: center; padding: 34px 20px 30px; border-bottom: 1px solid var(--border-color); }
+        .hero h1 { font-family: 'Fraunces', Georgia, serif; font-size: 2.25rem; font-weight: 800; margin: 0 auto 8px; max-width: 740px; letter-spacing: -0.8px; line-height: 1.18; }
+        .hero h1 .blue { color: var(--primary-blue); }
+        .hero h1 .red { color: var(--primary-red); }
+        .hero p { font-size: 1rem; color: var(--text-muted); max-width: 580px; margin: 0 auto; }
 
-        .order-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 6px;
-        }
+        .why-section, .container { max-width: 1180px; margin: 20px auto 0; padding: 0 20px; }
+        .why-box, .testimoni-box { background: var(--surface-white); border: 1px solid var(--border-color); border-radius: 18px; padding: 18px 20px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02); }
+        .why-box h2 { font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; letter-spacing: 0.7px; color: var(--primary-red); margin: 0 0 12px 0; text-align: center; }
+        .why-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
+        .why-list li { display: inline-flex; align-items: center; gap: 7px; font-family: 'Space Grotesk', sans-serif; font-size: 13.5px; font-weight: 700; }
+        .check-icon { color: #16a34a; font-weight: 800; }
 
-        .order-row:last-child {
-            margin-bottom: 0;
-            padding-top: 6px;
+        .jam-operasional {
+            margin-top: 12px;
+            padding-top: 10px;
             border-top: 1px dashed var(--border-color);
-            font-weight: 700;
-        }
-
-        .qris-box {
             text-align: center;
-            padding: 14px;
-            border: 1.5px solid var(--border-color);
-            border-radius: 16px;
-            background: #ffffff;
-            margin-bottom: 14px;
-        }
-
-        .qris-label {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
-            letter-spacing: 0.5px;
-            color: var(--primary-blue);
-            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-family: 'Space Grotesk', sans-serif;
         }
 
-        .qris-img {
-            width: 100%;
-            max-width: 260px;
-            aspect-ratio: 1 / 1;
-            object-fit: contain;
-            border-radius: 12px;
+        .nav-categories {
+            background: var(--surface-white);
+            margin-top: 20px;
+            padding: 12px 20px;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            position: sticky;
+            top: 61px;
+            z-index: 900;
+        }
+
+        .nav-categories button {
+            font-family: 'Space Grotesk', sans-serif;
+            background: transparent;
             border: 1px solid var(--border-color);
-            background: #f8fafc;
-            display: block;
-            margin: 0 auto 8px;
-        }
-
-        .qris-hint {
-            font-size: 12px;
             color: var(--text-muted);
-            margin: 0;
+            min-height: 38px;
+            padding: 7px 15px;
+            border-radius: 50px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
         }
 
-        .modal-actions {
+        .nav-categories button:hover, .nav-categories button.active {
+            background: var(--primary-blue);
+            color: #ffffff;
+            border-color: var(--primary-blue);
+        }
+
+        .container { margin-top: 26px; }
+        .section-title { font-family: 'Fraunces', Georgia, serif; font-size: 1.38rem; font-weight: 700; margin-bottom: 16px; }
+        .katalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; align-items: stretch; }
+
+        .card {
+            background: var(--surface-white);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(15, 23, 42, 0.02);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            padding: 18px 14px;
+            height: 100%;
+            min-height: 214px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            align-items: center;
+            text-align: center;
         }
 
-        .btn-download-qris {
+        .card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06); }
+
+        .logo-box { width: 62px; height: 62px; flex-shrink: 0; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; overflow: hidden; background: #f1f5f9; border: 1px solid var(--border-color); }
+        .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .logo-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; color: #ffffff; }
+
+        .card h3 {
             font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+            line-height: 1.32;
+            min-height: 2.64em;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .btn-detail {
+            font-family: 'Space Grotesk', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             width: 100%;
-            padding: 12px 16px;
-            border-radius: 12px;
-            border: 1.5px solid #bfdbfe;
+            min-height: 42px;
+            margin-top: auto;
+            text-decoration: none;
             background: #eff6ff;
             color: var(--primary-blue);
-            font-size: 14px;
+            border: 1px solid #bfdbfe;
+            padding: 9px 12px;
+            border-radius: 11px;
             font-weight: 700;
-            cursor: pointer;
+            font-size: 12.5px;
         }
 
-        .btn-download-qris:hover {
-            background: #dbeafe;
-        }
+        .btn-detail:hover { background: #dbeafe; }
 
-        .btn-wa-modal {
+        .testimoni-section { margin-top: 38px; }
+        .testimoni-box { padding: 14px; }
+        .testimoni-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+        .testimoni-card { flex: 0 0 calc((100% - 24px) / 3); min-width: 260px; height: 250px; scroll-snap-align: start; border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; background: #ffffff; }
+        .testimoni-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; transform: scale(1.38); transform-origin: center 62%; display: block; }
+        .testimoni-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--text-muted); }
+
+        footer { background: var(--surface-white); border-top: 1px solid var(--border-color); text-align: center; padding: 22px 16px; margin-top: 40px; color: var(--text-muted); font-size: 13.5px; }
+
+        .floating-wa {
             font-family: 'Space Grotesk', sans-serif;
-            display: block;
-            width: 100%;
-            padding: 13px 16px;
-            border-radius: 12px;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
             background: var(--wa-green);
             color: #ffffff;
             text-decoration: none;
-            text-align: center;
-            font-size: 14.5px;
+            min-height: 48px;
+            padding: 0 24px;
+            border-radius: 999px;
             font-weight: 700;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 24px rgba(37, 211, 102, 0.36);
+            z-index: 1000;
         }
 
-        @media (max-width: 600px) {
-            body {
-                padding-bottom: 96px;
+        @media (max-width: 768px) {
+            body { padding-bottom: 88px; }
+            header { flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
+            .brand-name { font-size: 19px; }
+            .search-container { width: 100%; order: 3; }
+            .hero { padding: 24px 14px 22px; }
+            .hero h1 { font-size: 1.55rem; }
+            .hero p { font-size: 0.9rem; }
+            .why-section, .container { padding: 0 12px; margin-top: 14px; }
+            .why-box { padding: 14px; border-radius: 14px; }
+            .why-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+            .why-list li { font-size: 12px; justify-content: flex-start; }
+            .jam-operasional { font-size: 12px; }
+            .nav-categories {
+                top: 104px;
+                margin-top: 14px;
+                padding: 10px 12px;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
             }
-
-            header {
-                padding: 12px 16px;
-            }
-
-            .brand-name {
-                font-size: 18px;
-            }
-
-            .container {
-                margin: 16px auto 0;
-                padding: 0 12px;
-            }
-
-            .detail-card {
-                padding: 18px 14px;
-                border-radius: 16px;
-            }
-
-            .product-header {
-                gap: 12px;
-                padding-bottom: 14px;
-            }
-
-            .logo-box {
-                width: 52px;
-                height: 52px;
-                border-radius: 14px;
-            }
-
-            .product-header h1 {
-                font-size: 1.32rem;
-            }
-
-            .detail-content {
-                margin: 16px 0 18px;
-                font-size: 13.8px;
-            }
-
-            .paket-item {
-                padding: 12px 14px;
-            }
-
-            .paket-durasi,
-            .paket-harga {
-                font-size: 13.2px;
-            }
-
-            .btn-pembayaran {
-                position: fixed;
-                left: 12px;
-                right: 12px;
-                bottom: 14px;
-                width: auto;
-                z-index: 999;
-                padding: 15px 16px;
-                font-size: 15px;
-                border-radius: 14px;
-            }
+            .nav-categories::-webkit-scrollbar { display: none; }
+            .nav-categories button { white-space: nowrap; flex-shrink: 0; }
+            .section-title { font-size: 1.2rem; margin-bottom: 12px; }
+            .katalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .card { padding: 14px 10px; min-height: 196px; border-radius: 14px; }
+            .logo-box { width: 52px; height: 52px; border-radius: 14px; margin-bottom: 10px; }
+            .card h3 { font-size: 0.84rem; margin-bottom: 10px; }
+            .testimoni-card { flex: 0 0 84%; min-width: 230px; height: 225px; }
+            .floating-wa { left: 12px; right: 12px; bottom: 12px; font-size: 14.5px; }
         }
     </style>
 </head>
 <body>
 
 <header>
-    <a href="index.html" class="brand">
+    <a href="#" class="brand">
         <img src="logo.png" alt="Logo Gabut.id" onerror="this.style.display='none'">
         <div class="brand-name">Gabut<span>.id</span></div>
     </a>
-    <a href="index.html" class="btn-back">← Kembali</a>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Cari produk digital...">
+        <button class="btn-search" type="button" onclick="cariProduk()">Cari</button>
+    </div>
 </header>
 
-<div class="container">
-    <main class="detail-card">
-        <div class="product-header">
-            <div class="logo-box" id="logoBox"></div>
-            <div>
-                <h1 id="namaProduk">Produk Digital</h1>
-                <div class="garansi-badge" id="garansiProduk"></div>
-            </div>
-        </div>
+<section class="hero">
+    <h1>Solusi Kebutuhan Digital di <span class="blue">Gabut</span><span class="red">.id</span></h1>
+    <p>Menyediakan kebutuhan digital berkualitas bergaransi dengan harga terjangkau</p>
+</section>
 
-        <div class="detail-content" id="deskripsiProduk"></div>
-
-        <section class="paket-section" aria-label="Pilihan Paket">
-            <h2 class="paket-heading">Pilih Paket &amp; Durasi</h2>
-            <div class="paket-list" id="paketList"></div>
-        </section>
-
-        <button type="button" id="btnPembayaran" class="btn-pembayaran">
-            Konfirmasi Pembayaran
-        </button>
-    </main>
-</div>
-
-<div id="orderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-        <div class="modal-top">
-            <h2 id="modalTitle" class="modal-title">Detail Pesanan &amp; QRIS</h2>
-            <button type="button" id="closeModal" class="modal-close" aria-label="Tutup pop-up">&times;</button>
-        </div>
-
-        <div class="order-summary">
-            <div class="order-row">
-                <span>Produk</span>
-                <strong id="modalProduk">-</strong>
-            </div>
-            <div class="order-row">
-                <span>Paket</span>
-                <strong id="modalPaket">-</strong>
-            </div>
-            <div class="order-row">
-                <span>Garansi</span>
-                <strong id="modalGaransi">-</strong>
-            </div>
-            <div class="order-row">
-                <span>Nominal</span>
-                <strong id="modalHarga">Cek Admin</strong>
-            </div>
-        </div>
-
-        <div class="qris-box">
-            <div class="qris-label">SCAN QRIS GABUT.ID</div>
-            <img id="qrisImg" class="qris-img" src="qris.png" alt="QRIS Gabut.id">
-            <p class="qris-hint">Download QRIS lalu bayar sesuai nominal, kemudian kirim bukti ke WhatsApp.</p>
-        </div>
-
-        <div class="modal-actions">
-            <button type="button" id="btnDownloadQris" class="btn-download-qris">Download QRIS</button>
-            <a id="btnWaModal" href="#" class="btn-wa-modal" target="_blank" rel="noopener noreferrer">
-                Kirim Bukti Pembayaran (WA)
-            </a>
-        </div>
+<section class="why-section" aria-label="Keunggulan Toko">
+    <div class="why-box">
+        <h2>KENAPA HARUS BELI DISINI?</h2>
+        <ul class="why-list">
+            <li><span class="check-icon">✓</span> PRODUK LENGKAP</li>
+            <li><span class="check-icon">✓</span> PROSES CEPAT</li>
+            <li><span class="check-icon">✓</span> BERGARANSI</li>
+            <li><span class="check-icon">✓</span> HARGA TERJANGKAU</li>
+        </ul>
+        <div class="jam-operasional">Senin–Minggu 08.00–21.00 WIB</div>
     </div>
+</section>
+
+<div class="nav-categories">
+    <button class="active" type="button" onclick="filterKategori('all', this)">Semua</button>
+    <button type="button" onclick="filterKategori('hiburan', this)">Hiburan</button>
+    <button type="button" onclick="filterKategori('storage', this)">Cloud Storage</button>
+    <button type="button" onclick="filterKategori('computer', this)">Computer Tools</button>
+    <button type="button" onclick="filterKategori('ai', this)">Artificial Intelligence</button>
+    <button type="button" onclick="filterKategori('kelas', this)">Video Kelas Online</button>
+    <button type="button" onclick="filterKategori('film', this)">Streaming Film</button>
+    <button type="button" onclick="filterKategori('cell', this)">Gabut.id Cell</button>
 </div>
+
+<div class="container">
+    <div class="section-title">Katalog Produk</div>
+    <div class="katalog-grid" id="katalogGrid"></div>
+
+    <section id="testimoni" class="testimoni-section" aria-label="Kata Pelanggan">
+        <div class="section-title">Kata Pelanggan</div>
+        <div class="testimoni-box">
+            <div class="testimoni-grid" id="testimoniGrid"></div>
+        </div>
+    </section>
+</div>
+
+<footer><strong>Gabut.id</strong> &copy; 2026</footer>
+<a href="#" class="floating-wa" target="_blank" rel="noopener noreferrer"><span>HUBUNGI ADMIN</span></a>
 
 <script>
 const NOMOR_WA = "6287794081251";
-const QRIS_URL = "qris.png";
+const TESTIMONI = Array.from({ length: 12 }, (_, i) => ({ gambar: `testimoni/${i + 1}.jpg` }));
 
-const DETAIL_PRODUK = {
-    "drama-ai-all-in-one": {
-        nama: "DRAMA AI (All in One)", icon: "DA", color: "#7e22ce",
-        logoUrl: "https://aiodrama.vip/image/aiodrama.png",
-        garansi: "Garansi sesuai durasi",
-        poin: ["Akses multi-drama dalam satu paket.", "Ikuti aturan login & batas device dari admin.", "Garansi berlaku selama masa aktif sesuai ketentuan."],
-        paket: [{ label: "3 Hari", harga: "" }, { label: "1 Minggu", harga: "" }, { label: "1 Bulan", harga: "" }]
-    },
-    "drama-ai-dramawave-dramabox-reelshort": {
-        nama: "DRAMA AI (DramaWave / DramaBox / ReelShort)", icon: "DB", color: "#db2777",
-        logoUrl: "https://play-lh.googleusercontent.com/A-EH4C0EODGt8xwR8yInbg11ZJiGKsB93ffUMBnLnocGXvqc3EEyXsw8JS0WlV_piQBusFGGGbUrBZ5MAxxkJg",
-        garansi: "Garansi sesuai durasi",
-        poin: ["Akses aplikasi drama pendek sesuai paket terpilih.", "Tidak disarankan mengganti data akun tanpa izin admin."],
-        paket: [{ label: "1 Bulan", harga: "" }]
-    },
-    "capcut": {
-        nama: "CAPCUT", icon: "CC", color: "#0f172a",
-        logoUrl: "https://itbox.id/wp-content/uploads/2023/11/capcut.jpeg",
-        garansi: "Garansi sesuai durasi",
-        poin: ["Fitur Pro untuk edit video.", "Perhatikan batas login device sesuai jenis akun."],
-        paket: [{ label: "1 Minggu", harga: "" }, { label: "1 Bulan", harga: "" }]
-    },
-    "canva": {
-        nama: "CANVA", icon: "C", color: "#0284c7",
-        logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs7QtmOzR50TAEVFyhDDAbAz8zoMr8xPnGXayDx63OejnhDFgNktwMVSP3&s=10",
-        garansi: "Garansi sesuai durasi",
-        poin: ["Akses desain Pro untuk kebutuhan konten.", "Siapkan email aktif saat konfirmasi ke admin."],
-        paket: [{ label: "1 Bulan", harga: "" }]
-    },
-    "getcontact": {
-        nama: "GETCONTACT", icon: "GC", color: "#0369a1",
-        logoUrl: "https://as2.ftcdn.net/jpg/02/97/96/67/1000_F_297966718_eSaaSXpyXIgsSC8i6inQjRLyp98WQFAu.jpg",
-        garansi: "Garansi sesuai durasi",
-        poin: ["Paket premium sesuai durasi yang dipilih.", "Ikuti panduan aktivasi dari admin."],
-        paket: [{ label: "1 Bulan", harga: "" }]
-    },
-    "spotify-premium": {
-        nama: "SPOTIFY PREMIUM", icon: "SP", color: "#16a34a",
-        logoUrl: "https://cdn.simpleicons.org/spotify/1DB954",
-        garansi: "Garansi sesuai durasi",
-        poin: ["Dengarkan musik bebas iklan sesuai ketentuan plan.", "Jangan ubah region/alamat tanpa konfirmasi."],
-        paket: [{ label: "1 Bulan", harga: "" }]
-    },
-    "youtube-premium": {
-        nama: "YOUTUBE PREMIUM", icon: "YT", color: "#dc2626",
-        logoUrl: "https://cdn.simpleicons.org/youtube/FF0000",
-        garansi: "Garansi sesuai durasi",
-        poin: ["Bebas iklan & background play.", "Siapkan alamat email saat konfirmasi WA."],
-        paket: [{ label: "1 Bulan", harga: "" }]
-    },
-    "akun-gmail": {
-        nama: "AKUN GMAIL", icon: "G", color: "#dc2626",
-        logoUrl: "https://static.republika.co.id/uploads/images/inpicture_slide/logo-baru_201007084651-572.png",
-        garansi: "Garansi 1X24 Jam",
-        poin: ["Akun siap pakai sesuai jumlah pesanan.", "Cek login segera setelah akun diterima."],
-        paket: [{ label: "1-5 Akun", harga: "" }, { label: ">5 Akun", harga: "" }]
-    },
-    "google-drive": {
-        nama: "GOOGLE DRIVE", icon: "GD", color: "#1d4ed8",
-        logoUrl: "https://img.icons8.com/fluent/1200/google-drive.jpg",
-        garansi: "Garansi 2 minggu",
-        poin: ["Tambahan kapasitas penyimpanan cloud.", "Patuhi kebijakan konten aman Google Drive."],
-        paket: [{ label: "Lifetime 100 GB", harga: "" }]
-    },
-    "microsoft-office": {
-        nama: "MICROSOFT OFFICE", icon: "O", color: "#ea580c",
-        logoUrl: "https://thumbs.dreamstime.com/b/microsoft-office-logo-part-product-line-kyiv-ukraine-january-208435018.jpg",
-        garansi: "Garansi 7 hari setelah produk dikirim",
-        poin: ["Pilih tahun rilis sesuai kebutuhan PC/laptop.", "Garansi klaim aktivasi 7 hari setelah pengiriman."],
-        paket: [2010, 2013, 2016, 2019, 2021, 2024].map(t => ({ label: String(t), harga: "" }))
-    },
-    "microsoft-365": {
-        nama: "MICROSOFT 365", icon: "365", color: "#1d4ed8",
-        logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcGjlgW8GQTYAyDMk8aw3PG1S9IZjpmytDRBKeyQzdL6jDJUpXm_Y0hnU&s=10",
-        garansi: "Garansi 7 hari setelah produk dikirim",
-        poin: ["Langganan tahunan sesuai ketentuan slot.", "Konfirmasi kebutuhan perangkat ke admin."],
-        paket: [{ label: "Per 1 Tahun", harga: "" }]
-    },
-    "windows-10": {
-        nama: "WINDOWS 10", icon: "W10", color: "#0284c7",
-        logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWFsv4uiSRxrX2MVGymf2bhastLHpeEB3llMzWRU6lb96aZJvUAvAtMqSz&s=10",
-        garansi: "Garansi 7 hari setelah produk dikirim",
-        poin: ["Pastikan edisi Windows 10 cocok dengan perangkat.", "Garansi aktivasi 7 hari setelah dikirim."],
-        paket: ["Home", "Pro", "Education", "Enterprise", "Pro Education", "Pro for Workstation", "Enterprise LTSB 2015", "Enterprise LTSB 2016", "Enterprise LTSC 2019", "Enterprise LTSC 2021"].map(label => ({ label, harga: "" }))
-    },
-    "windows-11": {
-        nama: "WINDOWS 11", icon: "W11", color: "#0b4da2",
-        logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWFsv4uiSRxrX2MVGymf2bhastLHpeEB3llMzWRU6lb96aZJvUAvAtMqSz&s=10",
-        garansi: "Garansi 7 hari setelah produk dikirim",
-        poin: ["Pastikan edisi Windows 11 cocok dengan perangkat.", "Garansi aktivasi 7 hari setelah dikirim."],
-        paket: ["Home", "Pro", "Education", "Pro Education", "Enterprise", "Pro for Workstation"].map(label => ({ label, harga: "" }))
-    },
-    "chatgpt-go": { nama: "CHATGPT GO", icon: "GPT", color: "#059669", logoUrl: "https://img.icons8.com/ios7/1200/chatgpt.jpg", garansi: "Garansi sesuai durasi", poin: ["Akses ChatGPT Go sesuai durasi.", "Ikuti aturan pemakaian akun."], paket: [{ label: "1 Bulan", harga: "" }] },
-    "chatgpt-plus": { nama: "CHATGPT PLUS", icon: "GPT+", color: "#047857", logoUrl: "https://static.vecteezy.com/system/resources/thumbnails/021/059/825/small/chatgpt-logo-chat-gpt-icon-on-green-background-free-vector.jpg", garansi: "Garansi sesuai durasi", poin: ["Akses ChatGPT Plus sesuai durasi.", "Ikuti aturan pemakaian akun."], paket: [{ label: "1 Bulan", harga: "" }] },
-    "gemini-pro": { nama: "GEMINI PRO", icon: "✦", color: "#2563eb", logoUrl: "https://9to5google.com/wp-content/uploads/sites/4/2025/07/new-Gemini-icon-cover.jpg?quality=82&strip=all&w=1600", garansi: "Garansi 20 hari / 3 bulan", poin: ["Akses Gemini Pro sesuai paket.", "Garansi mengikuti varian yang dipilih."], paket: [{ label: "1 Bulan", harga: "" }, { label: "18 Bulan", harga: "" }] },
-    "gemini-plus": { nama: "GEMINI PLUS", icon: "✦+", color: "#4f46e5", logoUrl: "https://mir-s3-cdn-cf.behance.net/project_modules/1400/7cf51e188450701.65b6d6991d38d.png", garansi: "Garansi 20 hari", poin: ["Akses Gemini Plus 1 bulan.", "Garansi 20 hari sesuai ketentuan."], paket: [{ label: "1 Bulan", harga: "" }] },
-    "gemini-plus-head": { nama: "GEMINI PLUS (Head)", icon: "✦H", color: "#6d28d9", logoUrl: "https://mir-s3-cdn-cf.behance.net/project_modules/1400/7cf51e188450701.65b6d6991d38d.png", garansi: "Tidak ada garansi (Head)", poin: ["Varian Head tanpa garansi.", "Pastikan sudah paham ketentuan sebelum bayar."], paket: [{ label: "1 Bulan", harga: "" }] },
-    "grok": { nama: "GROK", icon: "X", color: "#0f172a", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBe9RJ8n2m1yVH9d6F_6EDJbTteyJjsJvgpK6pVddfgzacWkdYPK7UEp4&s=10", garansi: "Bergaransi", poin: ["Akses Grok sesuai durasi.", "Konfirmasi ke admin untuk detail login."], paket: [{ label: "2 Minggu", harga: "" }, { label: "1 Bulan", harga: "" }] },
-    "claude": { nama: "CLAUDE", icon: "CL", color: "#c2410c", logoUrl: "https://static.vecteezy.com/system/resources/previews/067/941/712/non_2x/claude-ai-logo-rounded-hd-free-png.png", garansi: "Bergaransi", poin: ["Akses Claude sesuai durasi.", "Konfirmasi ke admin untuk detail login."], paket: [{ label: "1 Minggu", harga: "" }, { label: "1 Bulan", harga: "" }] },
-    "belajar-menulis-untuk-pemula-tempo-institute": { nama: "Belajar Menulis untuk Pemula (Tempo Institute)", icon: "01", color: "#a16207", logoUrl: "https://assets.tempoinstitute.com/resources/upload/featured_image_organization/Logo_Merah.png", garansi: "Ada alur pembelajaran terstruktur", poin: ["Materi video kelas online terstruktur.", "Akses diberikan setelah konfirmasi pembayaran."], paket: [{ label: "Akses Video Kelas", harga: "" }] },
-    "belajar-excel-dari-dasar-sam": { nama: "Belajar Excel dari Dasar (Sam)", icon: "02", color: "#15803d", logoUrl: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiX6uBWEsZYaLMuSc-9SiAEfCLtNtmNraprTGrc_cKtaoK6IVAvRD1ws0fEaSPWuyy82a6s91BQu7Q2sCPqzRiB25cppx6fWwBOmBIpftiEUVW4BcEHqtt2lAsPpkc7K8qQuNXc7iUMHS9c/s640/cara+belajar+microsoft+excel.jpg", garansi: "Ada alur pembelajaran terstruktur", poin: ["Materi dasar Excel tersusun rapi.", "Akses diberikan setelah konfirmasi pembayaran."], paket: [{ label: "Akses Video Kelas", harga: "" }] },
-    "kelas-menulis-cerpen-raditya-dika": { nama: "Kelas Menulis Cerpen (Raditya Dika)", icon: "03", color: "#0369a1", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1RP_Vvk-5HORkrc4uH1VZXu3kiRxq0uQcME5jQIpFeQ&s=10", garansi: "Ada alur pembelajaran terstruktur", poin: ["Kelas menulis cerpen.", "Akses diberikan setelah konfirmasi pembayaran."], paket: [{ label: "Akses Video Kelas", harga: "" }] },
-    "personal-branding-pandji-pragiwaksono": { nama: "Personal Branding (Pandji Pragiwaksono)", icon: "04", color: "#7e22ce", logoUrl: "https://kelas-bucket.s3.ap-southeast-1.amazonaws.com/bucket-prod-k19skSMk1j4kaj8/upload/files/img/class/520x720-32c96cbc48f9202f28c99a0d8be32dab-tkqYs.jpg", garansi: "Ada alur pembelajaran terstruktur", poin: ["Kelas personal branding.", "Akses diberikan setelah konfirmasi pembayaran."], paket: [{ label: "Akses Video Kelas", harga: "" }] },
-    "storytelling-di-media-sosial-raditya-dika": { nama: "Storytelling di Media Sosial (Raditya Dika)", icon: "05", color: "#be185d", logoUrl: "https://image.tmdb.org/t/p/w500/o7lL9wOOd5eENxGYlxWzryOqkSB.jpg", garansi: "Video sudah disusun rapi", poin: ["Materi storytelling media sosial.", "Akses diberikan setelah konfirmasi pembayaran."], paket: [{ label: "Akses Video Kelas", harga: "" }] },
-    "mens-rea-pandji-pragiwaksono": { nama: "Mens Rea (Pandji Pragiwaksono)", icon: "🎬", color: "#b91c1c", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRN7ZkKQ_ZAqJdsrOFjR2zbjBgjDIjR0pEx0Zog17Fh5p7Ck2kKKQu248E&s=10", garansi: "Siap tonton", poin: ["Akses streaming film.", "Ikuti panduan tonton dari admin."], paket: [{ label: "Streaming Film", harga: "" }] },
-    "ghost-in-the-cell-2026": { nama: "Ghost in The Cell (2026)", icon: "🎬", color: "#1e293b", logoUrl: "https://m.media-amazon.com/images/S/pv-target-images/c397472c18428ae7882929e2222bcfe5659705d969f68e5f5dbfe83a7f232d1e.jpg", garansi: "Siap tonton", poin: ["Akses streaming film.", "Ikuti panduan tonton dari admin."], paket: [{ label: "Streaming Film", harga: "" }] },
-    "token-listrik-pln": { nama: "Token Listrik PLN", icon: "⚡", color: "#d97706", logoUrl: "https://pln24.wordpress.com/wp-content/uploads/2013/07/perusahaan_listrik_negara.png", garansi: "Proses cepat", poin: ["Siapkan nomor ID pelanggan / meteran.", "Token diproses setelah bukti bayar dikirim."], paket: [{ label: "5rb", harga: "" }, { label: "10rb", harga: "" }, { label: "15rb", harga: "" }] }
-};
-
-const id = new URLSearchParams(location.search).get("id") || "";
-const data = DETAIL_PRODUK[id] || {
-    nama: "Produk Digital",
-    icon: "G",
-    color: "#0b4da2",
-    logoUrl: "",
-    garansi: "Garansi sesuai ketentuan",
-    poin: ["Konfirmasi ketersediaan paket ke admin sebelum transfer."],
-    paket: [{ label: "Default", harga: "" }]
-};
-
-document.title = `Detail Produk - ${data.nama} | Gabut.id`;
-document.getElementById("namaProduk").textContent = data.nama;
-document.getElementById("garansiProduk").textContent = `✓ ${data.garansi}`;
-document.getElementById("deskripsiProduk").innerHTML = `
-    <p><strong>DESKRIPSI</strong></p>
-    <ul>${data.poin.map(p => `<li>${p}</li>`).join("")}</ul>
-`;
-
-const logoBox = document.getElementById("logoBox");
-logoBox.innerHTML = data.logoUrl
-    ? `<img src="${data.logoUrl}" alt="Logo ${data.nama}" onerror="this.remove(); this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="background:${data.color}; display:none;">${data.icon}</div>`
-    : `<div class="logo-fallback" style="background:${data.color};">${data.icon}</div>`;
-
-const paketList = document.getElementById("paketList");
-paketList.innerHTML = data.paket.map((p, idx) => `
-    <label class="paket-item">
-        <input type="radio" name="paketProduk" value="${p.label}" data-harga="${p.harga}" ${idx === 0 ? "checked" : ""}>
-        <span class="paket-durasi">${p.label}</span>
-        <span class="paket-harga">${p.harga ? `Rp ${p.harga}` : "Cek Admin"}</span>
-    </label>
-`).join("");
-
-const orderModal = document.getElementById("orderModal");
-const closeModal = document.getElementById("closeModal");
-const btnPembayaran = document.getElementById("btnPembayaran");
-const btnDownloadQris = document.getElementById("btnDownloadQris");
-const qrisImg = document.getElementById("qrisImg");
-qrisImg.src = QRIS_URL;
-
-function getSelectedOrder() {
-    const dipilih = document.querySelector('input[name="paketProduk"]:checked');
-    return {
-        paket: dipilih ? dipilih.value : data.paket[0].label,
-        harga: dipilih && dipilih.dataset.harga ? `Rp ${dipilih.dataset.harga}` : "Cek Admin"
-    };
+function buatSlug(nama) {
+    return nama.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 
-function openOrderModal() {
-    const { paket, harga } = getSelectedOrder();
-    document.getElementById("modalProduk").textContent = data.nama;
-    document.getElementById("modalPaket").textContent = paket;
-    document.getElementById("modalGaransi").textContent = data.garansi;
-    document.getElementById("modalHarga").textContent = harga;
+const PRODUK = [
+    { kategori: "hiburan", nama: "NETFLIX", icon: "N", color: "#e50914", logoUrl: "https://images.ctfassets.net/4cd45et68cgf/Rx83JoRDMkYNlMC9MKzcB/2b14d5a59fc3937afd3f03191e19502d/Netflix-Symbol.png?w=700&h=456", detailUrl: "netflix.html" },
+    { kategori: "hiburan", nama: "DRAMA AI (All in One)", icon: "DA", color: "#7e22ce", logoUrl: "https://aiodrama.vip/image/aiodrama.png" },
+    { kategori: "hiburan", nama: "DRAMA AI (DramaWave / DramaBox / ReelShort)", icon: "DB", color: "#db2777", logoUrl: "https://play-lh.googleusercontent.com/A-EH4C0EODGt8xwR8yInbg11ZJiGKsB93ffUMBnLnocGXvqc3EEyXsw8JS0WlV_piQBusFGGGbUrBZ5MAxxkJg" },
+    { kategori: "hiburan", nama: "CAPCUT", icon: "CC", color: "#0f172a", logoUrl: "https://itbox.id/wp-content/uploads/2023/11/capcut.jpeg" },
+    { kategori: "hiburan", nama: "CANVA", icon: "C", color: "#0284c7", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs7QtmOzR50TAEVFyhDDAbAz8zoMr8xPnGXayDx63OejnhDFgNktwMVSP3&s=10" },
+    { kategori: "hiburan", nama: "GETCONTACT", icon: "GC", color: "#0369a1", logoUrl: "https://as2.ftcdn.net/jpg/02/97/96/67/1000_F_297966718_eSaaSXpyXIgsSC8i6inQjRLyp98WQFAu.jpg" },
+    { kategori: "hiburan", nama: "SPOTIFY PREMIUM", icon: "SP", color: "#16a34a", logoUrl: "https://cdn.simpleicons.org/spotify/1DB954" },
+    { kategori: "hiburan", nama: "YOUTUBE PREMIUM", icon: "YT", color: "#dc2626", logoUrl: "https://cdn.simpleicons.org/youtube/FF0000" },
+    { kategori: "hiburan", nama: "AKUN GMAIL", icon: "G", color: "#dc2626", logoUrl: "https://static.republika.co.id/uploads/images/inpicture_slide/logo-baru_201007084651-572.png" },
+    { kategori: "storage", nama: "GOOGLE DRIVE", icon: "GD", color: "#1d4ed8", logoUrl: "https://img.icons8.com/fluent/1200/google-drive.jpg" },
+    { kategori: "computer", nama: "MICROSOFT OFFICE", icon: "O", color: "#ea580c", logoUrl: "https://thumbs.dreamstime.com/b/microsoft-office-logo-part-product-line-kyiv-ukraine-january-208435018.jpg" },
+    { kategori: "computer", nama: "MICROSOFT 365", icon: "365", color: "#1d4ed8", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcGjlgW8GQTYAyDMk8aw3PG1S9IZjpmytDRBKeyQzdL6jDJUpXm_Y0hnU&s=10" },
+    { kategori: "computer", nama: "WINDOWS 10", icon: "W10", color: "#0284c7", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWFsv4uiSRxrX2MVGymf2bhastLHpeEB3llMzWRU6lb96aZJvUAvAtMqSz&s=10" },
+    { kategori: "computer", nama: "WINDOWS 11", icon: "W11", color: "#0b4da2", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWFsv4uiSRxrX2MVGymf2bhastLHpeEB3llMzWRU6lb96aZJvUAvAtMqSz&s=10" },
+    { kategori: "ai", nama: "CHATGPT GO", icon: "GPT", color: "#059669", logoUrl: "https://img.icons8.com/ios7/1200/chatgpt.jpg" },
+    { kategori: "ai", nama: "CHATGPT PLUS", icon: "GPT+", color: "#047857", logoUrl: "https://static.vecteezy.com/system/resources/thumbnails/021/059/825/small/chatgpt-logo-chat-gpt-icon-on-green-background-free-vector.jpg" },
+    { kategori: "ai", nama: "GEMINI PRO", icon: "✦", color: "#2563eb", logoUrl: "https://9to5google.com/wp-content/uploads/sites/4/2025/07/new-Gemini-icon-cover.jpg?quality=82&strip=all&w=1600" },
+    { kategori: "ai", nama: "GEMINI PLUS", icon: "✦+", color: "#4f46e5", logoUrl: "https://mir-s3-cdn-cf.behance.net/project_modules/1400/7cf51e188450701.65b6d6991d38d.png" },
+    { kategori: "ai", nama: "GEMINI PLUS (Head)", icon: "✦H", color: "#6d28d9", logoUrl: "https://mir-s3-cdn-cf.behance.net/project_modules/1400/7cf51e188450701.65b6d6991d38d.png" },
+    { kategori: "ai", nama: "GROK", icon: "X", color: "#0f172a", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBe9RJ8n2m1yVH9d6F_6EDJbTteyJjsJvgpK6pVddfgzacWkdYPK7UEp4&s=10" },
+    { kategori: "ai", nama: "CLAUDE", icon: "CL", color: "#c2410c", logoUrl: "https://static.vecteezy.com/system/resources/previews/067/941/712/non_2x/claude-ai-logo-rounded-hd-free-png.png" },
+    { kategori: "kelas", nama: "Belajar Menulis untuk Pemula (Tempo Institute)", icon: "01", color: "#a16207", logoUrl: "https://assets.tempoinstitute.com/resources/upload/featured_image_organization/Logo_Merah.png" },
+    { kategori: "kelas", nama: "Belajar Excel dari Dasar (Sam)", icon: "02", color: "#15803d", logoUrl: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiX6uBWEsZYaLMuSc-9SiAEfCLtNtmNraprTGrc_cKtaoK6IVAvRD1ws0fEaSPWuyy82a6s91BQu7Q2sCPqzRiB25cppx6fWwBOmBIpftiEUVW4BcEHqtt2lAsPpkc7K8qQuNXc7iUMHS9c/s640/cara+belajar+microsoft+excel.jpg" },
+    { kategori: "kelas", nama: "Kelas Menulis Cerpen (Raditya Dika)", icon: "03", color: "#0369a1", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1RP_Vvk-5HORkrc4uH1VZXu3kiRxq0uQcME5jQIpFeQ&s=10" },
+    { kategori: "kelas", nama: "Personal Branding (Pandji Pragiwaksono)", icon: "04", color: "#7e22ce", logoUrl: "https://kelas-bucket.s3.ap-southeast-1.amazonaws.com/bucket-prod-k19skSMk1j4kaj8/upload/files/img/class/520x720-32c96cbc48f9202f28c99a0d8be32dab-tkqYs.jpg" },
+    { kategori: "kelas", nama: "Storytelling di Media Sosial (Raditya Dika)", icon: "05", color: "#be185d", logoUrl: "https://image.tmdb.org/t/p/w500/o7lL9wOOd5eENxGYlxWzryOqkSB.jpg" },
+    { kategori: "film", nama: "Mens Rea (Pandji Pragiwaksono)", icon: "🎬", color: "#b91c1c", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRN7ZkKQ_ZAqJdsrOFjR2zbjBgjDIjR0pEx0Zog17Fh5p7Ck2kKKQu248E&s=10" },
+    { kategori: "film", nama: "Ghost in The Cell (2026)", icon: "🎬", color: "#1e293b", logoUrl: "https://m.media-amazon.com/images/S/pv-target-images/c397472c18428ae7882929e2222bcfe5659705d969f68e5f5dbfe83a7f232d1e.jpg" },
+    { kategori: "cell", nama: "Token Listrik PLN", icon: "⚡", color: "#d97706", logoUrl: "https://pln24.wordpress.com/wp-content/uploads/2013/07/perusahaan_listrik_negara.png" }
+];
 
-    const pesan = `Halo Gabut.id, saya sudah bayar QRIS untuk *${data.nama}* paket *${paket}* (${harga}). Berikut bukti pembayarannya.`;
-    document.getElementById("btnWaModal").href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
-
-    orderModal.classList.add("open");
-    document.body.style.overflow = "hidden";
+function renderTestimoni() {
+    const grid = document.getElementById("testimoniGrid");
+    if (!grid) return;
+    grid.innerHTML = TESTIMONI.map((item, idx) => `
+        <div class="testimoni-card">
+            <img src="${item.gambar}" alt="Testimoni ${idx + 1}" onerror="this.outerHTML='<div class=\\'testimoni-placeholder\\'>Gambar belum termuat</div>';">
+        </div>
+    `).join("");
 }
 
-function closeOrderModal() {
-    orderModal.classList.remove("open");
-    document.body.style.overflow = "";
+function renderProduk() {
+    const grid = document.getElementById("katalogGrid");
+    grid.innerHTML = "";
+    PRODUK.forEach((item) => {
+        const hrefDetail = item.detailUrl || `produk.html?id=${encodeURIComponent(buatSlug(item.nama))}`;
+        const logoHtml = item.logoUrl
+            ? `<img src="${item.logoUrl}" alt="Logo ${item.nama}" onerror="this.remove(); this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="background:${item.color}; display:none;">${item.icon}</div>`
+            : `<div class="logo-fallback" style="background:${item.color};">${item.icon}</div>`;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.setAttribute("data-category", item.kategori);
+        card.innerHTML = `
+            <div class="logo-box">${logoHtml}</div>
+            <h3>${item.nama}</h3>
+            <a href="${hrefDetail}" class="btn-detail">Detail Produk</a>
+        `;
+        grid.appendChild(card);
+    });
 }
 
-async function downloadQris() {
-    const slug = (id || "produk").replace(/[^a-z0-9-]+/gi, "-");
-    const namaFile = `QRIS-Gabut-id-${slug}.png`;
-    try {
-        const res = await fetch(QRIS_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error("Fetch gagal");
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = namaFile;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-    } catch {
-        const a = document.createElement("a");
-        a.href = QRIS_URL;
-        a.download = namaFile;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+function cariProduk() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    for (const kartu of document.getElementsByClassName("card")) {
+        const nama = kartu.getElementsByTagName("h3")[0].innerText.toLowerCase();
+        kartu.style.display = nama.includes(input) ? "" : "none";
     }
 }
 
-btnPembayaran.addEventListener("click", openOrderModal);
-closeModal.addEventListener("click", closeOrderModal);
-btnDownloadQris.addEventListener("click", downloadQris);
-
-orderModal.addEventListener("click", (e) => {
-    if (e.target === orderModal) closeOrderModal();
-});
-
-document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && orderModal.classList.contains("open")) {
-        closeOrderModal();
+function filterKategori(kategori, tombol) {
+    document.querySelectorAll(".nav-categories button").forEach(btn => btn.classList.remove("active"));
+    tombol?.classList.add("active");
+    for (const kartu of document.getElementsByClassName("card")) {
+        const kat = kartu.getAttribute("data-category");
+        kartu.style.display = (kategori === "all" || kat === kategori) ? "" : "none";
     }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    renderTestimoni();
+    renderProduk();
+    const floatingWa = document.querySelector(".floating-wa");
+    if (floatingWa) {
+        floatingWa.href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent("Halo Gabut.id, saya mau cek harga produk.")}`;
+    }
+    document.getElementById("searchInput").addEventListener("keyup", (e) => {
+        if (e.key === "Enter") cariProduk();
+    });
 });
 </script>
 </body>
