@@ -165,7 +165,8 @@
             margin: 0 0 8px 0;
         }
 
-        .detail-content ul {
+        .detail-content ul,
+        .detail-content ol {
             margin: 0 0 12px 0;
             padding-left: 20px;
         }
@@ -619,7 +620,7 @@
 
         <div class="qris-box">
             <div class="qris-label">SCAN QRIS GABUT.ID</div>
-            <img id="qrisImg" class="qris-img" src="qris.png" alt="QRIS Gabut.id">
+            <img id="qrisImg" class="qris-img" src="promo/qris.jpeg" alt="QRIS Gabut.id">
             <p class="qris-hint">Download QRIS lalu bayar sesuai nominal, kemudian kirim bukti ke WhatsApp.</p>
         </div>
 
@@ -634,7 +635,7 @@
 
 <script>
 const NOMOR_WA = "6287794081251";
-const QRIS_URL = "qris.png";
+const QRIS_URL = "promo/qris.jpeg";
 
 const DETAIL_PRODUK = {
     "drama-ai-all-in-one": {
@@ -817,11 +818,29 @@ const DETAIL_PRODUK = {
         }
     },
     "google-drive": {
-        nama: "GOOGLE DRIVE", icon: "GD", color: "#1d4ed8",
+        nama: "GOOGLE DRIVE",
+        icon: "GD",
+        color: "#1d4ed8",
         logoUrl: "https://img.icons8.com/fluent/1200/google-drive.jpg",
-        garansi: "Garansi 2 minggu",
-        poin: ["Tambahan kapasitas penyimpanan cloud.", "Patuhi kebijakan konten aman Google Drive."],
-        paket: [{ label: "Lifetime 100 GB", harga: "" }]
+        garansi: "Sekali pembayaran aktif selamanya",
+        deskripsiHtml: `
+            <p><strong>DESKRIPSI</strong></p>
+            <p>Silakan baca detail GOOGLE DRIVE dulu ya,</p>
+            <ol>
+                <li>Akun bersifat pribadi/hanya bisa diakses menggunakan email sendiri</li>
+                <li>Beroperasi seperti drive pada umumnya</li>
+                <li>Harap dipahami dengan baik bahwa drive ini bersifat membantu mengurangi penyimpanan hp/drive kamu yang kepenuhan, jadi tetap utamakan drive utama/penyimpanan internal lain/lakukan back up untuk filenya penting. Kehilangan data, meski jarang terjadi, tapi kami memberitahukan kemungkinan terburuk aja.</li>
+                <li>sekali pembayaran aktif selamanya</li>
+            </ol>
+        `,
+        paketGroups: [
+            {
+                heading: "KAPASITAS",
+                items: [
+                    { label: "100 GB", harga: "" }
+                ]
+            }
+        ]
     },
     "microsoft-office": {
         nama: "MICROSOFT OFFICE", icon: "O", color: "#ea580c",
@@ -1081,7 +1100,7 @@ function closeOrderModal() {
 
 async function downloadQris() {
     const slug = (id || "produk").replace(/[^a-z0-9-]+/gi, "-");
-    const namaFile = `QRIS-Gabut-id-${slug}.png`;
+    const namaFile = `QRIS-Gabut-id-${slug}.jpeg`;
     try {
         const res = await fetch(QRIS_URL, { cache: "no-store" });
         if (!res.ok) throw new Error("Fetch gagal");
