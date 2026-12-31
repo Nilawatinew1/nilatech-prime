@@ -1260,7 +1260,29 @@ const DETAIL_PRODUK = {
             }
         ]
     },
-    "token-listrik-pln": { nama: "Token Listrik PLN", icon: "⚡", color: "#d97706", logoUrl: "https://pln24.wordpress.com/wp-content/uploads/2013/07/perusahaan_listrik_negara.png", garansi: "Proses cepat", poin: ["Siapkan nomor ID pelanggan / meteran.", "Token diproses setelah bukti bayar dikirim."], paket: [{ label: "5rb", harga: "" }, { label: "10rb", harga: "" }, { label: "15rb", harga: "" }] },
+    "token-listrik-pln": {
+        nama: "TOKEN LISTRIK",
+        icon: "⚡",
+        color: "#d97706",
+        logoUrl: "https://pln24.wordpress.com/wp-content/uploads/2013/07/perusahaan_listrik_negara.png",
+        garansi: "Proses cepat",
+        deskripsiHtml: `
+            <p><strong>DESKRIPSI</strong></p>
+            <ol>
+                <li>Lakukan pembayaran dan kirim ID Pelanggan dan atasnama</li>
+            </ol>
+        `,
+        paketGroups: [
+            {
+                heading: "PILIH NOMINAL",
+                items: [
+                    { label: "5ribu", harga: "7.500" },
+                    { label: "10ribu", harga: "12.500" },
+                    { label: "15ribu", harga: "17.500" }
+                ]
+            }
+        ]
+    },
     "paket-data-hemat": {
         nama: "PAKET DATA HEMAT",
         icon: "📶",
