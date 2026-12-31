@@ -23,21 +23,31 @@
         body {
             font-family: 'DM Sans', 'Segoe UI', Roboto, sans-serif;
             margin: 0;
-            padding: 0 0 96px 0;
-            background-color: var(--bg-light);
+            padding: 0 0 88px 0;
+            background-color: #e2e8f0;
             color: var(--text-dark);
             line-height: 1.55;
             -webkit-tap-highlight-color: transparent;
+        }
+
+        .mobile-shell {
+            width: 100%;
+            max-width: 460px;
+            min-height: 100vh;
+            margin: 0 auto;
+            background-color: var(--bg-light);
+            box-shadow: 0 0 36px rgba(15, 23, 42, 0.12);
         }
 
         header {
             background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(10px);
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
-            padding: 12px 5%;
+            gap: 8px;
+            padding: 10px 14px;
             border-bottom: 1px solid var(--border-color);
             position: sticky;
             top: 0;
@@ -45,8 +55,8 @@
         }
 
         .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
-        .brand img { width: 34px; height: 34px; object-fit: contain; }
-        .brand-name { font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; color: var(--primary-blue); letter-spacing: -0.5px; }
+        .brand img { width: 32px; height: 32px; object-fit: contain; }
+        .brand-name { font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 700; color: var(--primary-blue); letter-spacing: -0.5px; }
         .brand-name span { color: var(--primary-red); }
 
         .search-container {
@@ -56,7 +66,8 @@
             padding: 4px 6px 4px 14px;
             border-radius: 50px;
             border: 1px solid var(--border-color);
-            width: 320px;
+            width: 100%;
+            order: 3;
             transition: 0.2s;
         }
 
@@ -71,7 +82,7 @@
             border: none;
             outline: none;
             color: var(--text-dark);
-            padding: 8px 0;
+            padding: 7px 0;
             width: 100%;
             font-family: inherit;
             font-size: 14px;
@@ -82,8 +93,8 @@
             background: var(--primary-blue);
             color: #ffffff;
             border: none;
-            min-height: 36px;
-            padding: 0 18px;
+            min-height: 34px;
+            padding: 0 16px;
             border-radius: 50px;
             font-weight: 700;
             font-size: 13px;
@@ -91,44 +102,91 @@
             flex-shrink: 0;
         }
 
-        .hero { background: var(--surface-white); text-align: center; padding: 34px 20px 30px; border-bottom: 1px solid var(--border-color); }
-        .hero h1 { font-family: 'Fraunces', Georgia, serif; font-size: 2.25rem; font-weight: 800; margin: 0 auto 8px; max-width: 740px; letter-spacing: -0.8px; line-height: 1.18; }
+        .hero {
+            background: var(--surface-white);
+            text-align: center;
+            padding: 24px 14px 22px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.55rem;
+            font-weight: 800;
+            margin: 0 auto;
+            max-width: 100%;
+            letter-spacing: -0.6px;
+            line-height: 1.2;
+        }
+
         .hero h1 .blue { color: var(--primary-blue); }
         .hero h1 .red { color: var(--primary-red); }
-        .hero p { font-size: 1rem; color: var(--text-muted); max-width: 580px; margin: 0 auto; }
 
-        .why-section, .container { max-width: 1180px; margin: 20px auto 0; padding: 0 20px; }
-        .why-box, .testimoni-box { background: var(--surface-white); border: 1px solid var(--border-color); border-radius: 18px; padding: 18px 20px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02); }
-        .why-box h2 { font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; letter-spacing: 0.7px; color: var(--primary-red); margin: 0 0 12px 0; text-align: center; }
-        .why-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
-        .why-list li { display: inline-flex; align-items: center; gap: 7px; font-family: 'Space Grotesk', sans-serif; font-size: 13.5px; font-weight: 700; }
+        .why-section, .container {
+            width: 100%;
+            margin: 14px auto 0;
+            padding: 0 12px;
+        }
+
+        .why-box, .testimoni-box {
+            background: var(--surface-white);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02);
+        }
+
+        .why-box h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.7px;
+            color: var(--primary-red);
+            margin: 0 0 10px 0;
+            text-align: center;
+        }
+
+        .why-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 10px;
+        }
+
+        .why-list li {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
         .check-icon { color: #16a34a; font-weight: 800; }
 
         .jam-operasional {
-            margin-top: 12px;
+            margin-top: 10px;
             padding-top: 10px;
             border-top: 1px dashed var(--border-color);
             text-align: center;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
             color: var(--text-dark);
             font-family: 'Space Grotesk', sans-serif;
         }
 
         .category-menu-wrap {
-            max-width: 1180px;
-            margin: 20px auto 0;
-            padding: 0 20px;
-            position: sticky;
-            top: 72px;
-            z-index: 900;
+            width: 100%;
+            margin: 14px auto 0;
+            padding: 0 12px;
         }
 
         .category-bar-card {
             background: var(--surface-white);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
             overflow: hidden;
         }
 
@@ -138,7 +196,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            padding: 12px 16px;
+            padding: 12px 14px;
             background: var(--surface-white);
             border: none;
             color: var(--text-dark);
@@ -170,7 +228,7 @@
         }
 
         .category-active-label {
-            font-size: 12.5px;
+            font-size: 12px;
             color: var(--primary-blue);
             background: #eff6ff;
             border: 1px solid #bfdbfe;
@@ -187,9 +245,7 @@
             background: var(--bg-light);
         }
 
-        .nav-categories.is-open {
-            display: flex;
-        }
+        .nav-categories.is-open { display: flex; }
 
         .nav-categories button {
             font-family: 'Space Grotesk', sans-serif;
@@ -212,36 +268,36 @@
             border-color: var(--primary-blue);
         }
 
-        .container { margin-top: 22px; }
-        .section-title { font-family: 'Fraunces', Georgia, serif; font-size: 1.38rem; font-weight: 700; margin-bottom: 16px; }
-        .katalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; align-items: stretch; }
+        .container { margin-top: 18px; }
+        .section-title { font-family: 'Fraunces', Georgia, serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
+        .katalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
 
         .card {
             background: var(--surface-white);
-            border-radius: 16px;
+            border-radius: 14px;
             border: 1px solid var(--border-color);
             box-shadow: 0 4px 6px rgba(15, 23, 42, 0.02);
             transition: transform 0.18s ease, box-shadow 0.18s ease;
-            padding: 18px 14px;
+            padding: 14px 10px;
             height: 100%;
-            min-height: 214px;
+            min-height: 196px;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
         }
 
-        .card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06); }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06); }
 
-        .logo-box { width: 62px; height: 62px; flex-shrink: 0; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; overflow: hidden; background: #f1f5f9; border: 1px solid var(--border-color); }
+        .logo-box { width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; overflow: hidden; background: #f1f5f9; border: 1px solid var(--border-color); }
         .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .logo-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; color: #ffffff; }
+        .logo-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: #ffffff; }
 
         .card h3 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.92rem;
+            font-size: 0.84rem;
             font-weight: 700;
-            margin: 0 0 12px 0;
+            margin: 0 0 10px 0;
             line-height: 1.32;
             min-height: 2.64em;
             display: -webkit-box;
@@ -256,13 +312,13 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            min-height: 42px;
+            min-height: 40px;
             margin-top: auto;
             text-decoration: none;
             background: #eff6ff;
             color: var(--primary-blue);
             border: 1px solid #bfdbfe;
-            padding: 9px 12px;
+            padding: 8px 10px;
             border-radius: 11px;
             font-weight: 700;
             font-size: 12.5px;
@@ -270,134 +326,112 @@
 
         .btn-detail:hover { background: #dbeafe; }
 
-        .testimoni-section { margin-top: 38px; }
-        .testimoni-box { padding: 14px; }
-        .testimoni-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
-        .testimoni-card { flex: 0 0 calc((100% - 24px) / 3); min-width: 260px; height: 250px; scroll-snap-align: start; border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; background: #ffffff; }
+        .testimoni-section { margin-top: 28px; }
+        .testimoni-box { padding: 12px; }
+        .testimoni-grid { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+        .testimoni-card { flex: 0 0 84%; min-width: 230px; height: 225px; scroll-snap-align: start; border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; background: #ffffff; }
         .testimoni-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; transform: scale(1.38); transform-origin: center 62%; display: block; }
         .testimoni-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--text-muted); }
 
-        footer { background: var(--surface-white); border-top: 1px solid var(--border-color); text-align: center; padding: 22px 16px; margin-top: 40px; color: var(--text-muted); font-size: 13.5px; }
+        footer { background: var(--surface-white); border-top: 1px solid var(--border-color); text-align: center; padding: 20px 16px; margin-top: 28px; color: var(--text-muted); font-size: 13px; }
 
         .floating-wa {
             font-family: 'Space Grotesk', sans-serif;
             position: fixed;
-            bottom: 20px;
-            right: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 12px;
+            width: calc(100% - 24px);
+            max-width: 436px;
             background: var(--wa-green);
             color: #ffffff;
             text-decoration: none;
             min-height: 48px;
-            padding: 0 24px;
+            padding: 0 20px;
             border-radius: 999px;
             font-weight: 700;
-            font-size: 15px;
+            font-size: 14.5px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             box-shadow: 0 10px 24px rgba(37, 211, 102, 0.36);
             z-index: 1000;
         }
-
-        @media (max-width: 768px) {
-            body { padding-bottom: 88px; }
-            header { flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
-            .brand-name { font-size: 19px; }
-            .search-container { width: 100%; order: 3; }
-            .hero { padding: 24px 14px 22px; }
-            .hero h1 { font-size: 1.55rem; }
-            .hero p { font-size: 0.9rem; }
-            .why-section, .container { padding: 0 12px; margin-top: 14px; }
-            .why-box { padding: 14px; border-radius: 14px; }
-            .why-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
-            .why-list li { font-size: 12px; justify-content: flex-start; }
-            .jam-operasional { font-size: 12px; }
-            .category-menu-wrap {
-                top: 112px;
-                margin-top: 14px;
-                padding: 0 12px;
-            }
-            .section-title { font-size: 1.2rem; margin-bottom: 12px; }
-            .katalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-            .card { padding: 14px 10px; min-height: 196px; border-radius: 14px; }
-            .logo-box { width: 52px; height: 52px; border-radius: 14px; margin-bottom: 10px; }
-            .card h3 { font-size: 0.84rem; margin-bottom: 10px; }
-            .testimoni-card { flex: 0 0 84%; min-width: 230px; height: 225px; }
-            .floating-wa { left: 12px; right: 12px; bottom: 12px; font-size: 14.5px; }
-        }
     </style>
 </head>
 <body>
 
-<header>
-    <a href="#" class="brand">
-        <img src="logo.png" alt="Logo Gabut.id" onerror="this.style.display='none'">
-        <div class="brand-name">Gabut<span>.id</span></div>
-    </a>
-    <div class="search-container">
-        <input type="text" id="searchInput" placeholder="Cari produk digital...">
-        <button class="btn-search" type="button" onclick="cariProduk()">Cari</button>
-    </div>
-</header>
-
-<section class="hero">
-    <h1>Solusi Kebutuhan Digital di <span class="blue">Gabut</span><span class="red">.id</span></h1>
-    <p>Menyediakan kebutuhan digital berkualitas bergaransi dengan harga terjangkau</p>
-</section>
-
-<section class="why-section" aria-label="Keunggulan Toko">
-    <div class="why-box">
-        <h2>KENAPA HARUS BELI DISINI?</h2>
-        <ul class="why-list">
-            <li><span class="check-icon">✓</span> PRODUK LENGKAP</li>
-            <li><span class="check-icon">✓</span> PROSES CEPAT</li>
-            <li><span class="check-icon">✓</span> BERGARANSI</li>
-            <li><span class="check-icon">✓</span> HARGA TERJANGKAU</li>
-        </ul>
-        <div class="jam-operasional">Senin–Minggu 08.00–21.00 WIB</div>
-    </div>
-</section>
-
-<div class="category-menu-wrap" id="categoryMenuWrap">
-    <div class="category-bar-card">
-        <button type="button" class="btn-category-toggle" id="btnCategoryToggle" aria-expanded="false" aria-controls="navCategories" onclick="toggleKategoriMenu()">
-            <span class="category-toggle-left">
-                <span class="burger-lines" aria-hidden="true">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </span>
-                <span>Kategori</span>
-            </span>
-            <span class="category-active-label" id="categoryActiveLabel">Semua</span>
-        </button>
-
-        <div class="nav-categories" id="navCategories">
-            <button class="active" type="button" onclick="filterKategori('all', this)">Semua</button>
-            <button type="button" onclick="filterKategori('hiburan', this)">Hiburan</button>
-            <button type="button" onclick="filterKategori('storage', this)">Cloud Storage</button>
-            <button type="button" onclick="filterKategori('computer', this)">Computer Tools</button>
-            <button type="button" onclick="filterKategori('ai', this)">Artificial Intelligence</button>
-            <button type="button" onclick="filterKategori('kelas', this)">Video Kelas Online</button>
-            <button type="button" onclick="filterKategori('film', this)">Streaming Film</button>
-            <button type="button" onclick="filterKategori('cell', this)">Gabut.id Cell</button>
+<div class="mobile-shell">
+    <header>
+        <a href="#" class="brand">
+            <img src="logo.png" alt="Logo Gabut.id" onerror="this.style.display='none'">
+            <div class="brand-name">Gabut<span>.id</span></div>
+        </a>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Cari produk digital...">
+            <button class="btn-search" type="button" onclick="cariProduk()">Cari</button>
         </div>
-    </div>
-</div>
+    </header>
 
-<div class="container">
-    <div class="section-title">Katalog Produk</div>
-    <div class="katalog-grid" id="katalogGrid"></div>
+    <section class="hero">
+        <h1>Solusi Kebutuhan Digital di <span class="blue">Gabut</span><span class="red">.id</span></h1>
+    </section>
 
-    <section id="testimoni" class="testimoni-section" aria-label="Kata Pelanggan">
-        <div class="section-title">Kata Pelanggan</div>
-        <div class="testimoni-box">
-            <div class="testimoni-grid" id="testimoniGrid"></div>
+    <section class="why-section" aria-label="Keunggulan Toko">
+        <div class="why-box">
+            <h2>KENAPA HARUS BELI DISINI?</h2>
+            <ul class="why-list">
+                <li><span class="check-icon">✓</span> PRODUK LENGKAP</li>
+                <li><span class="check-icon">✓</span> PROSES CEPAT</li>
+                <li><span class="check-icon">✓</span> BERGARANSI</li>
+                <li><span class="check-icon">✓</span> HARGA TERJANGKAU</li>
+            </ul>
+            <div class="jam-operasional">Senin–Minggu 08.00–21.00 WIB</div>
         </div>
     </section>
+
+    <div class="category-menu-wrap" id="categoryMenuWrap">
+        <div class="category-bar-card">
+            <button type="button" class="btn-category-toggle" id="btnCategoryToggle" aria-expanded="false" aria-controls="navCategories" onclick="toggleKategoriMenu()">
+                <span class="category-toggle-left">
+                    <span class="burger-lines" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                    <span>Kategori</span>
+                </span>
+                <span class="category-active-label" id="categoryActiveLabel">Semua</span>
+            </button>
+
+            <div class="nav-categories" id="navCategories">
+                <button class="active" type="button" onclick="filterKategori('all', this)">Semua</button>
+                <button type="button" onclick="filterKategori('hiburan', this)">Hiburan</button>
+                <button type="button" onclick="filterKategori('storage', this)">Cloud Storage</button>
+                <button type="button" onclick="filterKategori('computer', this)">Computer Tools</button>
+                <button type="button" onclick="filterKategori('ai', this)">Artificial Intelligence</button>
+                <button type="button" onclick="filterKategori('kelas', this)">Video Kelas Online</button>
+                <button type="button" onclick="filterKategori('film', this)">Streaming Film</button>
+                <button type="button" onclick="filterKategori('cell', this)">Gabut.id Cell</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section-title">Katalog Produk</div>
+        <div class="katalog-grid" id="katalogGrid"></div>
+
+        <section id="testimoni" class="testimoni-section" aria-label="Kata Pelanggan">
+            <div class="section-title">Kata Pelanggan</div>
+            <div class="testimoni-box">
+                <div class="testimoni-grid" id="testimoniGrid"></div>
+            </div>
+        </section>
+    </div>
+
+    <footer><strong>Gabut.id</strong> &copy; 2026</footer>
 </div>
 
-<footer><strong>Gabut.id</strong> &copy; 2026</footer>
 <a href="#" class="floating-wa" target="_blank" rel="noopener noreferrer"><span>HUBUNGI ADMIN</span></a>
 
 <script>
