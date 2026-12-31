@@ -837,38 +837,118 @@ const DETAIL_PRODUK = {
             {
                 heading: "KAPASITAS",
                 items: [
-                    { label: "100 GB", harga: "" }
+                    { label: "100 GB", harga: "45.000" }
                 ]
             }
         ]
     },
     "microsoft-office": {
-        nama: "MICROSOFT OFFICE", icon: "O", color: "#ea580c",
+        nama: "MICROSOFT OFFICE",
+        icon: "O",
+        color: "#ea580c",
         logoUrl: "https://thumbs.dreamstime.com/b/microsoft-office-logo-part-product-line-kyiv-ukraine-january-208435018.jpg",
-        garansi: "Garansi 7 hari setelah produk dikirim",
-        poin: ["Pilih tahun rilis sesuai kebutuhan PC/laptop.", "Garansi klaim aktivasi 7 hari setelah pengiriman."],
-        paket: [2010, 2013, 2016, 2019, 2021, 2024].map(t => ({ label: String(t), harga: "" }))
+        garansi: "Aktivasi key berlaku selamanya",
+        deskripsiHtml: `
+            <p><strong>DESKRIPSI</strong></p>
+            <p>Harap baca detail MICROSOFT OFFICE ya,</p>
+            <ol>
+                <li>Aktivasi key berlaku selamanya, pengiriman produk via emailmu, ada panduan install</li>
+                <li>Satu aktivasi berlaku untuk satu device</li>
+                <li>Aktivasi tetap aktif meski install ulang sistem</li>
+                <li>Sebaiknya, cek terlebih dahulu detail perangkat dengan cara Win + R tulis "DXDIAG" karena key yang sudah dibeli tidak bisa ditukar</li>
+            </ol>
+            <p><strong>Prasyarat Instalasi Sistem Office :</strong><br>
+            Office 2010, 2013 dan 2016 kompatibel untuk windows 7, 8, 10 dan 11.<br>
+            Office 2019, 2021 dan 2024 kompatibel untuk windows 10 dan 11.</p>
+        `,
+        paketGroups: [
+            {
+                heading: "VERSI",
+                items: [
+                    { label: "2010", harga: "24.000" },
+                    { label: "2013", harga: "25.000" },
+                    { label: "2016", harga: "27.000" },
+                    { label: "2019", harga: "33.000" },
+                    { label: "2021", harga: "35.000" }
+                ]
+            }
+        ]
     },
-    "microsoft-365": {
-        nama: "MICROSOFT 365", icon: "365", color: "#1d4ed8",
+    "office-365": {
+        nama: "OFFICE 365",
+        icon: "365",
+        color: "#1d4ed8",
         logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcGjlgW8GQTYAyDMk8aw3PG1S9IZjpmytDRBKeyQzdL6jDJUpXm_Y0hnU&s=10",
-        garansi: "Garansi 7 hari setelah produk dikirim",
-        poin: ["Langganan tahunan sesuai ketentuan slot.", "Konfirmasi kebutuhan perangkat ke admin."],
-        paket: [{ label: "Per 1 Tahun", harga: "" }]
+        garansi: "Aktivasi resmi Office.com (1 Tahun)",
+        deskripsiHtml: `
+            <p><strong>DESKRIPSI</strong></p>
+            <ol>
+                <li>Akun ini bersifat langganan (subscription) bukan permanen</li>
+                <li>Kompatibel untuk windows 7, 8, 10 dan 11</li>
+                <li>Nama akun bebas custome/request</li>
+                <li>Aktivasi resmi melalui Office.com</li>
+                <li>Aplikasi di dalamnya: Word, Excel, Powerpoint, Outlook, OneNote, Publisher dan Access.</li>
+                <li>Bonus penyimpanan 100GB OneDrive</li>
+            </ol>
+        `,
+        paketGroups: [
+            {
+                heading: "DURASI",
+                items: [
+                    { label: "1 TAHUN", harga: "50.000" }
+                ]
+            }
+        ]
     },
-    "windows-10": {
-        nama: "WINDOWS 10", icon: "W10", color: "#0284c7",
+    "windows-10-11": {
+        nama: "WINDOWS 10 & 11",
+        icon: "WIN",
+        color: "#0b4da2",
         logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWFsv4uiSRxrX2MVGymf2bhastLHpeEB3llMzWRU6lb96aZJvUAvAtMqSz&s=10",
-        garansi: "Garansi 7 hari setelah produk dikirim",
-        poin: ["Pastikan edisi Windows 10 cocok dengan perangkat.", "Garansi aktivasi 7 hari setelah dikirim."],
-        paket: ["Home", "Pro", "Education", "Enterprise", "Pro Education", "Pro for Workstation", "Enterprise LTSB 2015", "Enterprise LTSB 2016", "Enterprise LTSC 2019", "Enterprise LTSC 2021"].map(label => ({ label, harga: "" }))
-    },
-    "windows-11": {
-        nama: "WINDOWS 11", icon: "W11", color: "#0b4da2",
-        logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWFsv4uiSRxrX2MVGymf2bhastLHpeEB3llMzWRU6lb96aZJvUAvAtMqSz&s=10",
-        garansi: "Garansi 7 hari setelah produk dikirim",
-        poin: ["Pastikan edisi Windows 11 cocok dengan perangkat.", "Garansi aktivasi 7 hari setelah dikirim."],
-        paket: ["Home", "Pro", "Education", "Pro Education", "Enterprise", "Pro for Workstation"].map(label => ({ label, harga: "" }))
+        garansi: "Aktivasi key berlaku selamanya",
+        deskripsiHtml: `
+            <p><strong>DESKRIPSI</strong></p>
+            <ol>
+                <li>Aktivasi key berlaku selamanya, pengiriman produk via email, ada panduan install</li>
+                <li>Kompatibel dengan sistem 32Bit / 64Bit</li>
+                <li>Satu aktivasi berlaku untuk satu device</li>
+                <li>Sebaiknya, cek terlebih dahulu detail perangkat dengan cara Win + R tulis "DXDIAG" karena key yang sudah dibeli tidak bisa ditukar</li>
+                <li>Kami jual key product saja, tidak melayani upgrade windows (maksudnya jika kamu order windows 10, pastikan perangkat sudah windows 10)</li>
+            </ol>
+        `,
+        paketGroups: [
+            {
+                heading: "VERSI",
+                sections: [
+                    {
+                        title: "WINDOWS 10",
+                        items: [
+                            { label: "HOME", harga: "26.000" },
+                            { label: "ENTERPRISE LTSB 2015", harga: "30.000" },
+                            { label: "PRO", harga: "32.000" },
+                            { label: "ENTERPRISE LTSB 2016", harga: "32.000" },
+                            { label: "ENTERPRISE LTSC 2019", harga: "38.000" },
+                            { label: "EDUCATION", harga: "34.000" },
+                            { label: "PRO EDUCATION", harga: "34.000" },
+                            { label: "PRO FOR WORKSTATION", harga: "35.000" },
+                            { label: "ENTERPRISE", harga: "36.000" },
+                            { label: "ENTERPRISE LTSC 2021", harga: "40.000" }
+                        ]
+                    },
+                    {
+                        title: "WINDOWS 11",
+                        items: [
+                            { label: "HOME", harga: "26.000" },
+                            { label: "PRO", harga: "32.000" },
+                            { label: "EDUCATION", harga: "34.000" },
+                            { label: "PRO EDUCATION", harga: "35.000" },
+                            { label: "ENTERPRISE", harga: "36.000" },
+                            { label: "PRO FOR WORKSTATION", harga: "35.000" }
+                        ]
+                    }
+                ]
+            }
+        ]
     },
     "chatgpt-go": { nama: "CHATGPT GO", icon: "GPT", color: "#059669", logoUrl: "https://img.icons8.com/ios7/1200/chatgpt.jpg", garansi: "Garansi sesuai durasi", poin: ["Akses ChatGPT Go sesuai durasi.", "Ikuti aturan pemakaian akun."], paket: [{ label: "1 Bulan", harga: "" }] },
     "chatgpt-plus": { nama: "CHATGPT PLUS", icon: "GPT+", color: "#047857", logoUrl: "https://static.vecteezy.com/system/resources/thumbnails/021/059/825/small/chatgpt-logo-chat-gpt-icon-on-green-background-free-vector.jpg", garansi: "Garansi sesuai durasi", poin: ["Akses ChatGPT Plus sesuai durasi.", "Ikuti aturan pemakaian akun."], paket: [{ label: "1 Bulan", harga: "" }] },
@@ -886,6 +966,10 @@ const DETAIL_PRODUK = {
     "ghost-in-the-cell-2026": { nama: "Ghost in The Cell (2026)", icon: "🎬", color: "#1e293b", logoUrl: "https://m.media-amazon.com/images/S/pv-target-images/c397472c18428ae7882929e2222bcfe5659705d969f68e5f5dbfe83a7f232d1e.jpg", garansi: "Siap tonton", poin: ["Akses streaming film.", "Ikuti panduan tonton dari admin."], paket: [{ label: "Streaming Film", harga: "" }] },
     "token-listrik-pln": { nama: "Token Listrik PLN", icon: "⚡", color: "#d97706", logoUrl: "https://pln24.wordpress.com/wp-content/uploads/2013/07/perusahaan_listrik_negara.png", garansi: "Proses cepat", poin: ["Siapkan nomor ID pelanggan / meteran.", "Token diproses setelah bukti bayar dikirim."], paket: [{ label: "5rb", harga: "" }, { label: "10rb", harga: "" }, { label: "15rb", harga: "" }] }
 };
+
+DETAIL_PRODUK["microsoft-365"] = DETAIL_PRODUK["office-365"];
+DETAIL_PRODUK["windows-10"] = DETAIL_PRODUK["windows-10-11"];
+DETAIL_PRODUK["windows-11"] = DETAIL_PRODUK["windows-10-11"];
 
 function escapeHtml(teks) {
     return String(teks)
