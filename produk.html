@@ -174,7 +174,6 @@
             margin-bottom: 6px;
         }
 
-        /* --- PILIHAN PAKET MELEBAR KIRI-KANAN --- */
         .paket-section {
             margin: 0 0 24px;
         }
@@ -265,7 +264,6 @@
             transform: translateY(-1px);
         }
 
-        /* --- MODAL POP-UP PESANAN & QRIS --- */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -566,26 +564,35 @@ const QRIS_URL = "qris.png";
 
 const DETAIL_PRODUK = {
     "drama-ai-all-in-one": {
-        nama: "DRAMA AI", icon: "DA", color: "#7e22ce",
+        nama: "DRAMA AI (All in One)",
+        icon: "DA",
+        color: "#7e22ce",
         logoUrl: "https://aiodrama.vip/image/aiodrama.png",
         garansi: "Garansi sesuai durasi",
         deskripsiHtml: `
             <p><strong>DESKRIPSI</strong></p>
-                <p><strong>VIP</strong></p>
-                <ul>
-                    <li>Memuat 32 platform tontonan di dalamnya, yaitu Chill, DramaRush, FunDrama, LiteTV, MinuteDrama, PopKon, Sereal+, Velolo, DramaBox, FlexTV, GoodShort, Melolo, MoboDrama, RapidTV, Shorten, VibeShort, DramaDash, FlickReels, HiShort, MeloShort, NetShort, ReelShort, ShortMax, DramaMax, FlickShort, iDrama, MicroDrama, PineDrama, RigiTV dan StarDust</li>
-                    <li>Ikuti aturan login & batas device dari admin.", "Garansi berlaku selama masa aktif sesuai ketentuan</li>
-                </ul>
-                <br>
-                `,
-        paket: [{ label: "3 Hari", harga: "" }, { label: "1 Minggu", harga: "" }, { label: "1 Bulan", harga: "" }]
-    },
-    "drama-ai-dramawave-dramabox-reelshort": {
-        nama: "DRAMA AI (DramaWave / DramaBox / ReelShort)", icon: "DB", color: "#db2777",
-        logoUrl: "https://play-lh.googleusercontent.com/A-EH4C0EODGt8xwR8yInbg11ZJiGKsB93ffUMBnLnocGXvqc3EEyXsw8JS0WlV_piQBusFGGGbUrBZ5MAxxkJg",
-        garansi: "Garansi sesuai durasi",
-        poin: ["Akses aplikasi drama pendek sesuai paket terpilih.", "Tidak disarankan mengganti data akun tanpa izin admin."],
-        paket: [{ label: "1 Bulan", harga: "" }]
+            <p><strong>VIP</strong></p>
+            <ul>
+                <li>Akun bersifat pribadi/diakses buyer sendiri</li>
+                <li>Menggunakan akun email sendiri</li>
+                <li>Memuat 32 platform tontonan di dalamnya, yaitu Chill, DramaRush, FunDrama, LiteTV, MinuteDrama, PopKon, Sereal+, Velolo, DramaBox, FlexTV, GoodShort, Melolo, MoboDrama, RapidTV, Shorten, VibeShort, DramaDash, FlickReels, HiShort, MeloShort, NetShort, ReelShort, ShortMax, DramaMax, FlickShort, iDrama, MicroDrama, PineDrama, RigiTV dan StarDust</li>
+            </ul>
+            <br>
+            <p><strong>Reguler</strong></p>
+            <ul>
+                <li>Akun bersifat sharing/digunakan bersama pengguna lain</li>
+                <li>Memungkinkan batasan/limitscreen</li>
+                <li>Hanya dapat mengakses 1 platform tontonan yang sudah dipilih</li>
+            </ul>
+        `,
+        paket: [
+            { label: "VIP - 1 HARI", harga: "22.000" },
+            { label: "VIP - 1 MINGGU", harga: "32.000" },
+            { label: "VIP - 1 BULAN", harga: "49.000" },
+            { label: "REGULER - 1 BULAN DRAMAWAVE", harga: "33.000" },
+            { label: "REGULER - 1 BULAN DRAMABOX", harga: "33.000" },
+            { label: "REGULER - 1 BULAN REELSHORT", harga: "33.000" }
+        ]
     },
     "capcut": {
         nama: "CAPCUT", icon: "CC", color: "#0f172a",
@@ -681,6 +688,25 @@ const DETAIL_PRODUK = {
     "token-listrik-pln": { nama: "Token Listrik PLN", icon: "⚡", color: "#d97706", logoUrl: "https://pln24.wordpress.com/wp-content/uploads/2013/07/perusahaan_listrik_negara.png", garansi: "Proses cepat", poin: ["Siapkan nomor ID pelanggan / meteran.", "Token diproses setelah bukti bayar dikirim."], paket: [{ label: "5rb", harga: "" }, { label: "10rb", harga: "" }, { label: "15rb", harga: "" }] }
 };
 
+function escapeHtml(teks) {
+    return String(teks)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function renderDeskripsiProduk(item) {
+    if (item.deskripsiHtml) {
+        return item.deskripsiHtml;
+    }
+    const daftarPoin = Array.isArray(item.poin) ? item.poin : [];
+    return `
+        <p><strong>DESKRIPSI</strong></p>
+        <ul>${daftarPoin.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
+    `;
+}
+
 const id = new URLSearchParams(location.search).get("id") || "";
 const data = DETAIL_PRODUK[id] || {
     nama: "Produk Digital",
@@ -695,10 +721,7 @@ const data = DETAIL_PRODUK[id] || {
 document.title = `Detail Produk - ${data.nama} | Gabut.id`;
 document.getElementById("namaProduk").textContent = data.nama;
 document.getElementById("garansiProduk").textContent = `✓ ${data.garansi}`;
-document.getElementById("deskripsiProduk").innerHTML = `
-    <p><strong>DESKRIPSI</strong></p>
-    <ul>${data.poin.map(p => `<li>${p}</li>`).join("")}</ul>
-`;
+document.getElementById("deskripsiProduk").innerHTML = renderDeskripsiProduk(data);
 
 const logoBox = document.getElementById("logoBox");
 logoBox.innerHTML = data.logoUrl
