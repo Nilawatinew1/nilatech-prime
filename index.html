@@ -23,10 +23,11 @@
         body {
             font-family: 'DM Sans', 'Segoe UI', Roboto, sans-serif;
             margin: 0;
-            padding: 0 0 104px 0;
+            padding: 0 0 96px 0;
             background-color: var(--bg-light);
             color: var(--text-dark);
-            line-height: 1.6;
+            line-height: 1.55;
+            -webkit-tap-highlight-color: transparent;
         }
 
         header {
@@ -35,24 +36,24 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 14px 5%;
+            gap: 12px;
+            padding: 12px 5%;
             border-bottom: 1px solid var(--border-color);
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
         }
 
-        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-        .brand img { width: 38px; height: 38px; object-fit: contain; }
-        .brand-name { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: var(--primary-blue); letter-spacing: -0.5px; }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+        .brand img { width: 34px; height: 34px; object-fit: contain; }
+        .brand-name { font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; color: var(--primary-blue); letter-spacing: -0.5px; }
         .brand-name span { color: var(--primary-red); }
 
         .search-container {
             display: flex;
             align-items: center;
             background: #f1f5f9;
-            padding: 4px 6px 4px 16px;
+            padding: 4px 6px 4px 14px;
             border-radius: 50px;
             border: 1px solid var(--border-color);
             width: 320px;
@@ -81,82 +82,106 @@
             background: var(--primary-blue);
             color: #ffffff;
             border: none;
-            padding: 8px 20px;
+            min-height: 36px;
+            padding: 0 18px;
             border-radius: 50px;
             font-weight: 700;
             font-size: 13px;
             cursor: pointer;
-            transition: 0.2s;
+            flex-shrink: 0;
         }
 
-        .btn-search:hover { background: #083b7e; }
-
-        .hero { background: var(--surface-white); text-align: center; padding: 40px 20px 36px; border-bottom: 1px solid var(--border-color); }
-        .hero h1 { font-family: 'Fraunces', Georgia, serif; font-size: 2.35rem; font-weight: 800; margin: 0 auto 10px; max-width: 740px; letter-spacing: -0.8px; line-height: 1.18; }
+        .hero { background: var(--surface-white); text-align: center; padding: 34px 20px 30px; border-bottom: 1px solid var(--border-color); }
+        .hero h1 { font-family: 'Fraunces', Georgia, serif; font-size: 2.25rem; font-weight: 800; margin: 0 auto 8px; max-width: 740px; letter-spacing: -0.8px; line-height: 1.18; }
         .hero h1 .blue { color: var(--primary-blue); }
         .hero h1 .red { color: var(--primary-red); }
-        .hero p { font-size: 1.02rem; color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+        .hero p { font-size: 1rem; color: var(--text-muted); max-width: 580px; margin: 0 auto; }
 
-        .testimoni-section, .why-section, .container { max-width: 1180px; margin: 24px auto 0; padding: 0 20px; }
-        .testimoni-box, .why-box { background: var(--surface-white); border: 1px solid var(--border-color); border-radius: 18px; padding: 16px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02); }
-        .testimoni-grid { display: flex; flex-wrap: nowrap; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
-        .testimoni-card { flex: 0 0 calc((100% - 28px) / 3); min-width: 280px; height: 270px; scroll-snap-align: start; border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; background: #ffffff; }
-        .testimoni-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; transform: scale(1.42); transform-origin: center 62%; display: block; }
-        .testimoni-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--text-muted); }
-
-        .why-box { padding: 22px 24px; }
-        .why-box h2 { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; letter-spacing: 0.8px; color: var(--primary-red); margin: 0 0 14px 0; text-align: center; }
-        .why-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; }
-        .why-list li { display: inline-flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; }
+        .why-section, .container { max-width: 1180px; margin: 20px auto 0; padding: 0 20px; }
+        .why-box, .testimoni-box { background: var(--surface-white); border: 1px solid var(--border-color); border-radius: 18px; padding: 18px 20px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02); }
+        .why-box h2 { font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; letter-spacing: 0.7px; color: var(--primary-red); margin: 0 0 12px 0; text-align: center; }
+        .why-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
+        .why-list li { display: inline-flex; align-items: center; gap: 7px; font-family: 'Space Grotesk', sans-serif; font-size: 13.5px; font-weight: 700; }
         .check-icon { color: #16a34a; font-weight: 800; }
 
         .jam-operasional {
-            margin-top: 14px;
-            padding-top: 12px;
+            margin-top: 12px;
+            padding-top: 10px;
             border-top: 1px dashed var(--border-color);
             text-align: center;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
             color: var(--text-dark);
             font-family: 'Space Grotesk', sans-serif;
         }
 
-        .nav-categories { background: var(--surface-white); margin-top: 26px; padding: 14px 20px; text-align: center; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
-        .nav-categories button { font-family: 'Space Grotesk', sans-serif; background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); padding: 8px 16px; border-radius: 50px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; }
-        .nav-categories button:hover, .nav-categories button.active { background: var(--primary-blue); color: #ffffff; border-color: var(--primary-blue); }
+        .nav-categories {
+            background: var(--surface-white);
+            margin-top: 20px;
+            padding: 12px 20px;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            position: sticky;
+            top: 61px;
+            z-index: 900;
+        }
 
-        .container { margin-top: 34px; }
-        .section-title { font-family: 'Fraunces', Georgia, serif; font-size: 1.45rem; font-weight: 700; margin-bottom: 22px; }
-        .katalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; align-items: stretch; }
+        .nav-categories button {
+            font-family: 'Space Grotesk', sans-serif;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            min-height: 38px;
+            padding: 7px 15px;
+            border-radius: 50px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .nav-categories button:hover, .nav-categories button.active {
+            background: var(--primary-blue);
+            color: #ffffff;
+            border-color: var(--primary-blue);
+        }
+
+        .container { margin-top: 26px; }
+        .section-title { font-family: 'Fraunces', Georgia, serif; font-size: 1.38rem; font-weight: 700; margin-bottom: 16px; }
+        .katalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; align-items: stretch; }
 
         .card {
             background: var(--surface-white);
             border-radius: 16px;
-            overflow: hidden;
             border: 1px solid var(--border-color);
             box-shadow: 0 4px 6px rgba(15, 23, 42, 0.02);
-            transition: all 0.2s ease;
-            padding: 22px 18px;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            padding: 18px 14px;
             height: 100%;
-            min-height: 228px;
+            min-height: 214px;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
         }
-        .card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.07); border-color: #cbd5e1; }
 
-        .logo-box { width: 68px; height: 68px; flex-shrink: 0; border-radius: 18px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; overflow: hidden; background: #f1f5f9; border: 1px solid var(--border-color); }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06); }
+
+        .logo-box { width: 62px; height: 62px; flex-shrink: 0; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; overflow: hidden; background: #f1f5f9; border: 1px solid var(--border-color); }
         .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .logo-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #ffffff; }
+        .logo-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; color: #ffffff; }
 
         .card h3 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.96rem;
+            font-size: 0.92rem;
             font-weight: 700;
-            margin: 0 0 14px 0;
-            line-height: 1.35;
-            min-height: 2.7em;
+            margin: 0 0 12px 0;
+            line-height: 1.32;
+            min-height: 2.64em;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -165,43 +190,84 @@
 
         .btn-detail {
             font-family: 'Space Grotesk', sans-serif;
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             width: 100%;
+            min-height: 42px;
             margin-top: auto;
             text-decoration: none;
-            text-align: center;
             background: #eff6ff;
             color: var(--primary-blue);
             border: 1px solid #bfdbfe;
-            padding: 10px 14px;
-            border-radius: 10px;
+            padding: 9px 12px;
+            border-radius: 11px;
             font-weight: 700;
-            font-size: 13px;
-            transition: 0.2s;
+            font-size: 12.5px;
         }
 
         .btn-detail:hover { background: #dbeafe; }
 
-        .container .testimoni-section {
-            margin: 46px 0 0;
-            padding: 0;
+        .testimoni-section { margin-top: 38px; }
+        .testimoni-box { padding: 14px; }
+        .testimoni-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+        .testimoni-card { flex: 0 0 calc((100% - 24px) / 3); min-width: 260px; height: 250px; scroll-snap-align: start; border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; background: #ffffff; }
+        .testimoni-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; transform: scale(1.38); transform-origin: center 62%; display: block; }
+        .testimoni-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--text-muted); }
+
+        footer { background: var(--surface-white); border-top: 1px solid var(--border-color); text-align: center; padding: 22px 16px; margin-top: 40px; color: var(--text-muted); font-size: 13.5px; }
+
+        .floating-wa {
+            font-family: 'Space Grotesk', sans-serif;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--wa-green);
+            color: #ffffff;
+            text-decoration: none;
+            min-height: 48px;
+            padding: 0 24px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 24px rgba(37, 211, 102, 0.36);
+            z-index: 1000;
         }
 
-        footer { background: var(--surface-white); border-top: 1px solid var(--border-color); text-align: center; padding: 24px 20px; margin-top: 48px; color: var(--text-muted); font-size: 14px; }
-
-        .floating-wa { font-family: 'Space Grotesk', sans-serif; position: fixed; bottom: 24px; right: 24px; background: var(--wa-green); color: #ffffff; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 16px; box-shadow: 0 10px 26px rgba(37, 211, 102, 0.42); z-index: 1000; }
-
         @media (max-width: 768px) {
-            header { flex-direction: column; gap: 10px; padding: 12px 16px; }
-            .search-container { width: 100%; }
-            .hero h1 { font-size: 1.75rem; }
-            .testimoni-card { flex: 0 0 82%; min-width: 240px; height: 240px; }
-            .nav-categories { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; }
-            .nav-categories button { white-space: nowrap; }
-            .katalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-            .card { padding: 16px 12px; min-height: 212px; }
-            .card h3 { font-size: 0.88rem; }
-            .floating-wa { bottom: 16px; right: 16px; left: 16px; text-align: center; }
+            body { padding-bottom: 88px; }
+            header { flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
+            .brand-name { font-size: 19px; }
+            .search-container { width: 100%; order: 3; }
+            .hero { padding: 24px 14px 22px; }
+            .hero h1 { font-size: 1.55rem; }
+            .hero p { font-size: 0.9rem; }
+            .why-section, .container { padding: 0 12px; margin-top: 14px; }
+            .why-box { padding: 14px; border-radius: 14px; }
+            .why-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+            .why-list li { font-size: 12px; justify-content: flex-start; }
+            .jam-operasional { font-size: 12px; }
+            .nav-categories {
+                top: 104px;
+                margin-top: 14px;
+                padding: 10px 12px;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .nav-categories::-webkit-scrollbar { display: none; }
+            .nav-categories button { white-space: nowrap; flex-shrink: 0; }
+            .section-title { font-size: 1.2rem; margin-bottom: 12px; }
+            .katalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .card { padding: 14px 10px; min-height: 196px; border-radius: 14px; }
+            .logo-box { width: 52px; height: 52px; border-radius: 14px; margin-bottom: 10px; }
+            .card h3 { font-size: 0.84rem; margin-bottom: 10px; }
+            .testimoni-card { flex: 0 0 84%; min-width: 230px; height: 225px; }
+            .floating-wa { left: 12px; right: 12px; bottom: 12px; font-size: 14.5px; }
         }
     </style>
 </head>
@@ -264,7 +330,6 @@
 
 <script>
 const NOMOR_WA = "6287794081251";
-
 const TESTIMONI = Array.from({ length: 12 }, (_, i) => ({ gambar: `testimoni/${i + 1}.jpg` }));
 
 function buatSlug(nama) {
@@ -272,35 +337,35 @@ function buatSlug(nama) {
 }
 
 const PRODUK = [
-    { kategori: "hiburan", nama: "NETFLIX", icon: "N", color: "#e50914", logoUrl: "https://images.ctfassets.net/4cd45et68cgf/Rx83JoRDMkYNlMC9MKzcB/2b14d5a59fc3937afd3f03191e19502d/Netflix-Symbol.png?w=700&h=456", detailUrl: "netflix.html", paket: ["1 Hari", "1 Minggu", "1 Bulan", "1 Bulan Semiprivate"], garansi: "Garansi sesuai durasi" },
-    { kategori: "hiburan", nama: "DRAMA AI (All in One)", icon: "DA", color: "#7e22ce", logoUrl: "https://aiodrama.vip/image/aiodrama.png", paket: ["3 Hari", "1 Minggu", "1 Bulan"], garansi: "Garansi sesuai durasi" },
-    { kategori: "hiburan", nama: "DRAMA AI (DramaWave / DramaBox / ReelShort)", icon: "DB", color: "#db2777", logoUrl: "https://play-lh.googleusercontent.com/A-EH4C0EODGt8xwR8yInbg11ZJiGKsB93ffUMBnLnocGXvqc3EEyXsw8JS0WlV_piQBusFGGGbUrBZ5MAxxkJg", paket: ["1 Bulan"], garansi: "Garansi sesuai durasi" },
-    { kategori: "hiburan", nama: "CAPCUT", icon: "CC", color: "#0f172a", logoUrl: "https://itbox.id/wp-content/uploads/2023/11/capcut.jpeg", paket: ["1 Minggu", "1 Bulan"], garansi: "Garansi sesuai durasi" },
-    { kategori: "hiburan", nama: "CANVA", icon: "C", color: "#0284c7", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs7QtmOzR50TAEVFyhDDAbAz8zoMr8xPnGXayDx63OejnhDFgNktwMVSP3&s=10", paket: ["1 Bulan"], garansi: "Garansi sesuai durasi" },
-    { kategori: "hiburan", nama: "GETCONTACT", icon: "GC", color: "#0369a1", logoUrl: "https://as2.ftcdn.net/jpg/02/97/96/67/1000_F_297966718_eSaaSXpyXIgsSC8i6inQjRLyp98WQFAu.jpg", paket: ["1 Bulan"], garansi: "Garansi sesuai durasi" },
-    { kategori: "hiburan", nama: "SPOTIFY PREMIUM", icon: "SP", color: "#16a34a", logoUrl: "https://cdn.simpleicons.org/spotify/1DB954", paket: ["1 Bulan"], garansi: "Garansi sesuai durasi" },
-    { kategori: "hiburan", nama: "YOUTUBE PREMIUM", icon: "YT", color: "#dc2626", logoUrl: "https://cdn.simpleicons.org/youtube/FF0000", paket: ["1 Bulan"], garansi: "Garansi sesuai durasi" },
-    { kategori: "hiburan", nama: "AKUN GMAIL", icon: "G", color: "#dc2626", logoUrl: "https://static.republika.co.id/uploads/images/inpicture_slide/logo-baru_201007084651-572.png", paket: ["1-5 Akun", ">5 Akun"], garansi: "Garansi 1X24 Jam" },
-    { kategori: "storage", nama: "GOOGLE DRIVE", icon: "GD", color: "#1d4ed8", logoUrl: "https://img.icons8.com/fluent/1200/google-drive.jpg", paket: ["Lifetime 100 GB"], garansi: "Garansi 2 minggu" },
-    { kategori: "computer", nama: "MICROSOFT OFFICE", icon: "O", color: "#ea580c", logoUrl: "https://thumbs.dreamstime.com/b/microsoft-office-logo-part-product-line-kyiv-ukraine-january-208435018.jpg", paket: ["2010", "2013", "2016", "2019", "2021", "2024"], garansi: "Garansi 7 hari setelah produk dikirim" },
-    { kategori: "computer", nama: "MICROSOFT 365", icon: "365", color: "#1d4ed8", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcGjlgW8GQTYAyDMk8aw3PG1S9IZjpmytDRBKeyQzdL6jDJUpXm_Y0hnU&s=10", paket: ["Per 1 Tahun"], garansi: "Garansi 7 hari setelah produk dikirim" },
-    { kategori: "computer", nama: "WINDOWS 10", icon: "W10", color: "#0284c7", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWFsv4uiSRxrX2MVGymf2bhastLHpeEB3llMzWRU6lb96aZJvUAvAtMqSz&s=10", paket: ["Home", "Pro", "Education", "Enterprise", "Pro Education", "Pro for Workstation", "Enterprise LTSB 2015", "Enterprise LTSB 2016", "Enterprise LTSC 2019", "Enterprise LTSC 2021"], garansi: "Garansi 7 hari setelah produk dikirim" },
-    { kategori: "computer", nama: "WINDOWS 11", icon: "W11", color: "#0b4da2", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWFsv4uiSRxrX2MVGymf2bhastLHpeEB3llMzWRU6lb96aZJvUAvAtMqSz&s=10", paket: ["Home", "Pro", "Education", "Pro Education", "Enterprise", "Pro for Workstation"], garansi: "Garansi 7 hari setelah produk dikirim" },
-    { kategori: "ai", nama: "CHATGPT GO", icon: "GPT", color: "#059669", logoUrl: "https://img.icons8.com/ios7/1200/chatgpt.jpg", paket: ["1 Bulan"], garansi: "Garansi sesuai durasi" },
-    { kategori: "ai", nama: "CHATGPT PLUS", icon: "GPT+", color: "#047857", logoUrl: "https://static.vecteezy.com/system/resources/thumbnails/021/059/825/small/chatgpt-logo-chat-gpt-icon-on-green-background-free-vector.jpg", paket: ["1 Bulan"], garansi: "Garansi sesuai durasi" },
-    { kategori: "ai", nama: "GEMINI PRO", icon: "✦", color: "#2563eb", logoUrl: "https://9to5google.com/wp-content/uploads/sites/4/2025/07/new-Gemini-icon-cover.jpg?quality=82&strip=all&w=1600", paket: ["1 Bulan", "18 Bulan"], garansi: "Garansi 20 hari / 3 bulan" },
-    { kategori: "ai", nama: "GEMINI PLUS", icon: "✦+", color: "#4f46e5", logoUrl: "https://mir-s3-cdn-cf.behance.net/project_modules/1400/7cf51e188450701.65b6d6991d38d.png", paket: ["1 Bulan"], garansi: "Garansi 20 hari" },
-    { kategori: "ai", nama: "GEMINI PLUS (Head)", icon: "✦H", color: "#6d28d9", logoUrl: "https://mir-s3-cdn-cf.behance.net/project_modules/1400/7cf51e188450701.65b6d6991d38d.png", paket: ["1 Bulan"], garansi: "Tidak ada garansi (Head)" },
-    { kategori: "ai", nama: "GROK", icon: "X", color: "#0f172a", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBe9RJ8n2m1yVH9d6F_6EDJbTteyJjsJvgpK6pVddfgzacWkdYPK7UEp4&s=10", paket: ["2 Minggu", "1 Bulan"], garansi: "Bergaransi" },
-    { kategori: "ai", nama: "CLAUDE", icon: "CL", color: "#c2410c", logoUrl: "https://static.vecteezy.com/system/resources/previews/067/941/712/non_2x/claude-ai-logo-rounded-hd-free-png.png", paket: ["1 Minggu", "1 Bulan"], garansi: "Bergaransi" },
-    { kategori: "kelas", nama: "Belajar Menulis untuk Pemula (Tempo Institute)", icon: "01", color: "#a16207", logoUrl: "https://assets.tempoinstitute.com/resources/upload/featured_image_organization/Logo_Merah.png", paket: ["Akses Video Kelas"], garansi: "Ada alur pembelajaran terstruktur" },
-    { kategori: "kelas", nama: "Belajar Excel dari Dasar (Sam)", icon: "02", color: "#15803d", logoUrl: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiX6uBWEsZYaLMuSc-9SiAEfCLtNtmNraprTGrc_cKtaoK6IVAvRD1ws0fEaSPWuyy82a6s91BQu7Q2sCPqzRiB25cppx6fWwBOmBIpftiEUVW4BcEHqtt2lAsPpkc7K8qQuNXc7iUMHS9c/s640/cara+belajar+microsoft+excel.jpg", paket: ["Akses Video Kelas"], garansi: "Ada alur pembelajaran terstruktur" },
-    { kategori: "kelas", nama: "Kelas Menulis Cerpen (Raditya Dika)", icon: "03", color: "#0369a1", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1RP_Vvk-5HORkrc4uH1VZXu3kiRxq0uQcME5jQIpFeQ&s=10", paket: ["Akses Video Kelas"], garansi: "Ada alur pembelajaran terstruktur" },
-    { kategori: "kelas", nama: "Personal Branding (Pandji Pragiwaksono)", icon: "04", color: "#7e22ce", logoUrl: "https://kelas-bucket.s3.ap-southeast-1.amazonaws.com/bucket-prod-k19skSMk1j4kaj8/upload/files/img/class/520x720-32c96cbc48f9202f28c99a0d8be32dab-tkqYs.jpg", paket: ["Akses Video Kelas"], garansi: "Ada alur pembelajaran terstruktur" },
-    { kategori: "kelas", nama: "Storytelling di Media Sosial (Raditya Dika)", icon: "05", color: "#be185d", logoUrl: "https://image.tmdb.org/t/p/w500/o7lL9wOOd5eENxGYlxWzryOqkSB.jpg", paket: ["Akses Video Kelas"], garansi: "Video sudah disusun rapi" },
-    { kategori: "film", nama: "Mens Rea (Pandji Pragiwaksono)", icon: "🎬", color: "#b91c1c", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRN7ZkKQ_ZAqJdsrOFjR2zbjBgjDIjR0pEx0Zog17Fh5p7Ck2kKKQu248E&s=10", paket: ["Streaming Film"], garansi: "Siap tonton" },
-    { kategori: "film", nama: "Ghost in The Cell (2026)", icon: "🎬", color: "#1e293b", logoUrl: "https://m.media-amazon.com/images/S/pv-target-images/c397472c18428ae7882929e2222bcfe5659705d969f68e5f5dbfe83a7f232d1e.jpg", paket: ["Streaming Film"], garansi: "Siap tonton" },
-    { kategori: "cell", nama: "Token Listrik PLN", icon: "⚡", color: "#d97706", logoUrl: "https://pln24.wordpress.com/wp-content/uploads/2013/07/perusahaan_listrik_negara.png", paket: ["5rb", "10rb", "15rb"], garansi: "Proses cepat" }
+    { kategori: "hiburan", nama: "NETFLIX", icon: "N", color: "#e50914", logoUrl: "https://images.ctfassets.net/4cd45et68cgf/Rx83JoRDMkYNlMC9MKzcB/2b14d5a59fc3937afd3f03191e19502d/Netflix-Symbol.png?w=700&h=456", detailUrl: "netflix.html" },
+    { kategori: "hiburan", nama: "DRAMA AI (All in One)", icon: "DA", color: "#7e22ce", logoUrl: "https://aiodrama.vip/image/aiodrama.png" },
+    { kategori: "hiburan", nama: "DRAMA AI (DramaWave / DramaBox / ReelShort)", icon: "DB", color: "#db2777", logoUrl: "https://play-lh.googleusercontent.com/A-EH4C0EODGt8xwR8yInbg11ZJiGKsB93ffUMBnLnocGXvqc3EEyXsw8JS0WlV_piQBusFGGGbUrBZ5MAxxkJg" },
+    { kategori: "hiburan", nama: "CAPCUT", icon: "CC", color: "#0f172a", logoUrl: "https://itbox.id/wp-content/uploads/2023/11/capcut.jpeg" },
+    { kategori: "hiburan", nama: "CANVA", icon: "C", color: "#0284c7", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs7QtmOzR50TAEVFyhDDAbAz8zoMr8xPnGXayDx63OejnhDFgNktwMVSP3&s=10" },
+    { kategori: "hiburan", nama: "GETCONTACT", icon: "GC", color: "#0369a1", logoUrl: "https://as2.ftcdn.net/jpg/02/97/96/67/1000_F_297966718_eSaaSXpyXIgsSC8i6inQjRLyp98WQFAu.jpg" },
+    { kategori: "hiburan", nama: "SPOTIFY PREMIUM", icon: "SP", color: "#16a34a", logoUrl: "https://cdn.simpleicons.org/spotify/1DB954" },
+    { kategori: "hiburan", nama: "YOUTUBE PREMIUM", icon: "YT", color: "#dc2626", logoUrl: "https://cdn.simpleicons.org/youtube/FF0000" },
+    { kategori: "hiburan", nama: "AKUN GMAIL", icon: "G", color: "#dc2626", logoUrl: "https://static.republika.co.id/uploads/images/inpicture_slide/logo-baru_201007084651-572.png" },
+    { kategori: "storage", nama: "GOOGLE DRIVE", icon: "GD", color: "#1d4ed8", logoUrl: "https://img.icons8.com/fluent/1200/google-drive.jpg" },
+    { kategori: "computer", nama: "MICROSOFT OFFICE", icon: "O", color: "#ea580c", logoUrl: "https://thumbs.dreamstime.com/b/microsoft-office-logo-part-product-line-kyiv-ukraine-january-208435018.jpg" },
+    { kategori: "computer", nama: "MICROSOFT 365", icon: "365", color: "#1d4ed8", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcGjlgW8GQTYAyDMk8aw3PG1S9IZjpmytDRBKeyQzdL6jDJUpXm_Y0hnU&s=10" },
+    { kategori: "computer", nama: "WINDOWS 10", icon: "W10", color: "#0284c7", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWFsv4uiSRxrX2MVGymf2bhastLHpeEB3llMzWRU6lb96aZJvUAvAtMqSz&s=10" },
+    { kategori: "computer", nama: "WINDOWS 11", icon: "W11", color: "#0b4da2", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWFsv4uiSRxrX2MVGymf2bhastLHpeEB3llMzWRU6lb96aZJvUAvAtMqSz&s=10" },
+    { kategori: "ai", nama: "CHATGPT GO", icon: "GPT", color: "#059669", logoUrl: "https://img.icons8.com/ios7/1200/chatgpt.jpg" },
+    { kategori: "ai", nama: "CHATGPT PLUS", icon: "GPT+", color: "#047857", logoUrl: "https://static.vecteezy.com/system/resources/thumbnails/021/059/825/small/chatgpt-logo-chat-gpt-icon-on-green-background-free-vector.jpg" },
+    { kategori: "ai", nama: "GEMINI PRO", icon: "✦", color: "#2563eb", logoUrl: "https://9to5google.com/wp-content/uploads/sites/4/2025/07/new-Gemini-icon-cover.jpg?quality=82&strip=all&w=1600" },
+    { kategori: "ai", nama: "GEMINI PLUS", icon: "✦+", color: "#4f46e5", logoUrl: "https://mir-s3-cdn-cf.behance.net/project_modules/1400/7cf51e188450701.65b6d6991d38d.png" },
+    { kategori: "ai", nama: "GEMINI PLUS (Head)", icon: "✦H", color: "#6d28d9", logoUrl: "https://mir-s3-cdn-cf.behance.net/project_modules/1400/7cf51e188450701.65b6d6991d38d.png" },
+    { kategori: "ai", nama: "GROK", icon: "X", color: "#0f172a", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBe9RJ8n2m1yVH9d6F_6EDJbTteyJjsJvgpK6pVddfgzacWkdYPK7UEp4&s=10" },
+    { kategori: "ai", nama: "CLAUDE", icon: "CL", color: "#c2410c", logoUrl: "https://static.vecteezy.com/system/resources/previews/067/941/712/non_2x/claude-ai-logo-rounded-hd-free-png.png" },
+    { kategori: "kelas", nama: "Belajar Menulis untuk Pemula (Tempo Institute)", icon: "01", color: "#a16207", logoUrl: "https://assets.tempoinstitute.com/resources/upload/featured_image_organization/Logo_Merah.png" },
+    { kategori: "kelas", nama: "Belajar Excel dari Dasar (Sam)", icon: "02", color: "#15803d", logoUrl: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiX6uBWEsZYaLMuSc-9SiAEfCLtNtmNraprTGrc_cKtaoK6IVAvRD1ws0fEaSPWuyy82a6s91BQu7Q2sCPqzRiB25cppx6fWwBOmBIpftiEUVW4BcEHqtt2lAsPpkc7K8qQuNXc7iUMHS9c/s640/cara+belajar+microsoft+excel.jpg" },
+    { kategori: "kelas", nama: "Kelas Menulis Cerpen (Raditya Dika)", icon: "03", color: "#0369a1", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1RP_Vvk-5HORkrc4uH1VZXu3kiRxq0uQcME5jQIpFeQ&s=10" },
+    { kategori: "kelas", nama: "Personal Branding (Pandji Pragiwaksono)", icon: "04", color: "#7e22ce", logoUrl: "https://kelas-bucket.s3.ap-southeast-1.amazonaws.com/bucket-prod-k19skSMk1j4kaj8/upload/files/img/class/520x720-32c96cbc48f9202f28c99a0d8be32dab-tkqYs.jpg" },
+    { kategori: "kelas", nama: "Storytelling di Media Sosial (Raditya Dika)", icon: "05", color: "#be185d", logoUrl: "https://image.tmdb.org/t/p/w500/o7lL9wOOd5eENxGYlxWzryOqkSB.jpg" },
+    { kategori: "film", nama: "Mens Rea (Pandji Pragiwaksono)", icon: "🎬", color: "#b91c1c", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRN7ZkKQ_ZAqJdsrOFjR2zbjBgjDIjR0pEx0Zog17Fh5p7Ck2kKKQu248E&s=10" },
+    { kategori: "film", nama: "Ghost in The Cell (2026)", icon: "🎬", color: "#1e293b", logoUrl: "https://m.media-amazon.com/images/S/pv-target-images/c397472c18428ae7882929e2222bcfe5659705d969f68e5f5dbfe83a7f232d1e.jpg" },
+    { kategori: "cell", nama: "Token Listrik PLN", icon: "⚡", color: "#d97706", logoUrl: "https://pln24.wordpress.com/wp-content/uploads/2013/07/perusahaan_listrik_negara.png" }
 ];
 
 function renderTestimoni() {
@@ -316,10 +381,8 @@ function renderTestimoni() {
 function renderProduk() {
     const grid = document.getElementById("katalogGrid");
     grid.innerHTML = "";
-
     PRODUK.forEach((item) => {
-        const slug = buatSlug(item.nama);
-        const hrefDetail = item.detailUrl || `produk.html?id=${encodeURIComponent(slug)}`;
+        const hrefDetail = item.detailUrl || `produk.html?id=${encodeURIComponent(buatSlug(item.nama))}`;
         const logoHtml = item.logoUrl
             ? `<img src="${item.logoUrl}" alt="Logo ${item.nama}" onerror="this.remove(); this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="background:${item.color}; display:none;">${item.icon}</div>`
             : `<div class="logo-fallback" style="background:${item.color};">${item.icon}</div>`;
