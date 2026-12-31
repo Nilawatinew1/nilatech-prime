@@ -901,7 +901,7 @@ const DETAIL_PRODUK = {
         ]
     },
     "windows-10-11": {
-        nama: "WINDOWS 10 DAN 11",
+        nama: "WINDOWS 10 & 11",
         icon: "WIN",
         color: "#0b4da2",
         logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWFsv4uiSRxrX2MVGymf2bhastLHpeEB3llMzWRU6lb96aZJvUAvAtMqSz&s=10",
@@ -950,10 +950,81 @@ const DETAIL_PRODUK = {
             }
         ]
     },
-    "chatgpt-go": { nama: "CHATGPT GO", icon: "GPT", color: "#059669", logoUrl: "https://img.icons8.com/ios7/1200/chatgpt.jpg", garansi: "Garansi sesuai durasi", poin: ["Akses ChatGPT Go sesuai durasi.", "Ikuti aturan pemakaian akun."], paket: [{ label: "1 Bulan", harga: "" }] },
-    "chatgpt-plus": { nama: "CHATGPT PLUS", icon: "GPT+", color: "#047857", logoUrl: "https://static.vecteezy.com/system/resources/thumbnails/021/059/825/small/chatgpt-logo-chat-gpt-icon-on-green-background-free-vector.jpg", garansi: "Garansi sesuai durasi", poin: ["Akses ChatGPT Plus sesuai durasi.", "Ikuti aturan pemakaian akun."], paket: [{ label: "1 Bulan", harga: "" }] },
+    "chatgpt-go": {
+        nama: "CHATGPT GO",
+        icon: "GPT",
+        color: "#059669",
+        logoUrl: "https://img.icons8.com/ios7/1200/chatgpt.jpg",
+        garansi: "Garansi sesuai durasi",
+        deskripsiHtml: `
+            <p><strong>DESKRIPSI</strong></p>
+            <ol>
+                <li>Akun bersifat sharing (digunakan bersama) kecuali yang privat</li>
+                <li>Cocok untuk penggunaan ringan-menengah seperti tanya-jawab, menulis, merangkum, generate gambar standar, kuota lebih banyak daripada versi gratis</li>
+                <li>Satu akun untuk 1 device</li>
+                <li>Log in ke Chatgpt biasanya dengan akun dari kami</li>
+            </ol>
+        `,
+        paketGroups: [
+            {
+                heading: "DURASI",
+                items: [
+                    { label: "1 BULAN", harga: "35.000" }
+                ]
+            }
+        ]
+    },
+    "chatgpt-plus": {
+        nama: "CHATGPT PLUS",
+        icon: "GPT+",
+        color: "#047857",
+        logoUrl: "https://static.vecteezy.com/system/resources/thumbnails/021/059/825/small/chatgpt-logo-chat-gpt-icon-on-green-background-free-vector.jpg",
+        garansi: "Garansi sesuai durasi",
+        deskripsiHtml: `
+            <p><strong>DESKRIPSI</strong></p>
+            <ol>
+                <li>Akun bersifat sharing (digunakan bersama)</li>
+                <li>Cocok untuk tugas kompleks, analisis, dan penalaran tingkat lanjut, coding, agent</li>
+                <li>Satu akun bisanya untuk 1 device</li>
+                <li>Log in ke Chatgpt menggunakan akun dari kami</li>
+            </ol>
+        `,
+        paketGroups: [
+            {
+                heading: "DURASI",
+                items: [
+                    { label: "1 BULAN", harga: "60.000" }
+                ]
+            }
+        ]
+    },
     "gemini-pro": { nama: "GEMINI PRO", icon: "✦", color: "#2563eb", logoUrl: "https://9to5google.com/wp-content/uploads/sites/4/2025/07/new-Gemini-icon-cover.jpg?quality=82&strip=all&w=1600", garansi: "Garansi 20 hari / 3 bulan", poin: ["Akses Gemini Pro sesuai paket.", "Garansi mengikuti varian yang dipilih."], paket: [{ label: "1 Bulan", harga: "" }, { label: "18 Bulan", harga: "" }] },
-    "gemini-plus": { nama: "GEMINI PLUS", icon: "✦+", color: "#4f46e5", logoUrl: "https://mir-s3-cdn-cf.behance.net/project_modules/1400/7cf51e188450701.65b6d6991d38d.png", garansi: "Garansi 20 hari", poin: ["Akses Gemini Plus 1 bulan.", "Garansi 20 hari sesuai ketentuan."], paket: [{ label: "1 Bulan", harga: "" }] },
+    "gemini-plus": {
+        nama: "GEMINI PLUS",
+        icon: "✦+",
+        color: "#4f46e5",
+        logoUrl: "https://mir-s3-cdn-cf.behance.net/project_modules/1400/7cf51e188450701.65b6d6991d38d.png",
+        garansi: "Garansi 20 hari (1 bln) / 3 bulan (18 bln)",
+        deskripsiHtml: `
+            <p><strong>DESKRIPSI</strong></p>
+            <p>Harap baca detail GEMINI PRO PLUS ya kak,</p>
+            <ol>
+                <li>Mohon backup data ke drive/penyimpanan pribadi lainnya untuk mencegah kehilangan data karena kehilangan data bukan tanggungjawab kami</li>
+                <li>Akun bersifat invitation/undangan, invitation kami kirim ke emailmu</li>
+                <li>Cek dulu apakah akun terhubung ke undangan family lain? karena kalo terhubung di undangan family lain tidak akan bisa</li>
+                <li>Masa garansi 1 bulan adalah 20 hari dan 3 bulan untuk durasi 18 bulan</li>
+            </ol>
+        `,
+        paketGroups: [
+            {
+                heading: "DURASI",
+                items: [
+                    { label: "1 BULAN", harga: "33.000" },
+                    { label: "18 BULAN", harga: "65.000" }
+                ]
+            }
+        ]
+    },
     "gemini-plus-head": { nama: "GEMINI PLUS (Head)", icon: "✦H", color: "#6d28d9", logoUrl: "https://mir-s3-cdn-cf.behance.net/project_modules/1400/7cf51e188450701.65b6d6991d38d.png", garansi: "Tidak ada garansi (Head)", poin: ["Varian Head tanpa garansi.", "Pastikan sudah paham ketentuan sebelum bayar."], paket: [{ label: "1 Bulan", harga: "" }] },
     "grok": { nama: "GROK", icon: "X", color: "#0f172a", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBe9RJ8n2m1yVH9d6F_6EDJbTteyJjsJvgpK6pVddfgzacWkdYPK7UEp4&s=10", garansi: "Bergaransi", poin: ["Akses Grok sesuai durasi.", "Konfirmasi ke admin untuk detail login."], paket: [{ label: "2 Minggu", harga: "" }, { label: "1 Bulan", harga: "" }] },
     "claude": { nama: "CLAUDE", icon: "CL", color: "#c2410c", logoUrl: "https://static.vecteezy.com/system/resources/previews/067/941/712/non_2x/claude-ai-logo-rounded-hd-free-png.png", garansi: "Bergaransi", poin: ["Akses Claude sesuai durasi.", "Konfirmasi ke admin untuk detail login."], paket: [{ label: "1 Minggu", harga: "" }, { label: "1 Bulan", harga: "" }] },
