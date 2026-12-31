@@ -258,6 +258,65 @@
             white-space: nowrap;
         }
 
+        .qty-box {
+            margin-top: 12px;
+            padding: 14px 16px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .qty-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .qty-sub {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            color: var(--text-dark);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .qty-input {
+            width: 56px;
+            height: 36px;
+            text-align: center;
+            border: 1.5px solid var(--primary-blue);
+            border-radius: 10px;
+            background: #ffffff;
+            color: var(--text-dark);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
         .btn-pembayaran {
             font-family: 'Space Grotesk', sans-serif;
             display: block;
@@ -602,7 +661,7 @@ const DETAIL_PRODUK = {
         `,
         paketGroups: [
             {
-                heading: "PILIHAN",
+                heading: "DURASI",
                 sections: [
                     {
                         title: "VIP",
@@ -639,7 +698,7 @@ const DETAIL_PRODUK = {
         `,
         paketGroups: [
             {
-                heading: "PILIHAN",
+                heading: "DURASI",
                 items: [
                     { label: "1 MINGGU", harga: "20.000" },
                     { label: "1 BULAN", harga: "44.000" }
@@ -662,7 +721,7 @@ const DETAIL_PRODUK = {
         `,
         paketGroups: [
             {
-                heading: "PILIHAN",
+                heading: "DURASI",
                 items: [
                     { label: "1 BULAN", harga: "15.000" }
                 ]
@@ -670,32 +729,92 @@ const DETAIL_PRODUK = {
         ]
     },
     "getcontact": {
-        nama: "GETCONTACT", icon: "GC", color: "#0369a1",
+        nama: "GETCONTACT",
+        icon: "GC",
+        color: "#0369a1",
         logoUrl: "https://as2.ftcdn.net/jpg/02/97/96/67/1000_F_297966718_eSaaSXpyXIgsSC8i6inQjRLyp98WQFAu.jpg",
         garansi: "Garansi sesuai durasi",
-        poin: ["Paket premium sesuai durasi yang dipilih.", "Ikuti panduan aktivasi dari admin."],
-        paket: [{ label: "1 Bulan", harga: "" }]
+        deskripsiHtml: `
+            <p><strong>DESKRIPSI</strong></p>
+            <ul>
+                <li>GUNAKAN PADA 1 DEVICE</li>
+                <li>AKUN BERSIFAT PRIVAT</li>
+            </ul>
+        `,
+        paketGroups: [
+            {
+                heading: "DURASI",
+                items: [
+                    { label: "1 BULAN", harga: "22.000" }
+                ]
+            }
+        ]
     },
     "spotify-premium": {
-        nama: "SPOTIFY PREMIUM", icon: "SP", color: "#16a34a",
+        nama: "SPOTIFY PREMIUM",
+        icon: "SP",
+        color: "#16a34a",
         logoUrl: "https://cdn.simpleicons.org/spotify/1DB954",
         garansi: "Garansi sesuai durasi",
-        poin: ["Dengarkan musik bebas iklan sesuai ketentuan plan.", "Jangan ubah region/alamat tanpa konfirmasi."],
-        paket: [{ label: "1 Bulan", harga: "" }]
+        deskripsiHtml: `
+            <p><strong>DESKRIPSI</strong></p>
+            <ul>
+                <li>Akun bersifat undangan family</li>
+            </ul>
+        `,
+        paketGroups: [
+            {
+                heading: "DURASI",
+                items: [
+                    { label: "1 BULAN", harga: "32.000" }
+                ]
+            }
+        ]
     },
     "youtube-premium": {
-        nama: "YOUTUBE PREMIUM", icon: "YT", color: "#dc2626",
+        nama: "YOUTUBE PREMIUM",
+        icon: "YT",
+        color: "#dc2626",
         logoUrl: "https://cdn.simpleicons.org/youtube/FF0000",
         garansi: "Garansi sesuai durasi",
-        poin: ["Bebas iklan & background play.", "Siapkan alamat email saat konfirmasi WA."],
-        paket: [{ label: "1 Bulan", harga: "" }]
+        deskripsiHtml: `
+            <p><strong>DESKRIPSI</strong></p>
+            <ul>
+                <li>Akun bersifat undangan family</li>
+                <li>kirimkan email yang mau diundang</li>
+                <li>sebelum order pastikan akun tidak memiliki undangan family lain karena akan gagal</li>
+            </ul>
+        `,
+        paketGroups: [
+            {
+                heading: "DURASI",
+                items: [
+                    { label: "1 BULAN", harga: "22.000" }
+                ]
+            }
+        ]
     },
     "akun-gmail": {
-        nama: "AKUN GMAIL", icon: "G", color: "#dc2626",
+        nama: "AKUN GMAIL",
+        icon: "G",
+        color: "#dc2626",
         logoUrl: "https://static.republika.co.id/uploads/images/inpicture_slide/logo-baru_201007084651-572.png",
         garansi: "Garansi 1X24 Jam",
-        poin: ["Akun siap pakai sesuai jumlah pesanan.", "Cek login segera setelah akun diterima."],
-        paket: [{ label: "1-5 Akun", harga: "" }, { label: ">5 Akun", harga: "" }]
+        deskripsiHtml: `
+            <p><strong>DESKRIPSI</strong></p>
+            <ul>
+                <li>Username random/tidak dapat costume</li>
+                <li>Pembelian lebih dari 1 harap chat admin</li>
+                <li>Akun fresh</li>
+            </ul>
+        `,
+        qtyConfig: {
+            heading: "HARGA",
+            unitPrice: 6000,
+            min: 1,
+            max: 5,
+            label: "QTY"
+        }
     },
     "google-drive": {
         nama: "GOOGLE DRIVE", icon: "GD", color: "#1d4ed8",
@@ -757,6 +876,10 @@ function escapeHtml(teks) {
         .replace(/"/g, "&quot;");
 }
 
+function formatRupiah(angka) {
+    return `Rp ${Number(angka).toLocaleString("id-ID")}`;
+}
+
 function renderDeskripsiProduk(item) {
     if (item.deskripsiHtml) {
         return item.deskripsiHtml;
@@ -773,7 +896,7 @@ function normalizePaketGroups(item) {
         return item.paketGroups;
     }
     return [{
-        heading: "PILIHAN",
+        heading: "DURASI",
         items: Array.isArray(item.paket) && item.paket.length > 0
             ? item.paket
             : [{ label: "Default", harga: "" }]
@@ -788,7 +911,7 @@ const data = DETAIL_PRODUK[id] || {
     logoUrl: "",
     garansi: "Garansi sesuai ketentuan",
     poin: ["Konfirmasi ketersediaan paket ke admin sebelum transfer."],
-    paketGroups: [{ heading: "PILIHAN", items: [{ label: "Default", harga: "" }] }]
+    paketGroups: [{ heading: "DURASI", items: [{ label: "Default", harga: "" }] }]
 };
 
 document.title = `Detail Produk - ${data.nama} | Gabut.id`;
@@ -801,53 +924,108 @@ logoBox.innerHTML = data.logoUrl
     ? `<img src="${data.logoUrl}" alt="Logo ${data.nama}" onerror="this.remove(); this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="background:${data.color}; display:none;">${data.icon}</div>`
     : `<div class="logo-fallback" style="background:${data.color};">${data.icon}</div>`;
 
-const paketGroups = normalizePaketGroups(data);
 const paketList = document.getElementById("paketList");
-let radioIndex = 0;
+const paketGroups = normalizePaketGroups(data);
 
-paketList.innerHTML = paketGroups.map((group) => {
-    const groupHeading = `<h2 class="paket-heading">${escapeHtml(group.heading || "PILIHAN")}</h2>`;
+if (data.qtyConfig) {
+    const cfg = data.qtyConfig;
+    const minQty = cfg.min || 1;
+    const maxQty = cfg.max || 5;
+    const unitPrice = Number(cfg.unitPrice) || 0;
 
-    if (Array.isArray(group.sections) && group.sections.length > 0) {
-        const sectionsHtml = group.sections.map((sec) => {
-            const rowsHtml = (sec.items || []).map((p) => {
-                const checked = radioIndex === 0 ? "checked" : "";
-                radioIndex += 1;
-                const fullLabel = sec.title ? `${sec.title} - ${p.label}` : p.label;
+    paketList.innerHTML = `
+        <section class="paket-section" aria-label="${escapeHtml(cfg.heading || "HARGA")}">
+            <h2 class="paket-heading">${escapeHtml(cfg.heading || "HARGA")}</h2>
+            <div class="paket-list">
+                <div class="paket-item" style="cursor: default;">
+                    <span class="paket-durasi">Harga Satuan</span>
+                    <span class="paket-harga">${formatRupiah(unitPrice)}</span>
+                </div>
+            </div>
+            <div class="qty-box">
+                <div class="qty-label">
+                    ${escapeHtml(cfg.label || "QTY")} (${minQty}–${maxQty})
+                    <span class="qty-sub" id="qtySubtotal">Total: ${formatRupiah(unitPrice * minQty)}</span>
+                </div>
+                <div class="qty-controls">
+                    <button type="button" id="qtyMinus" class="qty-btn" aria-label="Kurangi jumlah">−</button>
+                    <input type="number" id="qtyInput" class="qty-input" value="${minQty}" min="${minQty}" max="${maxQty}" inputmode="numeric">
+                    <button type="button" id="qtyPlus" class="qty-btn" aria-label="Tambah jumlah">+</button>
+                </div>
+            </div>
+        </section>
+    `;
+
+    const qtyInput = document.getElementById("qtyInput");
+    const qtyMinus = document.getElementById("qtyMinus");
+    const qtyPlus = document.getElementById("qtyPlus");
+    const qtySubtotal = document.getElementById("qtySubtotal");
+
+    function syncQty() {
+        let val = parseInt(qtyInput.value, 10);
+        if (Number.isNaN(val) || val < minQty) val = minQty;
+        if (val > maxQty) val = maxQty;
+        qtyInput.value = val;
+        qtySubtotal.textContent = `Total: ${formatRupiah(unitPrice * val)}`;
+    }
+
+    qtyMinus.addEventListener("click", () => {
+        qtyInput.value = (parseInt(qtyInput.value, 10) || minQty) - 1;
+        syncQty();
+    });
+    qtyPlus.addEventListener("click", () => {
+        qtyInput.value = (parseInt(qtyInput.value, 10) || minQty) + 1;
+        syncQty();
+    });
+    qtyInput.addEventListener("input", syncQty);
+    qtyInput.addEventListener("blur", syncQty);
+} else {
+    let radioIndex = 0;
+
+    paketList.innerHTML = paketGroups.map((group) => {
+        const groupHeading = `<h2 class="paket-heading">${escapeHtml(group.heading || "DURASI")}</h2>`;
+
+        if (Array.isArray(group.sections) && group.sections.length > 0) {
+            const sectionsHtml = group.sections.map((sec) => {
+                const rowsHtml = (sec.items || []).map((p) => {
+                    const checked = radioIndex === 0 ? "checked" : "";
+                    radioIndex += 1;
+                    const fullLabel = sec.title ? `${sec.title} - ${p.label}` : p.label;
+                    return `
+                        <label class="paket-item">
+                            <input type="radio" name="paketProduk" value="${escapeHtml(fullLabel)}" data-harga="${escapeHtml(p.harga || "")}" ${checked}>
+                            <span class="paket-durasi">${escapeHtml(p.label)}</span>
+                            <span class="paket-harga">${p.harga ? `Rp ${escapeHtml(p.harga)}` : "Cek Admin"}</span>
+                        </label>
+                    `;
+                }).join("");
+
                 return `
-                    <label class="paket-item">
-                        <input type="radio" name="paketProduk" value="${escapeHtml(fullLabel)}" data-harga="${escapeHtml(p.harga || "")}" ${checked}>
-                        <span class="paket-durasi">${escapeHtml(p.label)}</span>
-                        <span class="paket-harga">${p.harga ? `Rp ${escapeHtml(p.harga)}` : "Cek Admin"}</span>
-                    </label>
+                    <div class="paket-subblock">
+                        <div class="paket-subjudul">${escapeHtml(sec.title)}</div>
+                        <div class="paket-list">${rowsHtml}</div>
+                    </div>
                 `;
             }).join("");
 
+            return `<section class="paket-section" aria-label="${escapeHtml(group.heading || "DURASI")}">${groupHeading}${sectionsHtml}</section>`;
+        }
+
+        const rowsHtml = (group.items || []).map((p) => {
+            const checked = radioIndex === 0 ? "checked" : "";
+            radioIndex += 1;
             return `
-                <div class="paket-subblock">
-                    <div class="paket-subjudul">${escapeHtml(sec.title)}</div>
-                    <div class="paket-list">${rowsHtml}</div>
-                </div>
+                <label class="paket-item">
+                    <input type="radio" name="paketProduk" value="${escapeHtml(p.label)}" data-harga="${escapeHtml(p.harga || "")}" ${checked}>
+                    <span class="paket-durasi">${escapeHtml(p.label)}</span>
+                    <span class="paket-harga">${p.harga ? `Rp ${escapeHtml(p.harga)}` : "Cek Admin"}</span>
+                </label>
             `;
         }).join("");
 
-        return `<section class="paket-section" aria-label="${escapeHtml(group.heading || "PILIHAN")}">${groupHeading}${sectionsHtml}</section>`;
-    }
-
-    const rowsHtml = (group.items || []).map((p) => {
-        const checked = radioIndex === 0 ? "checked" : "";
-        radioIndex += 1;
-        return `
-            <label class="paket-item">
-                <input type="radio" name="paketProduk" value="${escapeHtml(p.label)}" data-harga="${escapeHtml(p.harga || "")}" ${checked}>
-                <span class="paket-durasi">${escapeHtml(p.label)}</span>
-                <span class="paket-harga">${p.harga ? `Rp ${escapeHtml(p.harga)}` : "Cek Admin"}</span>
-            </label>
-        `;
+        return `<section class="paket-section" aria-label="${escapeHtml(group.heading || "DURASI")}">${groupHeading}<div class="paket-list">${rowsHtml}</div></section>`;
     }).join("");
-
-    return `<section class="paket-section" aria-label="${escapeHtml(group.heading || "PILIHAN")}">${groupHeading}<div class="paket-list">${rowsHtml}</div></section>`;
-}).join("");
+}
 
 const orderModal = document.getElementById("orderModal");
 const closeModal = document.getElementById("closeModal");
@@ -857,6 +1035,21 @@ const qrisImg = document.getElementById("qrisImg");
 qrisImg.src = QRIS_URL;
 
 function getSelectedOrder() {
+    if (data.qtyConfig) {
+        const cfg = data.qtyConfig;
+        const minQty = cfg.min || 1;
+        const maxQty = cfg.max || 5;
+        const qtyInput = document.getElementById("qtyInput");
+        let qty = parseInt(qtyInput?.value, 10);
+        if (Number.isNaN(qty) || qty < minQty) qty = minQty;
+        if (qty > maxQty) qty = maxQty;
+        const total = (Number(cfg.unitPrice) || 0) * qty;
+        return {
+            paket: `QTY ${qty}`,
+            harga: formatRupiah(total)
+        };
+    }
+
     const dipilih = document.querySelector('input[name="paketProduk"]:checked');
     const fallbackLabel = paketGroups[0]?.sections?.[0]?.items?.[0]?.label
         || paketGroups[0]?.items?.[0]?.label
