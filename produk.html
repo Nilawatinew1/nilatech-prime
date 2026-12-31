@@ -184,6 +184,24 @@
             font-weight: 700;
             margin: 0 0 12px 0;
             color: var(--text-dark);
+            letter-spacing: 0.3px;
+        }
+
+        .paket-subblock {
+            margin-bottom: 14px;
+        }
+
+        .paket-subblock:last-child {
+            margin-bottom: 0;
+        }
+
+        .paket-subjudul {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 0 0 8px 2px;
+            letter-spacing: 0.3px;
         }
 
         .paket-list {
@@ -506,10 +524,7 @@
 
         <div class="detail-content" id="deskripsiProduk"></div>
 
-        <section class="paket-section" aria-label="Pilihan Paket">
-            <h2 class="paket-heading">Pilih Paket &amp; Durasi</h2>
-            <div class="paket-list" id="paketList"></div>
-        </section>
+        <div id="paketList"></div>
 
         <button type="button" id="btnPembayaran" class="btn-pembayaran">
             Konfirmasi Pembayaran
@@ -585,28 +600,74 @@ const DETAIL_PRODUK = {
                 <li>Hanya dapat mengakses 1 platform tontonan yang sudah dipilih</li>
             </ul>
         `,
-        paket: [
-            { label: "VIP - 1 HARI", harga: "22.000" },
-            { label: "VIP - 1 MINGGU", harga: "32.000" },
-            { label: "VIP - 1 BULAN", harga: "49.000" },
-            { label: "REGULER - 1 BULAN DRAMAWAVE", harga: "33.000" },
-            { label: "REGULER - 1 BULAN DRAMABOX", harga: "33.000" },
-            { label: "REGULER - 1 BULAN REELSHORT", harga: "33.000" }
+        paketGroups: [
+            {
+                heading: "PILIHAN",
+                sections: [
+                    {
+                        title: "VIP",
+                        items: [
+                            { label: "1 HARI", harga: "22.000" },
+                            { label: "1 MINGGU", harga: "32.000" },
+                            { label: "1 BULAN", harga: "49.000" }
+                        ]
+                    },
+                    {
+                        title: "REGULER",
+                        items: [
+                            { label: "1 BULAN DRAMAWAVE", harga: "33.000" },
+                            { label: "1 BULAN DRAMABOX", harga: "33.000" },
+                            { label: "1 BULAN REELSHORT", harga: "33.000" }
+                        ]
+                    }
+                ]
+            }
         ]
     },
     "capcut": {
-        nama: "CAPCUT", icon: "CC", color: "#0f172a",
+        nama: "CAPCUT",
+        icon: "CC",
+        color: "#0f172a",
         logoUrl: "https://itbox.id/wp-content/uploads/2023/11/capcut.jpeg",
         garansi: "Garansi sesuai durasi",
-        poin: ["Fitur Pro untuk edit video.", "Perhatikan batas login device sesuai jenis akun."],
-        paket: [{ label: "1 Minggu", harga: "" }, { label: "1 Bulan", harga: "" }]
+        deskripsiHtml: `
+            <p><strong>DESKRIPSI</strong></p>
+            <ul>
+                <li>Untuk 1 device</li>
+                <li>Akun bersifat sharing/digunakan bersama buyer lain</li>
+            </ul>
+        `,
+        paketGroups: [
+            {
+                heading: "PILIHAN",
+                items: [
+                    { label: "1 MINGGU", harga: "20.000" },
+                    { label: "1 BULAN", harga: "44.000" }
+                ]
+            }
+        ]
     },
     "canva": {
-        nama: "CANVA", icon: "C", color: "#0284c7",
+        nama: "CANVA",
+        icon: "C",
+        color: "#0284c7",
         logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs7QtmOzR50TAEVFyhDDAbAz8zoMr8xPnGXayDx63OejnhDFgNktwMVSP3&s=10",
         garansi: "Garansi sesuai durasi",
-        poin: ["Akses desain Pro untuk kebutuhan konten.", "Siapkan email aktif saat konfirmasi ke admin."],
-        paket: [{ label: "1 Bulan", harga: "" }]
+        deskripsiHtml: `
+            <p><strong>DESKRIPSI</strong></p>
+            <ul>
+                <li>Untuk 1 device</li>
+                <li>Akun bersifat sharing/digunakan bersama buyer lain</li>
+            </ul>
+        `,
+        paketGroups: [
+            {
+                heading: "PILIHAN",
+                items: [
+                    { label: "1 BULAN", harga: "15.000" }
+                ]
+            }
+        ]
     },
     "getcontact": {
         nama: "GETCONTACT", icon: "GC", color: "#0369a1",
@@ -707,6 +768,18 @@ function renderDeskripsiProduk(item) {
     `;
 }
 
+function normalizePaketGroups(item) {
+    if (Array.isArray(item.paketGroups) && item.paketGroups.length > 0) {
+        return item.paketGroups;
+    }
+    return [{
+        heading: "PILIHAN",
+        items: Array.isArray(item.paket) && item.paket.length > 0
+            ? item.paket
+            : [{ label: "Default", harga: "" }]
+    }];
+}
+
 const id = new URLSearchParams(location.search).get("id") || "";
 const data = DETAIL_PRODUK[id] || {
     nama: "Produk Digital",
@@ -715,7 +788,7 @@ const data = DETAIL_PRODUK[id] || {
     logoUrl: "",
     garansi: "Garansi sesuai ketentuan",
     poin: ["Konfirmasi ketersediaan paket ke admin sebelum transfer."],
-    paket: [{ label: "Default", harga: "" }]
+    paketGroups: [{ heading: "PILIHAN", items: [{ label: "Default", harga: "" }] }]
 };
 
 document.title = `Detail Produk - ${data.nama} | Gabut.id`;
@@ -728,14 +801,53 @@ logoBox.innerHTML = data.logoUrl
     ? `<img src="${data.logoUrl}" alt="Logo ${data.nama}" onerror="this.remove(); this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="background:${data.color}; display:none;">${data.icon}</div>`
     : `<div class="logo-fallback" style="background:${data.color};">${data.icon}</div>`;
 
+const paketGroups = normalizePaketGroups(data);
 const paketList = document.getElementById("paketList");
-paketList.innerHTML = data.paket.map((p, idx) => `
-    <label class="paket-item">
-        <input type="radio" name="paketProduk" value="${p.label}" data-harga="${p.harga}" ${idx === 0 ? "checked" : ""}>
-        <span class="paket-durasi">${p.label}</span>
-        <span class="paket-harga">${p.harga ? `Rp ${p.harga}` : "Cek Admin"}</span>
-    </label>
-`).join("");
+let radioIndex = 0;
+
+paketList.innerHTML = paketGroups.map((group) => {
+    const groupHeading = `<h2 class="paket-heading">${escapeHtml(group.heading || "PILIHAN")}</h2>`;
+
+    if (Array.isArray(group.sections) && group.sections.length > 0) {
+        const sectionsHtml = group.sections.map((sec) => {
+            const rowsHtml = (sec.items || []).map((p) => {
+                const checked = radioIndex === 0 ? "checked" : "";
+                radioIndex += 1;
+                const fullLabel = sec.title ? `${sec.title} - ${p.label}` : p.label;
+                return `
+                    <label class="paket-item">
+                        <input type="radio" name="paketProduk" value="${escapeHtml(fullLabel)}" data-harga="${escapeHtml(p.harga || "")}" ${checked}>
+                        <span class="paket-durasi">${escapeHtml(p.label)}</span>
+                        <span class="paket-harga">${p.harga ? `Rp ${escapeHtml(p.harga)}` : "Cek Admin"}</span>
+                    </label>
+                `;
+            }).join("");
+
+            return `
+                <div class="paket-subblock">
+                    <div class="paket-subjudul">${escapeHtml(sec.title)}</div>
+                    <div class="paket-list">${rowsHtml}</div>
+                </div>
+            `;
+        }).join("");
+
+        return `<section class="paket-section" aria-label="${escapeHtml(group.heading || "PILIHAN")}">${groupHeading}${sectionsHtml}</section>`;
+    }
+
+    const rowsHtml = (group.items || []).map((p) => {
+        const checked = radioIndex === 0 ? "checked" : "";
+        radioIndex += 1;
+        return `
+            <label class="paket-item">
+                <input type="radio" name="paketProduk" value="${escapeHtml(p.label)}" data-harga="${escapeHtml(p.harga || "")}" ${checked}>
+                <span class="paket-durasi">${escapeHtml(p.label)}</span>
+                <span class="paket-harga">${p.harga ? `Rp ${escapeHtml(p.harga)}` : "Cek Admin"}</span>
+            </label>
+        `;
+    }).join("");
+
+    return `<section class="paket-section" aria-label="${escapeHtml(group.heading || "PILIHAN")}">${groupHeading}<div class="paket-list">${rowsHtml}</div></section>`;
+}).join("");
 
 const orderModal = document.getElementById("orderModal");
 const closeModal = document.getElementById("closeModal");
@@ -746,8 +858,11 @@ qrisImg.src = QRIS_URL;
 
 function getSelectedOrder() {
     const dipilih = document.querySelector('input[name="paketProduk"]:checked');
+    const fallbackLabel = paketGroups[0]?.sections?.[0]?.items?.[0]?.label
+        || paketGroups[0]?.items?.[0]?.label
+        || "Default";
     return {
-        paket: dipilih ? dipilih.value : data.paket[0].label,
+        paket: dipilih ? dipilih.value : fallbackLabel,
         harga: dipilih && dipilih.dataset.harga ? `Rp ${dipilih.dataset.harga}` : "Cek Admin"
     };
 }
