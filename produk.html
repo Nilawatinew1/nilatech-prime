@@ -1048,8 +1048,49 @@ const DETAIL_PRODUK = {
             }
         ]
     },
-    "gemini-plus-head": { nama: "GEMINI PLUS (Head)", icon: "✦H", color: "#6d28d9", logoUrl: "https://mir-s3-cdn-cf.behance.net/project_modules/1400/7cf51e188450701.65b6d6991d38d.png", garansi: "Tidak ada garansi (Head)", poin: ["Varian Head tanpa garansi.", "Pastikan sudah paham ketentuan sebelum bayar."], paket: [{ label: "1 Bulan", harga: "" }] },
-    "grok": { nama: "GROK", icon: "X", color: "#0f172a", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBe9RJ8n2m1yVH9d6F_6EDJbTteyJjsJvgpK6pVddfgzacWkdYPK7UEp4&s=10", garansi: "Bergaransi", poin: ["Akses Grok sesuai durasi.", "Konfirmasi ke admin untuk detail login."], paket: [{ label: "2 Minggu", harga: "" }, { label: "1 Bulan", harga: "" }] },
+    "gemini-plus-head": {
+        nama: "GEMINI PLUS (HEAD)",
+        icon: "✦H",
+        color: "#6d28d9",
+        logoUrl: "https://mir-s3-cdn-cf.behance.net/project_modules/1400/7cf51e188450701.65b6d6991d38d.png",
+        garansi: "Tidak memiliki garansi (akun head)",
+        deskripsiHtml: `
+            <p><strong>DESKRIPSI</strong></p>
+            <ol>
+                <li>Tidak memiliki garansi karena ini akun head bukan member</li>
+            </ol>
+        `,
+        paketGroups: [
+            {
+                heading: "DURASI",
+                items: [
+                    { label: "1 BULAN", harga: "78.000" }
+                ]
+            }
+        ]
+    },
+    "grok": {
+        nama: "GROK",
+        icon: "X",
+        color: "#0f172a",
+        logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBe9RJ8n2m1yVH9d6F_6EDJbTteyJjsJvgpK6pVddfgzacWkdYPK7UEp4&s=10",
+        garansi: "Garansi 10 hari",
+        deskripsiHtml: `
+            <p><strong>DESKRIPSI</strong></p>
+            <ol>
+                <li>Akun bersifat privat/hanya digunakan oleh buyer sendiri</li>
+                <li>Garansi 10 hari</li>
+            </ol>
+        `,
+        paketGroups: [
+            {
+                heading: "DURASI",
+                items: [
+                    { label: "2 MINGGU", harga: "77.000" }
+                ]
+            }
+        ]
+    },
     "claude": { nama: "CLAUDE", icon: "CL", color: "#c2410c", logoUrl: "https://static.vecteezy.com/system/resources/previews/067/941/712/non_2x/claude-ai-logo-rounded-hd-free-png.png", garansi: "Bergaransi", poin: ["Akses Claude sesuai durasi.", "Konfirmasi ke admin untuk detail login."], paket: [{ label: "1 Minggu", harga: "" }, { label: "1 Bulan", harga: "" }] },
     "belajar-menulis-untuk-pemula-tempo-institute": { nama: "Belajar Menulis untuk Pemula (Tempo Institute)", icon: "01", color: "#a16207", logoUrl: "https://assets.tempoinstitute.com/resources/upload/featured_image_organization/Logo_Merah.png", garansi: "Ada alur pembelajaran terstruktur", poin: ["Materi video kelas online terstruktur.", "Akses diberikan setelah konfirmasi pembayaran."], paket: [{ label: "Akses Video Kelas", harga: "" }] },
     "belajar-excel-dari-dasar-sam": { nama: "Belajar Excel dari Dasar (Sam)", icon: "02", color: "#15803d", logoUrl: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiX6uBWEsZYaLMuSc-9SiAEfCLtNtmNraprTGrc_cKtaoK6IVAvRD1ws0fEaSPWuyy82a6s91BQu7Q2sCPqzRiB25cppx6fWwBOmBIpftiEUVW4BcEHqtt2lAsPpkc7K8qQuNXc7iUMHS9c/s640/cara+belajar+microsoft+excel.jpg", garansi: "Ada alur pembelajaran terstruktur", poin: ["Materi dasar Excel tersusun rapi.", "Akses diberikan setelah konfirmasi pembayaran."], paket: [{ label: "Akses Video Kelas", harga: "" }] },
