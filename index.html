@@ -115,32 +115,94 @@
             font-family: 'Space Grotesk', sans-serif;
         }
 
-        .nav-categories {
-            background: var(--surface-white);
-            margin-top: 20px;
-            padding: 12px 20px;
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 8px;
+        .category-menu-wrap {
+            max-width: 1180px;
+            margin: 20px auto 0;
+            padding: 0 20px;
             position: sticky;
-            top: 61px;
+            top: 72px;
             z-index: 900;
+        }
+
+        .category-bar-card {
+            background: var(--surface-white);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+            overflow: hidden;
+        }
+
+        .btn-category-toggle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--surface-white);
+            border: none;
+            color: var(--text-dark);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .category-toggle-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .burger-lines {
+            display: inline-flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 18px;
+        }
+
+        .burger-lines span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            border-radius: 2px;
+            background: var(--primary-blue);
+        }
+
+        .category-active-label {
+            font-size: 12.5px;
+            color: var(--primary-blue);
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .nav-categories {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            padding: 10px 12px 12px;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-light);
+        }
+
+        .nav-categories.is-open {
+            display: flex;
         }
 
         .nav-categories button {
             font-family: 'Space Grotesk', sans-serif;
-            background: transparent;
+            background: var(--surface-white);
             border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            min-height: 38px;
-            padding: 7px 15px;
-            border-radius: 50px;
-            font-size: 12.5px;
+            color: var(--text-dark);
+            min-height: 40px;
+            padding: 8px 14px;
+            border-radius: 11px;
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
+            text-align: left;
             transition: 0.15s;
         }
 
@@ -150,7 +212,7 @@
             border-color: var(--primary-blue);
         }
 
-        .container { margin-top: 26px; }
+        .container { margin-top: 22px; }
         .section-title { font-family: 'Fraunces', Georgia, serif; font-size: 1.38rem; font-weight: 700; margin-bottom: 16px; }
         .katalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; align-items: stretch; }
 
@@ -250,17 +312,11 @@
             .why-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
             .why-list li { font-size: 12px; justify-content: flex-start; }
             .jam-operasional { font-size: 12px; }
-            .nav-categories {
-                top: 104px;
+            .category-menu-wrap {
+                top: 112px;
                 margin-top: 14px;
-                padding: 10px 12px;
-                justify-content: flex-start;
-                flex-wrap: nowrap;
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
+                padding: 0 12px;
             }
-            .nav-categories::-webkit-scrollbar { display: none; }
-            .nav-categories button { white-space: nowrap; flex-shrink: 0; }
             .section-title { font-size: 1.2rem; margin-bottom: 12px; }
             .katalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
             .card { padding: 14px 10px; min-height: 196px; border-radius: 14px; }
@@ -302,15 +358,31 @@
     </div>
 </section>
 
-<div class="nav-categories">
-    <button class="active" type="button" onclick="filterKategori('all', this)">Semua</button>
-    <button type="button" onclick="filterKategori('hiburan', this)">Hiburan</button>
-    <button type="button" onclick="filterKategori('storage', this)">Cloud Storage</button>
-    <button type="button" onclick="filterKategori('computer', this)">Computer Tools</button>
-    <button type="button" onclick="filterKategori('ai', this)">Artificial Intelligence</button>
-    <button type="button" onclick="filterKategori('kelas', this)">Video Kelas Online</button>
-    <button type="button" onclick="filterKategori('film', this)">Streaming Film</button>
-    <button type="button" onclick="filterKategori('cell', this)">Gabut.id Cell</button>
+<div class="category-menu-wrap" id="categoryMenuWrap">
+    <div class="category-bar-card">
+        <button type="button" class="btn-category-toggle" id="btnCategoryToggle" aria-expanded="false" aria-controls="navCategories" onclick="toggleKategoriMenu()">
+            <span class="category-toggle-left">
+                <span class="burger-lines" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+                <span>Kategori</span>
+            </span>
+            <span class="category-active-label" id="categoryActiveLabel">Semua</span>
+        </button>
+
+        <div class="nav-categories" id="navCategories">
+            <button class="active" type="button" onclick="filterKategori('all', this)">Semua</button>
+            <button type="button" onclick="filterKategori('hiburan', this)">Hiburan</button>
+            <button type="button" onclick="filterKategori('storage', this)">Cloud Storage</button>
+            <button type="button" onclick="filterKategori('computer', this)">Computer Tools</button>
+            <button type="button" onclick="filterKategori('ai', this)">Artificial Intelligence</button>
+            <button type="button" onclick="filterKategori('kelas', this)">Video Kelas Online</button>
+            <button type="button" onclick="filterKategori('film', this)">Streaming Film</button>
+            <button type="button" onclick="filterKategori('cell', this)">Gabut.id Cell</button>
+        </div>
+    </div>
 </div>
 
 <div class="container">
@@ -398,6 +470,20 @@ function renderProduk() {
     });
 }
 
+function setKategoriMenuOpen(open) {
+    const nav = document.getElementById("navCategories");
+    const btn = document.getElementById("btnCategoryToggle");
+    if (!nav || !btn) return;
+    nav.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+}
+
+function toggleKategoriMenu() {
+    const nav = document.getElementById("navCategories");
+    if (!nav) return;
+    setKategoriMenuOpen(!nav.classList.contains("is-open"));
+}
+
 function cariProduk() {
     const input = document.getElementById("searchInput").value.toLowerCase();
     for (const kartu of document.getElementsByClassName("card")) {
@@ -409,10 +495,13 @@ function cariProduk() {
 function filterKategori(kategori, tombol) {
     document.querySelectorAll(".nav-categories button").forEach(btn => btn.classList.remove("active"));
     tombol?.classList.add("active");
+    const label = document.getElementById("categoryActiveLabel");
+    if (label && tombol) label.textContent = tombol.textContent.trim();
     for (const kartu of document.getElementsByClassName("card")) {
         const kat = kartu.getAttribute("data-category");
         kartu.style.display = (kategori === "all" || kat === kategori) ? "" : "none";
     }
+    setKategoriMenuOpen(false);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -425,7 +514,14 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("searchInput").addEventListener("keyup", (e) => {
         if (e.key === "Enter") cariProduk();
     });
+    document.addEventListener("click", (e) => {
+        const wrap = document.getElementById("categoryMenuWrap");
+        if (wrap && !wrap.contains(e.target)) {
+            setKategoriMenuOpen(false);
+        }
+    });
 });
 </script>
 </body>
 </html>
+```[cite: 3]
