@@ -318,23 +318,46 @@
             font-weight: 700;
         }
 
+        .action-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-cek-stok,
         .btn-pembayaran {
             font-family: 'Space Grotesk', sans-serif;
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             width: 100%;
-            background: var(--wa-green);
-            color: #ffffff;
-            border: none;
             text-decoration: none;
             text-align: center;
-            padding: 15px 18px;
+            padding: 15px 14px;
             border-radius: 12px;
-            font-size: 15.5px;
+            font-size: 15px;
             font-weight: 700;
             letter-spacing: 0.3px;
             cursor: pointer;
-            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
             transition: 0.2s;
+        }
+
+        .btn-cek-stok {
+            background: #eff6ff;
+            color: var(--primary-blue);
+            border: 1.5px solid var(--primary-blue);
+        }
+
+        .btn-cek-stok:hover {
+            background: #dbeafe;
+            transform: translateY(-1px);
+        }
+
+        .btn-pembayaran {
+            background: var(--wa-green);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
         }
 
         .btn-pembayaran:hover {
@@ -548,16 +571,24 @@
                 font-size: 13.2px;
             }
 
-            .btn-pembayaran {
+            .action-bar {
                 position: fixed;
                 left: 12px;
                 right: 12px;
                 bottom: 14px;
-                width: auto;
                 z-index: 999;
-                padding: 15px 16px;
-                font-size: 15px;
-                border-radius: 14px;
+                background: rgba(248, 250, 252, 0.92);
+                backdrop-filter: blur(8px);
+                padding: 6px;
+                border-radius: 16px;
+                box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+            }
+
+            .btn-cek-stok,
+            .btn-pembayaran {
+                padding: 14px 10px;
+                font-size: 14px;
+                border-radius: 12px;
             }
         }
     </style>
@@ -586,9 +617,14 @@
 
         <div id="paketList"></div>
 
-        <button type="button" id="btnPembayaran" class="btn-pembayaran">
-            Lanjutkan Pembayaran
-        </button>
+        <div class="action-bar">
+            <a id="btnCekStok" href="#" class="btn-cek-stok" target="_blank" rel="noopener noreferrer">
+                CEK STOK
+            </a>
+            <button type="button" id="btnPembayaran" class="btn-pembayaran">
+                BAYAR
+            </button>
+        </div>
     </main>
 </div>
 
@@ -647,7 +683,7 @@ const DETAIL_PRODUK = {
         deskripsiHtml: `
             <p><strong>DESKRIPSI</strong></p>
             <ul>
-                <li>Berlaku untuk 1 device
+                <li>Berlaku untuk 1 device</li>
             </ul>
             <p><strong>REGULER</strong></p>
             <ul>
@@ -679,7 +715,6 @@ const DETAIL_PRODUK = {
                         items: [
                             { label: "1 BULAN DRAMAWAVE", harga: "30.000" },
                             { label: "1 BULAN DRAMABOX", harga: "30.000" },
-                            { label: "1 BULAN REELSHORT", harga: "30.000" },
                             { label: "1 BULAN REELSHORT", harga: "30.000" }
                         ]
                     }
@@ -720,7 +755,7 @@ const DETAIL_PRODUK = {
             <p><strong>DESKRIPSI</strong></p>
             <ul>
                 <li>Berlaku untuk 1 device</li>
-                <li>Akun bersifat member (digunakan bersama pelanggan lain</li>
+                <li>Akun bersifat member (digunakan bersama pelanggan lain)</li>
             </ul>
         `,
         paketGroups: [
@@ -831,7 +866,7 @@ const DETAIL_PRODUK = {
         deskripsiHtml: `
             <p><strong>DESKRIPSI</strong></p>
             <ol>
-                <li>Akun bersifat privat (diakses menggunakan email pribadi</li>
+                <li>Akun bersifat privat (diakses menggunakan email pribadi)</li>
                 <li>Beroperasi seperti drive pada umumnya</li>
                 <li>Drive ini bersifat membantu mengurangi penyimpanan hp/drive utama yang overcapacity, sehingga utamakan drive 15 GB/penyimpanan internal lain/lakukan back up untuk filenya penting. Meski jarang terjadi, kehilangan data bukan tanggung jawab kami</li>
                 <li>Sekali pembayaran aktif selamanya</li>
@@ -1374,6 +1409,46 @@ logoBox.innerHTML = data.logoUrl
 const paketList = document.getElementById("paketList");
 const paketGroups = normalizePaketGroups(data);
 
+const orderModal = document.getElementById("orderModal");
+const closeModal = document.getElementById("closeModal");
+const btnCekStok = document.getElementById("btnCekStok");
+const btnPembayaran = document.getElementById("btnPembayaran");
+const btnDownloadQris = document.getElementById("btnDownloadQris");
+const qrisImg = document.getElementById("qrisImg");
+qrisImg.src = QRIS_URL;
+
+function getSelectedOrder() {
+    if (data.qtyConfig) {
+        const cfg = data.qtyConfig;
+        const minQty = cfg.min || 1;
+        const maxQty = cfg.max || 5;
+        const qtyInput = document.getElementById("qtyInput");
+        let qty = parseInt(qtyInput?.value, 10);
+        if (Number.isNaN(qty) || qty < minQty) qty = minQty;
+        if (qty > maxQty) qty = maxQty;
+        const total = (Number(cfg.unitPrice) || 0) * qty;
+        return {
+            paket: `QTY ${qty}`,
+            harga: formatRupiah(total)
+        };
+    }
+
+    const dipilih = document.querySelector('input[name="paketProduk"]:checked');
+    const fallbackLabel = paketGroups[0]?.sections?.[0]?.items?.[0]?.label
+        || paketGroups[0]?.items?.[0]?.label
+        || "Default";
+    return {
+        paket: dipilih ? dipilih.value : fallbackLabel,
+        harga: dipilih && dipilih.dataset.harga ? `Rp ${dipilih.dataset.harga}` : "Cek Admin"
+    };
+}
+
+function updateCekStokLink() {
+    const { paket, harga } = getSelectedOrder();
+    const pesanStok = `Halo Gabut.id, mau cek stok *${data.nama}* paket *${paket}* (${harga}) apakah ready?`;
+    btnCekStok.href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesanStok)}`;
+}
+
 if (data.qtyConfig) {
     const cfg = data.qtyConfig;
     const minQty = cfg.min || 1;
@@ -1414,6 +1489,7 @@ if (data.qtyConfig) {
         if (val > maxQty) val = maxQty;
         qtyInput.value = val;
         qtySubtotal.textContent = `Total: ${formatRupiah(unitPrice * val)}`;
+        updateCekStokLink();
     }
 
     qtyMinus.addEventListener("click", () => {
@@ -1472,40 +1548,13 @@ if (data.qtyConfig) {
 
         return `<section class="paket-section" aria-label="${escapeHtml(group.heading || "DURASI")}">${groupHeading}<div class="paket-list">${rowsHtml}</div></section>`;
     }).join("");
+
+    document.querySelectorAll('input[name="paketProduk"]').forEach((radio) => {
+        radio.addEventListener("change", updateCekStokLink);
+    });
 }
 
-const orderModal = document.getElementById("orderModal");
-const closeModal = document.getElementById("closeModal");
-const btnPembayaran = document.getElementById("btnPembayaran");
-const btnDownloadQris = document.getElementById("btnDownloadQris");
-const qrisImg = document.getElementById("qrisImg");
-qrisImg.src = QRIS_URL;
-
-function getSelectedOrder() {
-    if (data.qtyConfig) {
-        const cfg = data.qtyConfig;
-        const minQty = cfg.min || 1;
-        const maxQty = cfg.max || 5;
-        const qtyInput = document.getElementById("qtyInput");
-        let qty = parseInt(qtyInput?.value, 10);
-        if (Number.isNaN(qty) || qty < minQty) qty = minQty;
-        if (qty > maxQty) qty = maxQty;
-        const total = (Number(cfg.unitPrice) || 0) * qty;
-        return {
-            paket: `QTY ${qty}`,
-            harga: formatRupiah(total)
-        };
-    }
-
-    const dipilih = document.querySelector('input[name="paketProduk"]:checked');
-    const fallbackLabel = paketGroups[0]?.sections?.[0]?.items?.[0]?.label
-        || paketGroups[0]?.items?.[0]?.label
-        || "Default";
-    return {
-        paket: dipilih ? dipilih.value : fallbackLabel,
-        harga: dipilih && dipilih.dataset.harga ? `Rp ${dipilih.dataset.harga}` : "Cek Admin"
-    };
-}
+updateCekStokLink();
 
 function openOrderModal() {
     const { paket, harga } = getSelectedOrder();
