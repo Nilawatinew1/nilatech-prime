@@ -646,18 +646,20 @@ const DETAIL_PRODUK = {
         garansi: "Garansi sesuai Durasi",
         deskripsiHtml: `
             <p><strong>DESKRIPSI</strong></p>
-            <p><strong>VIP</strong></p>
             <ul>
-                <li>Akun bersifat privat (diakses pembeli saja)</li>
-                <li>Menggunakan akun pribadi</li>
-                <li>1 akun memuat 32 platform tontonan di dalamnya, yaitu Chill, DramaRush, FunDrama, LiteTV, MinuteDrama, PopKon, Sereal+, Velolo, DramaBox, FlexTV, GoodShort, Melolo, MoboDrama, RapidTV, Shorten, VibeShort, DramaDash, FlickReels, HiShort, MeloShort, NetShort, ReelShort, ShortMax, DramaMax, FlickShort, iDrama, MicroDrama, PineDrama, RigiTV dan StarDust</li>
+                <li>Berlaku untuk 1 device
             </ul>
-            <br>
-            <p><strong>Reguler</strong></p>
+            <p><strong>REGULER</strong></p>
             <ul>
                 <li>Akun bersifat sharing (digunakan bersama pengguna lain)</li>
                 <li>Memungkinkan batasan menonton/limitscreen, biasanya karena slot penonton sedang penuh. Solusinya tunggu beberapa saat</li>
                 <li>Hanya dapat mengakses 1 platform tontonan yang sudah dipilih</li>
+            </ul>
+            <p><strong>VIP</strong></p>
+            <ul>
+                <li>Akun bersifat privat (diakses pembeli saja)</li>
+                <li>Menggunakan akun pribadi sehingga tidak ada batas tontonan</li>
+                <li>1 akun memuat 32 platform tontonan di dalamnya, yaitu Chill, DramaRush, FunDrama, LiteTV, MinuteDrama, PopKon, Sereal+, Velolo, DramaBox, FlexTV, GoodShort, Melolo, MoboDrama, RapidTV, Shorten, VibeShort, DramaDash, FlickReels, HiShort, MeloShort, NetShort, ReelShort, ShortMax, DramaMax, FlickShort, iDrama, MicroDrama, PineDrama, RigiTV dan StarDust</li>
             </ul>
         `,
         paketGroups: [
@@ -677,6 +679,7 @@ const DETAIL_PRODUK = {
                         items: [
                             { label: "1 BULAN DRAMAWAVE", harga: "30.000" },
                             { label: "1 BULAN DRAMABOX", harga: "30.000" },
+                            { label: "1 BULAN REELSHORT", harga: "30.000" },
                             { label: "1 BULAN REELSHORT", harga: "30.000" }
                         ]
                     }
@@ -685,7 +688,7 @@ const DETAIL_PRODUK = {
         ]
     },
     "capcut": {
-        nama: "CAPCUT PRO",
+        nama: "CAPCUT",
         icon: "CC",
         color: "#0f172a",
         logoUrl: "https://itbox.id/wp-content/uploads/2023/11/capcut.jpeg",
@@ -747,7 +750,7 @@ const DETAIL_PRODUK = {
             {
                 heading: "DURASI",
                 items: [
-                    { label: "1 BULAN", harga: "20.000" }
+                    { label: "1 BULAN", harga: "19.000" }
                 ]
             }
         ]
@@ -762,14 +765,15 @@ const DETAIL_PRODUK = {
             <p><strong>DESKRIPSI</strong></p>
             <ul>
                 <li>Berlaku untuk 1 device</li>
-                <li>Bebas iklan dan skip musik sepuasnya</li>
+                <li>Akun bersifat undangan family</li>
+                <li>Sebelum order pastikan akun tidak memiliki undangan family lain karena akan gagal</li>
             </ul>
         `,
         paketGroups: [
             {
                 heading: "DURASI",
                 items: [
-                    { label: "1 BULAN", harga: "27.000" }
+                    { label: "1 BULAN", harga: "26.000" }
                 ]
             }
         ]
@@ -783,7 +787,7 @@ const DETAIL_PRODUK = {
         deskripsiHtml: `
             <p><strong>DESKRIPSI</strong></p>
             <ul>
-                <li>Akun bersifat undangan family</li>
+                <li>Berlaku untuk 1 device dan akun bersifat undangan family</li>
                 <li>Sebelum order pastikan akun tidak memiliki undangan family lain karena akan gagal</li>
             </ul>
         `,
@@ -1083,7 +1087,7 @@ const DETAIL_PRODUK = {
             {
                 heading: "DURASI",
                 items: [
-                    { label: "2 MINGGU", harga: "85.000" }
+                    { label: "2 MINGGU", harga: "75.000" }
                 ]
             }
         ]
@@ -1105,9 +1109,9 @@ const DETAIL_PRODUK = {
             {
                 heading: "DURASI",
                 items: [
-                    { label: "3 HARI", harga: "48.000" }
+                    { label: "3 HARI", harga: "48.000" },
                     { label: "1 MINGGU", harga: "63.000" },
-                    { label: "1 BULAN", harga: "105.000" }
+                    { label: "1 BULAN", harga: "130.000" }
                 ]
             }
         ]
