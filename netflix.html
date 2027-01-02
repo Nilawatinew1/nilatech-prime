@@ -236,23 +236,46 @@
             white-space: nowrap;
         }
 
+        .action-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-cek-stok,
         .btn-pembayaran {
             font-family: 'Space Grotesk', sans-serif;
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             width: 100%;
-            background: var(--wa-green);
-            color: #ffffff;
-            border: none;
             text-decoration: none;
             text-align: center;
-            padding: 15px 18px;
+            padding: 15px 14px;
             border-radius: 12px;
-            font-size: 15.5px;
+            font-size: 15px;
             font-weight: 700;
             letter-spacing: 0.3px;
             cursor: pointer;
-            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
             transition: 0.2s;
+        }
+
+        .btn-cek-stok {
+            background: #eff6ff;
+            color: var(--primary-blue);
+            border: 1.5px solid var(--primary-blue);
+        }
+
+        .btn-cek-stok:hover {
+            background: #dbeafe;
+            transform: translateY(-1px);
+        }
+
+        .btn-pembayaran {
+            background: var(--wa-green);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
         }
 
         .btn-pembayaran:hover {
@@ -467,16 +490,24 @@
                 font-size: 13.2px;
             }
 
-            .btn-pembayaran {
+            .action-bar {
                 position: fixed;
                 left: 12px;
                 right: 12px;
                 bottom: 14px;
-                width: auto;
                 z-index: 999;
-                padding: 15px 16px;
-                font-size: 15px;
-                border-radius: 14px;
+                background: rgba(248, 250, 252, 0.92);
+                backdrop-filter: blur(8px);
+                padding: 6px;
+                border-radius: 16px;
+                box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+            }
+
+            .btn-cek-stok,
+            .btn-pembayaran {
+                padding: 14px 10px;
+                font-size: 14px;
+                border-radius: 12px;
             }
         }
     </style>
@@ -549,7 +580,7 @@
                         <span class="paket-harga">Rp 13.000</span>
                     </label>
                     <label class="paket-item">
-                        <input type="radio" name="paketNetflix" value="REGULER - 1 MINGGU" data-harga="23.000">
+                        <input type="radio" name="paketNetflix" value="REGULER - 1 MINGGU" data-harga="16.000">
                         <span class="paket-durasi">1 MINGGU</span>
                         <span class="paket-harga">Rp 16.000</span>
                     </label>
@@ -584,9 +615,14 @@
             </div>
         </section>
 
-        <button type="button" id="btnPembayaran" class="btn-pembayaran">
-            LANJUT PEMBAYARAN
-        </button>
+        <div class="action-bar">
+            <a id="btnCekStok" href="#" class="btn-cek-stok" target="_blank" rel="noopener noreferrer">
+                CEK STOK
+            </a>
+            <button type="button" id="btnPembayaran" class="btn-pembayaran">
+                BAYAR
+            </button>
+        </div>
     </main>
 </div>
 
@@ -615,7 +651,7 @@
 
         <div class="qris-box">
             <div class="qris-label">SCAN QRIS GABUT.ID</div>
-            <img id="qrisImg" class="qris-img" src="qris.png" alt="QRIS Gabut.id">
+            <img id="qrisImg" class="qris-img" src="promo/qris.jpeg" alt="QRIS Gabut.id">
             <p class="qris-hint">Download QRIS lalu bayar sesuai nominal, kemudian kirim bukti ke WhatsApp.</p>
         </div>
 
@@ -630,8 +666,9 @@
 
 <script>
 const NOMOR_WA = "6287794081251";
-const QRIS_URL = "promo/qris.jpeg"; // Ganti sesuai nama file QRIS kamu di folder proyek
+const QRIS_URL = "promo/qris.jpeg";
 
+const btnCekStok = document.getElementById("btnCekStok");
 const btnPembayaran = document.getElementById("btnPembayaran");
 const orderModal = document.getElementById("orderModal");
 const closeModal = document.getElementById("closeModal");
@@ -647,9 +684,20 @@ function getSelectedOrder() {
     const dipilih = document.querySelector('input[name="paketNetflix"]:checked');
     return {
         paket: dipilih ? dipilih.value : "REGULER - 1 HARI",
-        harga: dipilih ? dipilih.dataset.harga : "8.500"
+        harga: dipilih ? dipilih.dataset.harga : "7.500"
     };
 }
+
+function updateCekStokLink() {
+    const { paket, harga } = getSelectedOrder();
+    const pesanStok = `Halo Gabut.id, mau cek stok *NETFLIX* paket *${paket}* (Rp ${harga}) apakah ready?`;
+    btnCekStok.href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesanStok)}`;
+}
+
+document.querySelectorAll('input[name="paketNetflix"]').forEach((radio) => {
+    radio.addEventListener("change", updateCekStokLink);
+});
+updateCekStokLink();
 
 function openOrderModal() {
     const { paket, harga } = getSelectedOrder();
@@ -669,7 +717,7 @@ function closeOrderModal() {
 }
 
 async function downloadQris() {
-    const namaFile = "QRIS-Gabut-id-Netflix.png";
+    const namaFile = "QRIS-Gabut-id-Netflix.jpeg";
     try {
         const res = await fetch(QRIS_URL, { cache: "no-store" });
         if (!res.ok) throw new Error("Gagal ambil gambar");
