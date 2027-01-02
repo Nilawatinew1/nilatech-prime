@@ -462,6 +462,7 @@ const PRODUK = [
     { kategori: "ai", nama: "GEMINI PLUS (Head)", icon: "✦H", color: "#6d28d9", logoUrl: "https://mir-s3-cdn-cf.behance.net/project_modules/1400/7cf51e188450701.65b6d6991d38d.png" },
     { kategori: "ai", nama: "GROK", icon: "X", color: "#0f172a", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBe9RJ8n2m1yVH9d6F_6EDJbTteyJjsJvgpK6pVddfgzacWkdYPK7UEp4&s=10" },
     { kategori: "ai", nama: "CLAUDE", icon: "CL", color: "#c2410c", logoUrl: "https://static.vecteezy.com/system/resources/previews/067/941/712/non_2x/claude-ai-logo-rounded-hd-free-png.png" },
+    { kategori: "ai", nama: "MUSE AI", icon: "MA", color: "#7c3aed", logoUrl: "" },
     { kategori: "kelas", nama: "Belajar Menulis untuk Pemula (Tempo Institute)", icon: "01", color: "#a16207", logoUrl: "https://assets.tempoinstitute.com/resources/upload/featured_image_organization/Logo_Merah.png" },
     { kategori: "kelas", nama: "Belajar Excel dari Dasar (Sam)", icon: "02", color: "#15803d", logoUrl: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiX6uBWEsZYaLMuSc-9SiAEfCLtNtmNraprTGrc_cKtaoK6IVAvRD1ws0fEaSPWuyy82a6s91BQu7Q2sCPqzRiB25cppx6fWwBOmBIpftiEUVW4BcEHqtt2lAsPpkc7K8qQuNXc7iUMHS9c/s640/cara+belajar+microsoft+excel.jpg" },
     { kategori: "kelas", nama: "Kelas Menulis Cerpen (Raditya Dika)", icon: "03", color: "#0369a1", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1RP_Vvk-5HORkrc4uH1VZXu3kiRxq0uQcME5jQIpFeQ&s=10" },
@@ -486,7 +487,11 @@ function renderTestimoni() {
 function renderProduk() {
     const grid = document.getElementById("katalogGrid");
     grid.innerHTML = "";
-    PRODUK.forEach((item) => {
+    const produkUrut = [...PRODUK].sort((a, b) =>
+        a.nama.localeCompare(b.nama, "id", { sensitivity: "base" })
+    );
+
+    produkUrut.forEach((item) => {
         const hrefDetail = item.detailUrl || `produk.html?id=${encodeURIComponent(buatSlug(item.nama))}`;
         const logoHtml = item.logoUrl
             ? `<img src="${item.logoUrl}" alt="Logo ${item.nama}" onerror="this.remove(); this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="background:${item.color}; display:none;">${item.icon}</div>`

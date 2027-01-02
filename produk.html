@@ -777,7 +777,7 @@ const DETAIL_PRODUK = {
             <p><strong>DESKRIPSI</strong></p>
             <ul>
                 <li>Berlaku untuk 1 device</li>
-                <li>Akun bersifat sharing (diakses bersama pengguna lain)</li>
+                <li>Akun bersifat sharing (digunakan bersama pengguna lain)</li>
                 <li>Cek validasi nomor sepuasnya</li>
             </ul>
         `,
@@ -845,18 +845,23 @@ const DETAIL_PRODUK = {
             <p><strong>DESKRIPSI</strong></p>
             <ul>
                 <li>Username random/tidak dapat costume</li>
-                <li>Pembelian lebih dari 5 harap chat admin</li>
+                <li>Pembelian lebih dari 10 harap chat admin</li>
                 <li>Akun fresh</li>
             </ul>
         `,
         qtyConfig: {
             heading: "HARGA",
-            unitPrice: 6000,
             min: 1,
-            max: 5,
-            label: "QTY"
+            max: 10,
+            label: "QTY",
+            tiersText: "1 akun: Rp 6.000 • 2–4 akun: Rp 5.500/akun • 5–10 akun: Rp 5.000/akun",
+            getUnitPrice: (qty) => {
+                if (qty >= 5) return 5000;
+                if (qty >= 2) return 5500;
+                return 6000;
+            }
         }
-    }, 
+    },
     "google-drive": {
         nama: "GOOGLE DRIVE",
         icon: "GD",
@@ -1151,6 +1156,27 @@ const DETAIL_PRODUK = {
             }
         ]
     },
+    "muse-ai": {
+        nama: "MUSE AI",
+        icon: "MA",
+        color: "#7c3aed",
+        logoUrl: "",
+        garansi: "Garansi sesuai ketentuan",
+        deskripsiHtml: `
+            <p><strong>DESKRIPSI</strong></p>
+            <ul>
+                <li>10 BILLION TOKENS</li>
+            </ul>
+        `,
+        paketGroups: [
+            {
+                heading: "PAKET",
+                items: [
+                    { label: "10 BILLION TOKENS", harga: "15.000" }
+                ]
+            }
+        ]
+    },
     "belajar-menulis-untuk-pemula-tempo-institute": {
         nama: "BELAJAR MENULIS BY TEMPO",
         icon: "01",
@@ -1362,6 +1388,13 @@ function formatRupiah(angka) {
     return `Rp ${Number(angka).toLocaleString("id-ID")}`;
 }
 
+function getQtyUnitPrice(cfg, qty) {
+    if (typeof cfg.getUnitPrice === "function") {
+        return Number(cfg.getUnitPrice(qty)) || 0;
+    }
+    return Number(cfg.unitPrice) || 0;
+}
+
 function renderDeskripsiProduk(item) {
     if (item.deskripsiHtml) {
         return item.deskripsiHtml;
@@ -1421,14 +1454,15 @@ function getSelectedOrder() {
     if (data.qtyConfig) {
         const cfg = data.qtyConfig;
         const minQty = cfg.min || 1;
-        const maxQty = cfg.max || 5;
+        const maxQty = cfg.max || 10;
         const qtyInput = document.getElementById("qtyInput");
         let qty = parseInt(qtyInput?.value, 10);
         if (Number.isNaN(qty) || qty < minQty) qty = minQty;
         if (qty > maxQty) qty = maxQty;
-        const total = (Number(cfg.unitPrice) || 0) * qty;
+        const unitPrice = getQtyUnitPrice(cfg, qty);
+        const total = unitPrice * qty;
         return {
-            paket: `QTY ${qty}`,
+            paket: `QTY ${qty} (${formatRupiah(unitPrice)}/akun)`,
             harga: formatRupiah(total)
         };
     }
@@ -1452,22 +1486,22 @@ function updateCekStokLink() {
 if (data.qtyConfig) {
     const cfg = data.qtyConfig;
     const minQty = cfg.min || 1;
-    const maxQty = cfg.max || 5;
-    const unitPrice = Number(cfg.unitPrice) || 0;
+    const maxQty = cfg.max || 10;
+    const initialUnitPrice = getQtyUnitPrice(cfg, minQty);
 
     paketList.innerHTML = `
         <section class="paket-section" aria-label="${escapeHtml(cfg.heading || "HARGA")}">
             <h2 class="paket-heading">${escapeHtml(cfg.heading || "HARGA")}</h2>
             <div class="paket-list">
                 <div class="paket-item" style="cursor: default;">
-                    <span class="paket-durasi">Harga Satuan</span>
-                    <span class="paket-harga">${formatRupiah(unitPrice)}</span>
+                    <span class="paket-durasi">${escapeHtml(cfg.tiersText || "Harga Satuan")}</span>
+                    <span class="paket-harga" id="qtyUnitPrice">${formatRupiah(initialUnitPrice)}</span>
                 </div>
             </div>
             <div class="qty-box">
                 <div class="qty-label">
                     ${escapeHtml(cfg.label || "QTY")} (${minQty}–${maxQty})
-                    <span class="qty-sub" id="qtySubtotal">Total: ${formatRupiah(unitPrice * minQty)}</span>
+                    <span class="qty-sub" id="qtySubtotal">Total: ${formatRupiah(initialUnitPrice * minQty)}</span>
                 </div>
                 <div class="qty-controls">
                     <button type="button" id="qtyMinus" class="qty-btn" aria-label="Kurangi jumlah">−</button>
@@ -1481,6 +1515,7 @@ if (data.qtyConfig) {
     const qtyInput = document.getElementById("qtyInput");
     const qtyMinus = document.getElementById("qtyMinus");
     const qtyPlus = document.getElementById("qtyPlus");
+    const qtyUnitPrice = document.getElementById("qtyUnitPrice");
     const qtySubtotal = document.getElementById("qtySubtotal");
 
     function syncQty() {
@@ -1488,6 +1523,8 @@ if (data.qtyConfig) {
         if (Number.isNaN(val) || val < minQty) val = minQty;
         if (val > maxQty) val = maxQty;
         qtyInput.value = val;
+        const unitPrice = getQtyUnitPrice(cfg, val);
+        qtyUnitPrice.textContent = formatRupiah(unitPrice);
         qtySubtotal.textContent = `Total: ${formatRupiah(unitPrice * val)}`;
         updateCekStokLink();
     }
