@@ -587,7 +587,7 @@
         <div id="paketList"></div>
 
         <button type="button" id="btnPembayaran" class="btn-pembayaran">
-            Konfirmasi Pembayaran
+            Lanjutkan Pembayaran
         </button>
     </main>
 </div>
@@ -619,15 +619,15 @@
         </div>
 
         <div class="qris-box">
-            <div class="qris-label">SCAN QRIS GABUT.ID</div>
+            <div class="qris-label">SCAN QRIS</div>
             <img id="qrisImg" class="qris-img" src="promo/qris.jpeg" alt="QRIS Gabut.id">
-            <p class="qris-hint">Download QRIS lalu bayar sesuai nominal, kemudian kirim bukti ke WhatsApp.</p>
+            <p class="qris-hint">Download QRIS kemudian lampirkan bukti pembayaran agar diproses</p>
         </div>
 
         <div class="modal-actions">
             <button type="button" id="btnDownloadQris" class="btn-download-qris">Download QRIS</button>
             <a id="btnWaModal" href="#" class="btn-wa-modal" target="_blank" rel="noopener noreferrer">
-                Kirim Bukti Pembayaran (WA)
+                Konfirmasi Pembayaran ke Admin
             </a>
         </div>
     </div>
@@ -639,24 +639,24 @@ const QRIS_URL = "promo/qris.jpeg";
 
 const DETAIL_PRODUK = {
     "drama-ai-all-in-one": {
-        nama: "DRAMA AI (All in One)",
+        nama: "VIP DRAMA AI",
         icon: "DA",
         color: "#7e22ce",
         logoUrl: "https://aiodrama.vip/image/aiodrama.png",
-        garansi: "Garansi sesuai durasi",
+        garansi: "Garansi sesuai Durasi",
         deskripsiHtml: `
             <p><strong>DESKRIPSI</strong></p>
             <p><strong>VIP</strong></p>
             <ul>
-                <li>Akun bersifat pribadi/diakses buyer sendiri</li>
-                <li>Menggunakan akun email sendiri</li>
-                <li>Memuat 32 platform tontonan di dalamnya, yaitu Chill, DramaRush, FunDrama, LiteTV, MinuteDrama, PopKon, Sereal+, Velolo, DramaBox, FlexTV, GoodShort, Melolo, MoboDrama, RapidTV, Shorten, VibeShort, DramaDash, FlickReels, HiShort, MeloShort, NetShort, ReelShort, ShortMax, DramaMax, FlickShort, iDrama, MicroDrama, PineDrama, RigiTV dan StarDust</li>
+                <li>Akun bersifat privat (diakses pembeli saja)</li>
+                <li>Menggunakan akun pribadi</li>
+                <li>1 akun memuat 32 platform tontonan di dalamnya, yaitu Chill, DramaRush, FunDrama, LiteTV, MinuteDrama, PopKon, Sereal+, Velolo, DramaBox, FlexTV, GoodShort, Melolo, MoboDrama, RapidTV, Shorten, VibeShort, DramaDash, FlickReels, HiShort, MeloShort, NetShort, ReelShort, ShortMax, DramaMax, FlickShort, iDrama, MicroDrama, PineDrama, RigiTV dan StarDust</li>
             </ul>
             <br>
             <p><strong>Reguler</strong></p>
             <ul>
-                <li>Akun bersifat sharing/digunakan bersama pengguna lain</li>
-                <li>Memungkinkan batasan/limitscreen</li>
+                <li>Akun bersifat sharing (digunakan bersama pengguna lain)</li>
+                <li>Memungkinkan batasan menonton/limitscreen, biasanya karena slot penonton sedang penuh. Solusinya tunggu beberapa saat</li>
                 <li>Hanya dapat mengakses 1 platform tontonan yang sudah dipilih</li>
             </ul>
         `,
@@ -675,9 +675,9 @@ const DETAIL_PRODUK = {
                     {
                         title: "REGULER",
                         items: [
-                            { label: "1 BULAN DRAMAWAVE", harga: "33.000" },
-                            { label: "1 BULAN DRAMABOX", harga: "33.000" },
-                            { label: "1 BULAN REELSHORT", harga: "33.000" }
+                            { label: "1 BULAN DRAMAWAVE", harga: "30.000" },
+                            { label: "1 BULAN DRAMABOX", harga: "30.000" },
+                            { label: "1 BULAN REELSHORT", harga: "30.000" }
                         ]
                     }
                 ]
@@ -685,24 +685,24 @@ const DETAIL_PRODUK = {
         ]
     },
     "capcut": {
-        nama: "CAPCUT",
+        nama: "CAPCUT PRO",
         icon: "CC",
         color: "#0f172a",
         logoUrl: "https://itbox.id/wp-content/uploads/2023/11/capcut.jpeg",
-        garansi: "Garansi sesuai durasi",
+        garansi: "Garansi sesuai Durasi",
         deskripsiHtml: `
             <p><strong>DESKRIPSI</strong></p>
             <ul>
-                <li>Untuk 1 device</li>
-                <li>Akun bersifat sharing/digunakan bersama buyer lain</li>
+                <li>Berlaku untuk 1 device saja</li>
+                <li>Akun bersifat privat (diakses oleh pembeli saja)</li>
             </ul>
         `,
         paketGroups: [
             {
                 heading: "DURASI",
                 items: [
-                    { label: "1 MINGGU", harga: "20.000" },
-                    { label: "1 BULAN", harga: "44.000" }
+                    { label: "1 MINGGU", harga: "16.000" },
+                    { label: "1 BULAN", harga: "40.000" }
                 ]
             }
         ]
@@ -712,19 +712,19 @@ const DETAIL_PRODUK = {
         icon: "C",
         color: "#0284c7",
         logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs7QtmOzR50TAEVFyhDDAbAz8zoMr8xPnGXayDx63OejnhDFgNktwMVSP3&s=10",
-        garansi: "Garansi sesuai durasi",
+        garansi: "Garansi sesuai Durasi",
         deskripsiHtml: `
             <p><strong>DESKRIPSI</strong></p>
             <ul>
-                <li>Untuk 1 device</li>
-                <li>Akun bersifat sharing/digunakan bersama buyer lain</li>
+                <li>Berlaku untuk 1 device</li>
+                <li>Akun bersifat member (digunakan bersama pelanggan lain</li>
             </ul>
         `,
         paketGroups: [
             {
                 heading: "DURASI",
                 items: [
-                    { label: "1 BULAN", harga: "15.000" }
+                    { label: "1 BULAN", harga: "10.000" }
                 ]
             }
         ]
@@ -734,63 +734,64 @@ const DETAIL_PRODUK = {
         icon: "GC",
         color: "#0369a1",
         logoUrl: "https://as2.ftcdn.net/jpg/02/97/96/67/1000_F_297966718_eSaaSXpyXIgsSC8i6inQjRLyp98WQFAu.jpg",
-        garansi: "Garansi sesuai durasi",
+        garansi: "Garansi sesuai Durasi",
         deskripsiHtml: `
             <p><strong>DESKRIPSI</strong></p>
             <ul>
-                <li>GUNAKAN PADA 1 DEVICE</li>
-                <li>AKUN BERSIFAT PRIVAT</li>
+                <li>Berlaku untuk 1 device</li>
+                <li>Akun bersifat sharing (diakses bersama pengguna lain)</li>
+                <li>Cek validasi nomor sepuasnya</li>
             </ul>
         `,
         paketGroups: [
             {
                 heading: "DURASI",
                 items: [
-                    { label: "1 BULAN", harga: "22.000" }
+                    { label: "1 BULAN", harga: "20.000" }
                 ]
             }
         ]
     },
     "spotify-premium": {
-        nama: "SPOTIFY PREMIUM",
+        nama: "SPOTIFY",
         icon: "SP",
         color: "#16a34a",
         logoUrl: "https://cdn.simpleicons.org/spotify/1DB954",
-        garansi: "Garansi sesuai durasi",
+        garansi: "Garansi sesuai Durasi",
         deskripsiHtml: `
             <p><strong>DESKRIPSI</strong></p>
             <ul>
-                <li>Akun bersifat undangan family</li>
+                <li>Berlaku untuk 1 device</li>
+                <li>Bebas iklan dan skip musik sepuasnya</li>
             </ul>
         `,
         paketGroups: [
             {
                 heading: "DURASI",
                 items: [
-                    { label: "1 BULAN", harga: "32.000" }
+                    { label: "1 BULAN", harga: "27.000" }
                 ]
             }
         ]
     },
     "youtube-premium": {
-        nama: "YOUTUBE PREMIUM",
+        nama: "YOUTUBE",
         icon: "YT",
         color: "#dc2626",
         logoUrl: "https://cdn.simpleicons.org/youtube/FF0000",
-        garansi: "Garansi sesuai durasi",
+        garansi: "Garansi sesuai Durasi",
         deskripsiHtml: `
             <p><strong>DESKRIPSI</strong></p>
             <ul>
                 <li>Akun bersifat undangan family</li>
-                <li>kirimkan email yang mau diundang</li>
-                <li>sebelum order pastikan akun tidak memiliki undangan family lain karena akan gagal</li>
+                <li>Sebelum order pastikan akun tidak memiliki undangan family lain karena akan gagal</li>
             </ul>
         `,
         paketGroups: [
             {
                 heading: "DURASI",
                 items: [
-                    { label: "1 BULAN", harga: "22.000" }
+                    { label: "1 BULAN", harga: "15.000" }
                 ]
             }
         ]
@@ -805,7 +806,7 @@ const DETAIL_PRODUK = {
             <p><strong>DESKRIPSI</strong></p>
             <ul>
                 <li>Username random/tidak dapat costume</li>
-                <li>Pembelian lebih dari 1 harap chat admin</li>
+                <li>Pembelian lebih dari 5 harap chat admin</li>
                 <li>Akun fresh</li>
             </ul>
         `,
@@ -822,14 +823,13 @@ const DETAIL_PRODUK = {
         icon: "GD",
         color: "#1d4ed8",
         logoUrl: "https://img.icons8.com/fluent/1200/google-drive.jpg",
-        garansi: "Sekali pembayaran aktif selamanya",
+        garansi: "Garansi 14 hari",
         deskripsiHtml: `
             <p><strong>DESKRIPSI</strong></p>
-            <p>Silakan baca detail GOOGLE DRIVE dulu ya,</p>
             <ol>
-                <li>Akun bersifat pribadi/hanya bisa diakses menggunakan email sendiri</li>
+                <li>Akun bersifat privat (diakses menggunakan email pribadi</li>
                 <li>Beroperasi seperti drive pada umumnya</li>
-                <li>Harap dipahami dengan baik bahwa drive ini bersifat membantu mengurangi penyimpanan hp/drive kamu yang kepenuhan, jadi tetap utamakan drive utama/penyimpanan internal lain/lakukan back up untuk filenya penting. Kehilangan data, meski jarang terjadi, tapi kami memberitahukan kemungkinan terburuk aja.</li>
+                <li>Drive ini bersifat membantu mengurangi penyimpanan hp/drive utama yang overcapacity, sehingga utamakan drive 15 GB/penyimpanan internal lain/lakukan back up untuk filenya penting. Meski jarang terjadi, kehilangan data bukan tanggung jawab kami</li>
                 <li>sekali pembayaran aktif selamanya</li>
             </ol>
         `,
@@ -847,13 +847,13 @@ const DETAIL_PRODUK = {
         icon: "O",
         color: "#ea580c",
         logoUrl: "https://thumbs.dreamstime.com/b/microsoft-office-logo-part-product-line-kyiv-ukraine-january-208435018.jpg",
-        garansi: "Aktivasi key berlaku selamanya",
+        garansi: "Garansi 7 hari",
         deskripsiHtml: `
             <p><strong>DESKRIPSI</strong></p>
             <p>Harap baca detail MICROSOFT OFFICE ya,</p>
             <ol>
-                <li>Aktivasi key berlaku selamanya, pengiriman produk via emailmu, ada panduan install</li>
-                <li>Satu aktivasi berlaku untuk satu device</li>
+                <li>Aktivasi key berlaku selamanya dan aktif pada 1 device
+                <li>Produk akan dikirim melalui email. Terdapat Key Activation dan panduannya</li>
                 <li>Aktivasi tetap aktif meski install ulang sistem</li>
                 <li>Sebaiknya, cek terlebih dahulu detail perangkat dengan cara Win + R tulis "DXDIAG" karena key yang sudah dibeli tidak bisa ditukar</li>
             </ol>
@@ -879,13 +879,13 @@ const DETAIL_PRODUK = {
         icon: "365",
         color: "#1d4ed8",
         logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcGjlgW8GQTYAyDMk8aw3PG1S9IZjpmytDRBKeyQzdL6jDJUpXm_Y0hnU&s=10",
-        garansi: "Aktivasi resmi Office.com (1 Tahun)",
+        garansi: "Garansi 7 hari",
         deskripsiHtml: `
             <p><strong>DESKRIPSI</strong></p>
             <ol>
                 <li>Akun ini bersifat langganan (subscription) bukan permanen</li>
-                <li>Kompatibel untuk windows 7, 8, 10 dan 11</li>
-                <li>Nama akun bebas custome/request</li>
+                <li>Kompatibel untuk windows 10 (Versi 21H2 atau diatasnya) dan 11</li>
+                <li>Nama akun custome/request</li>
                 <li>Aktivasi resmi melalui Office.com</li>
                 <li>Aplikasi di dalamnya: Word, Excel, Powerpoint, Outlook, OneNote, Publisher dan Access.</li>
                 <li>Bonus penyimpanan 100GB OneDrive</li>
@@ -901,11 +901,11 @@ const DETAIL_PRODUK = {
         ]
     },
     "windows-10-11": {
-        nama: "WINDOWS 10 & 11",
+        nama: "WINDOWS 10 DAN 11",
         icon: "WIN",
         color: "#0b4da2",
         logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWFsv4uiSRxrX2MVGymf2bhastLHpeEB3llMzWRU6lb96aZJvUAvAtMqSz&s=10",
-        garansi: "Aktivasi key berlaku selamanya",
+        garansi: "Garansi 7 hari",
         deskripsiHtml: `
             <p><strong>DESKRIPSI</strong></p>
             <ol>
